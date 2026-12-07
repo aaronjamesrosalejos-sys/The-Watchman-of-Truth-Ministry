@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2b">
+<meta name="description" content="The Watchman of Truth Ministry — A Scripture-centered library for Bible study, Ellen G. White research, Seventh-day Adventist doctrines, and theological education.">
+<title>The Watchman of Truth Ministry</title>
+
+<style>
+:root {
+  --bg: #101b2b;
+  --bg2: #17263a;
+  --panel: #1c2d43;
+  --panel2: #233750;
+  --gold: #d6b56d;
+  --gold2: #f0d99d;
+  --white: #f7f5ef;
+  --muted: #b5c0cf;
+  --border: rgba(214,181,109,.22);
+  --green: #a9c9ad;
+  --radius: 16px;
+  --max: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+button, input { font: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(var(--max), 92%);
+  margin: auto;
+}
+
+.topbar {
+  background: #0b1421;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 0;
+  text-align: center;
+  color: var(--gold2);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,27,43,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 17px;
+  color: var(--gold2);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--gold2); }
+
+.menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gold);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 105px 0 95px;
+  background:
+    radial-gradient(ellipse at 80% 35%, rgba(214,181,109,.13), transparent 40%),
+    linear-gradient(130deg, #101b2b, #172a40 60%, #101b2b);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero:before {
+  content: "✦";
+  position: absolute;
+  right: 9%;
+  top: 30px;
+  font-size: 260px;
+  color: rgba(214,181,109,.055);
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 70px);
+  line-height: 1.08;
+  max-width: 800px;
+  margin: 20px 0;
+  font-weight: normal;
+}
+
+.hero h1 span { color: var(--gold2); }
+
+.hero p {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
+  transition: .2s;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #172235;
+}
+
+.btn-gold:hover { background: var(--gold2); }
+
+.btn-outline {
+  color: var(--gold2);
+  background: transparent;
+}
+
+.btn-outline:hover { background: var(--panel); }
+
+.section {
+  padding: 78px 0;
+}
+
+.section-alt {
+  background: #142237;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  margin-bottom: 30px;
+}
+
+.section-head h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: normal;
+  margin: 9px 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0;
+}
+
+.search-box {
+  margin-top: 25px;
+  max-width: 680px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  outline: none;
+  font-family: Arial, sans-serif;
+}
+
+.search-box input:focus {
+  border-color: var(--gold);
+}
+
+.search-box button {
+  background: var(--gold);
+  color: #172235;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 19px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  min-height: 260px;
+  transition: .25s;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.resource-icon {
+  font-size: 34px;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.resource-card h3 {
+  font-size: 21px;
+  font-weight: normal;
+  margin: 0 0 9px;
+}
+
+.resource-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.resource-card a {
+  margin-top: auto;
+  color: var(--gold2);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.resource-card.hidden { display: none; }
+
+.no-results {
+  display: none;
+  color: var(--muted);
+  padding: 20px 0;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 27px;
+  border-radius: var(--radius);
+}
+
+.feature h3 {
+  color: var(--gold2);
+  font-weight: normal;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.feature p { color: var(--muted); font-size: 14px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.step {
+  border-top: 2px solid var(--gold);
+  padding: 17px;
+  background: rgba(255,255,255,.025);
+}
+
+.step strong {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.step h3 {
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ministry {
+  text-align: center;
+  max-width: 790px;
+  margin: auto;
+}
+
+.ministry h2 {
+  font-size: 34px;
+  color: var(--gold2);
+  font-weight: normal;
+}
+
+.ministry p { color: var(--muted); }
+
+.verse {
+  border-left: 3px solid var(--gold);
+  background: rgba(214,181,109,.07);
+  margin: 30px auto;
+  padding: 20px 25px;
+  text-align: left;
+  color: var(--gold2);
+  font-size: 17px;
+}
+
+.verse small {
+  display: block;
+  color: var(--muted);
+  margin-top: 10px;
+  font-family: Arial, sans-serif;
+}
+
+footer {
+  background: #0b1421;
+  padding: 45px 0 22px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+}
+
+footer h3 {
+  color: var(--gold2);
+  font-weight: normal;
+}
+
+footer p, footer a {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer a { display: block; margin: 8px 0; }
+
+.copyright {
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+  padding-top: 17px;
+  text-align: center;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: #101b2b;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+  .resource-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:560px) {
+  .hero { padding: 75px 0; }
+  .hero p { font-size: 15px; }
+  .section { padding: 58px 0; }
+  .resource-grid, .feature-grid, .footer-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .brand-name { font-size: 14px; }
+  .brand-sub { font-size: 8px; }
+  .search-box { flex-direction: column; }
+  .search-box button { padding: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  Scripture · Present Truth · Christian Education
+</div>
+
+<header>
+  <div class="container nav">
+
+    <a href="#home" class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <div class="brand-name">THE WATCHMAN OF TRUTH</div>
+        <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#library">Research Library</a>
+      <a href="#studio">AI Studio</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰ Menu
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+
+    <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
+
+    <h1>
+      Search the Scriptures.<br>
+      Discover the Truth.<br>
+      <span>Teach with Purpose.</span>
+    </h1>
+
+    <p>
+      A public theological research and educational platform
+      dedicated to the study of the Holy Scriptures, the writings
+      of Ellen G. White, and the 28 Fundamental Beliefs of the
+      Seventh-day Adventist Church.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#library" class="btn btn-gold">EXPLORE THE LIBRARY</a>
+      <a href="#studio" class="btn btn-outline">DISCOVER AI STUDIO</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="library">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Knowledge Center</div>
+      <h2>The Research Library</h2>
+      <p>
+        Explore the principal collections that will form the
+        foundation of our theological research system.
+      </p>
+
+      <div class="search-box">
+        <input type="search" id="librarySearch"
+          placeholder="Search library sections..."
+          aria-label="Search library sections">
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+
+    <div class="resource-grid" id="resourceGrid">
+
+      <article class="resource-card" data-search="bible kjv scripture verses">
+        <div class="resource-icon">✧</div>
+        <h3>King James Version Bible</h3>
+        <p>
+          Study all 66 books of the Holy Scriptures,
+          explore verses, cross-references, and biblical topics.
+        </p>
+        <a href="#bible">EXPLORE BIBLE →</a>
+      </article>
+
+      <article class="resource-card" data-search="ellen white egw writings books testimonies">
+        <div class="resource-icon">✧</div>
+        <h3>Ellen G. White Library</h3>
+        <p>
+          Search published books, testimonies, articles,
+          letters, manuscripts, and other available writings.
+        </p>
+        <a href="#egw">EXPLORE EGW WRITINGS →</a>
+      </article>
+
+      <article class="resource-card" data-search="28 fundamental beliefs doctrines sda">
+        <div class="resource-icon">✧</div>
+        <h3>28 Fundamental Beliefs</h3>
+        <p>
+          Explore the official Seventh-day Adventist beliefs
+          and their biblical foundations.
+        </p>
+        <a href="#beliefs">EXPLORE DOCTRINES →</a>
+      </article>
+
+      <article class="resource-card" data-search="ai researcher theology research topic">
+        <div class="resource-icon">✧</div>
+        <h3>AI Theological Researcher</h3>
+        <p>
+          Develop a topic into a structured theological
+          investigation supported by primary sources.
+        </p>
+        <a href="#studio">EXPLORE AI RESEARCH →</a>
+      </article>
+
+      <article class="resource-card" data-search="lecture sermon outline bible study">
+        <div class="resource-icon">✧</div>
+        <h3>Lecture & Sermon Studio</h3>
+        <p>
+          Create organized lectures, sermon outlines,
+          Bible studies, and discussion guides.
+        </p>
+        <a href="#studio">EXPLORE LECTURE STUDIO →</a>
+      </article>
+
+      <article class="resource-card" data-search="word document powerpoint pptx docx export">
+        <div class="resource-icon">✧</div>
+        <h3>Document & Presentation Studio</h3>
+        <p>
+          Prepare editable Word manuscripts and PowerPoint
+          presentations for teaching and ministry.
+        </p>
+        <a href="#studio">EXPLORE DOCUMENT STUDIO →</a>
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      No matching library sections found.
+    </div>
+
+  </div>
+</section>
+
+<section class="section section-alt" id="studio">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Research and Education</div>
+      <h2>The AI Ministry Studio</h2>
+      <p>
+        A planned intelligent research environment that will
+        connect biblical passages, Ellen G. White references,
+        and Adventist doctrines.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <h3>01. Research Any Topic</h3>
+        <p>
+          Enter a theological subject and develop its research
+          scope, central questions, biblical foundation,
+          and supporting references.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>02. Generate Lectures</h3>
+        <p>
+          Create detailed lecture outlines, sermons,
+          Bible study materials, and academic discussions.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>03. Verify Your Sources</h3>
+        <p>
+          Connect statements to exact Bible verses and
+          verifiable Ellen G. White source references.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>04. Export Your Work</h3>
+        <p>
+          Produce editable Word documents and PowerPoint
+          presentations with structured formatting.
+        </p>
+      </div>
+
+    </div>
+
+    <div style="margin-top:30px">
+      <div class="verse">
+        "Study to shew thyself approved unto God,
+        a workman that needeth not to be ashamed,
+        rightly dividing the word of truth."
+
+        <small>2 Timothy 2:15 — King James Version</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="mission">
+  <div class="container">
+
+    <div class="ministry">
+      <div class="eyebrow">Our Purpose</div>
+      <h2>Equipping the Church Through Truth</h2>
+
+      <p>
+        The Watchman of Truth Ministry exists to encourage
+        careful Bible study, the proclamation of present truth,
+        Christian growth, and the uplifting of biblical standards.
+      </p>
+
+      <p>
+        Our research platform will bring together Scripture,
+        the available writings of Ellen G. White, and the
+        fundamental teachings of the Seventh-day Adventist Church
+        in an organized and accessible learning environment.
+      </p>
+
+      <div class="verse">
+        "Cry aloud, spare not, lift up thy voice like a trumpet,
+        and shew my people their transgression, and the house
+        of Jacob their sins."
+
+        <small>Isaiah 58:1 — King James Version</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section-alt" id="about">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Our Development Vision</div>
+      <h2>One Platform. Three Principal Sources.</h2>
+      <p>
+        The research system will be developed around three
+        primary collections and an AI-powered teaching engine.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <strong>01</strong>
+        <h3>Holy Scriptures</h3>
+        <p>The King James Version Bible as the foundation of faith and doctrine.</p>
+      </div>
+
+      <div class="step">
+        <strong>02</strong>
+        <h3>EGW Writings</h3>
+        <p>Searchable primary-source references and verified quotations.</p>
+      </div>
+
+      <div class="step">
+        <strong>03</strong>
+        <h3>28 Beliefs</h3>
+        <p>Organized Seventh-day Adventist doctrinal resources.</p>
+      </div>
+
+      <div class="step">
+        <strong>04</strong>
+        <h3>AI Teaching</h3>
+        <p>Research, lecture development, Word and PowerPoint generation.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>The Watchman of Truth Ministry</h3>
+        <p>
+          A Scripture-centered research and educational platform
+          dedicated to biblical truth, theological study,
+          and Christian teaching.
+        </p>
+      </div>
+
+      <div>
+        <h3>Research</h3>
+        <a href="#library">Research Library</a>
+        <a href="#library">Bible Collection</a>
+        <a href="#library">EGW Collection</a>
+        <a href="#library">28 Fundamental Beliefs</a>
+      </div>
+
+      <div>
+        <h3>Ministry</h3>
+        <a href="#mission">Our Purpose</a>
+        <a href="#studio">AI Ministry Studio</a>
+        <a href="#about">Development Vision</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> The Watchman of Truth Ministry.
+      All rights reserved.
+      <br><br>
+      Scripture remains the foundation of our study and teaching.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+const searchInput = document.getElementById("librarySearch");
+const searchBtn = document.getElementById("searchBtn");
+const cards = document.querySelectorAll(".resource-card");
+const noResults = document.getElementById("noResults");
+
+function searchLibrary() {
+  const query = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const text = (
+      card.innerText + " " + card.dataset.search
+    ).toLowerCase();
+
+    const match = text.includes(query);
+
+    card.classList.toggle("hidden", !match);
+
+    if (match) visible++;
+  });
+
+  noResults.style.display = visible ? "none" : "block";
+}
+
+searchBtn.addEventListener("click", searchLibrary);
+
+searchInput.addEventListener("input", searchLibrary);
+
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") searchLibrary();
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
