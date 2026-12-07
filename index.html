@@ -178,37 +178,29 @@ label{display:block;color:var(--gold2);font:12px Arial;margin-bottom:7px}
  border-bottom:1px solid var(--gold);font:12px Arial;padding-bottom:3px
 }
 
-/* EMBEDDED EGW SEARCH PANEL */
-.egw-embed-wrap{
+/* EGW SEARCH INSTRUCTIONS */
+.egw-search-instructions{
  background:#0b1421;border:1px solid var(--border);
- border-radius:12px;padding:14px;margin-top:24px
+ border-radius:12px;padding:20px;margin-top:22px
 }
-.egw-embed-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px
+.egw-search-instructions h3{
+ color:var(--gold2);font-weight:normal;margin-top:0
 }
-.egw-embed-head h3{
- color:var(--gold2);font-weight:normal;margin:0
-}
-.egw-frame{
- display:block;width:100%;height:780px;
- border:1px solid var(--border);border-radius:8px;
- background:#fff
-}
-.egw-frame-placeholder{
- min-height:300px;display:grid;place-items:center;
- text-align:center;padding:25px;color:var(--muted)
-}
-.egw-embed-help{
- color:var(--muted);font:12px Arial;margin:12px 0 0
-}
+.egw-search-instructions li{color:var(--muted);font-size:13px;margin:8px 0}
 .egw-topic-display{
- color:var(--gold2);font-size:14px;overflow-wrap:anywhere
+ color:var(--gold2);font-size:17px;overflow-wrap:anywhere;
+ background:#142237;padding:14px;border-radius:8px;
+ border:1px solid var(--border);min-height:52px
 }
-.egw-embed-fallback{
- background:#1c2d43;border:1px solid var(--border);
- border-radius:8px;padding:14px;margin-top:12px
+.egw-step{
+ display:flex;gap:12px;align-items:flex-start;margin:15px 0
 }
+.egw-step-number{
+ flex-shrink:0;width:27px;height:27px;border-radius:50%;
+ background:var(--gold);color:#172235;display:grid;
+ place-items:center;font:bold 12px Arial
+}
+.egw-step p{margin:0;color:var(--muted);font-size:13px}
 
 footer{background:#0b1421;padding:40px 0;border-top:1px solid var(--border)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
@@ -248,7 +240,6 @@ footer a{display:block;margin:7px 0}
  .search-row input{flex-basis:100%}
  .section{padding:48px 0}
  .brand-name{font-size:13px}
- .egw-frame{height:650px}
 }
 </style>
 </head>
@@ -273,7 +264,7 @@ footer a{display:block;margin:7px 0}
    <a href="#studio">AI Studio</a>
    <a href="#about">About</a>
   </nav>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Menu</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" type="button">☰ Menu</button>
  </div>
 </header>
 
@@ -309,14 +300,14 @@ footer a{display:block;margin:7px 0}
    <h3>Search the Bible</h3>
    <div class="search-row">
     <input id="bibleSearch" type="search" placeholder="Search a word or phrase, e.g. Sabbath, grace, faith...">
-    <button class="action-btn" id="searchBibleBtn">Search</button>
+    <button class="action-btn" id="searchBibleBtn" type="button">Search</button>
    </div>
    <div class="status" id="searchStatus">Enter a word or phrase to search the KJV Bible.</div>
    <div class="results" id="searchResults"></div>
    <div class="verse-tools" id="searchPagination" hidden>
-    <button class="small-btn" id="previousPage">← Previous</button>
+    <button class="small-btn" id="previousPage" type="button">← Previous</button>
     <span class="status" id="pageStatus"></span>
-    <button class="small-btn" id="nextPage">Next →</button>
+    <button class="small-btn" id="nextPage" type="button">Next →</button>
    </div>
   </div>
 
@@ -338,10 +329,10 @@ footer a{display:block;margin:7px 0}
     <p style="color:var(--muted)">Bible verses will appear here when you select a book and chapter.</p>
    </div>
    <div class="verse-tools">
-    <button class="small-btn" id="previousChapter">← Previous Chapter</button>
-    <button class="small-btn" id="nextChapter">Next Chapter →</button>
-    <button class="small-btn" id="copyChapter">Copy Chapter</button>
-    <button class="small-btn" id="copySelected">Copy Selected Verse</button>
+    <button class="small-btn" id="previousChapter" type="button">← Previous Chapter</button>
+    <button class="small-btn" id="nextChapter" type="button">Next Chapter →</button>
+    <button class="small-btn" id="copyChapter" type="button">Copy Chapter</button>
+    <button class="small-btn" id="copySelected" type="button">Copy Selected Verse</button>
    </div>
   </div>
   <p class="status">
@@ -369,76 +360,56 @@ footer a{display:block;margin:7px 0}
    </p>
    <p>
     The official EGW Writings website remains the source of the
-    original materials. This page attempts to display its search
-    interface within this ministry website.
+    original materials. Use the search tools below to access it.
    </p>
    <div class="actions" style="justify-content:flex-start">
-    <button class="btn gold" type="button" data-egw-load="https://egwwritings.org/">LOAD OFFICIAL EGW LIBRARY HERE</button>
-    <button class="btn outline" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD ADVANCED SEARCH HERE</button>
+    <a class="btn gold" href="https://egwwritings.org/" target="_blank" rel="noopener">OPEN OFFICIAL EGW LIBRARY</a>
+    <a class="btn outline" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN ADVANCED SEARCH</a>
    </div>
   </div>
 
   <!-- TOPIC SEARCH -->
   <div class="egw-search-box">
    <div class="eyebrow">Research Tool 01</div>
-   <h3 style="font-weight:normal;color:var(--gold2)">Search EGW Writings Inside This Website</h3>
+   <h3 style="font-weight:normal;color:var(--gold2)">Search EGW Writings</h3>
    <p style="color:var(--muted);font-size:13px">
-    Enter your topic below. The official EGW advanced-search page
-    will load in the embedded panel. Copy your topic and paste it
-    into the search field within the embedded EGW page.
+    Enter your research topic below. Your browser will open the
+    official EGW Advanced Search in a new tab. Your topic will
+    be copied automatically when browser permissions allow it.
+    Paste it into the official EGW search field.
    </p>
 
    <label for="egwTopic">Research topic or phrase</label>
    <input id="egwTopic" type="search" placeholder='Example: "perfection of character" or sanctuary'>
 
    <div class="egw-actions">
-    <button class="action-btn" id="prepareEgwSearch">Load Search Inside Website</button>
-    <button class="small-btn" id="copyEgwTopic">Copy Search Topic</button>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Reload Advanced Search</button>
+    <button class="action-btn" id="prepareEgwSearch" type="button">OPEN OFFICIAL EGW SEARCH</button>
+    <button class="small-btn" id="copyEgwTopic" type="button">Copy Search Topic</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">Open Advanced Search</a>
    </div>
-   <div class="status" id="egwSearchStatus">Enter a topic, then load the embedded EGW search page.</div>
-   <div class="egw-reference">
+   <div class="status" id="egwSearchStatus" aria-live="polite">Enter a topic, then open the official EGW search.</div>
+
+   <div class="egw-search-instructions">
     <h3>Your Search Topic</h3>
     <div class="egw-topic-display" id="egwTopicDisplay">No topic entered yet.</div>
-    <div class="status">After the official search page loads, paste this topic into its search field and submit the search there.</div>
-   </div>
-  </div>
 
-  <!-- EMBEDDED SEARCH PANEL -->
-  <div class="egw-embed-wrap" id="egwEmbeddedPanel">
-   <div class="egw-embed-head">
-    <h3>Official EGW Search — Embedded Viewer</h3>
-    <span class="status" id="egwFrameStatus">The search page has not been loaded yet.</span>
-   </div>
-   <div id="egwFramePlaceholder" class="egw-frame-placeholder">
-    <div>
-     <div style="font-size:38px;color:var(--gold)">⌕</div>
-     <h3 style="color:var(--gold2);font-weight:normal">EGW Search Viewer</h3>
-     <p>Enter a topic above and select <strong>Load Search Inside Website</strong>.</p>
+    <div class="egw-step">
+     <span class="egw-step-number">1</span>
+     <p>Enter a topic above and click OPEN OFFICIAL EGW SEARCH.</p>
+    </div>
+    <div class="egw-step">
+     <span class="egw-step-number">2</span>
+     <p>The official EGW Advanced Search opens in a new browser tab.</p>
+    </div>
+    <div class="egw-step">
+     <span class="egw-step-number">3</span>
+     <p>Paste your copied topic into the search field on the official EGW website.</p>
+    </div>
+    <div class="egw-step">
+     <span class="egw-step-number">4</span>
+     <p>Submit the search and examine the original sources and their context.</p>
     </div>
    </div>
-   <iframe
-    id="egwFrame"
-    class="egw-frame"
-    title="Official Ellen G. White Writings search"
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="clipboard-read; clipboard-write"
-    style="display:none"
-   ></iframe>
-   <div class="egw-embed-fallback" id="egwFrameFallback" hidden>
-    <strong style="color:var(--gold2)">If the official page does not appear:</strong>
-    <p class="status">
-     The EGW website may prevent other websites from displaying it
-     inside an embedded frame. This restriction cannot be bypassed
-     by changing this page's code.
-    </p>
-    <a class="resource-link" id="egwFallbackLink" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN OFFICIAL EGW SEARCH IN A NEW TAB →</a>
-   </div>
-   <p class="egw-embed-help">
-    The embedded page is provided by the official EGW website.
-    Your ministry website does not control its search engine or results.
-   </p>
   </div>
 
   <!-- REFERENCE HELPER -->
@@ -468,9 +439,9 @@ footer a{display:block;margin:7px 0}
     </div>
    </div>
    <div class="egw-actions">
-    <button class="action-btn" id="generateEgwReference">Generate Citation</button>
-    <button class="small-btn" id="copyEgwReference">Copy Citation</button>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Verify in Embedded Library</button>
+    <button class="action-btn" id="generateEgwReference" type="button">Generate Citation</button>
+    <button class="small-btn" id="copyEgwReference" type="button">Copy Citation</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">Verify in Official Library</a>
    </div>
    <div class="egw-reference">
     <h3>Prepared Reference</h3>
@@ -483,7 +454,7 @@ footer a{display:block;margin:7px 0}
   <div class="section-head" style="margin-top:50px">
    <div class="eyebrow">Research Tool 03</div>
    <h2>Explore the EGW Collections</h2>
-   <p>Select a collection to load the official EGW research page in the embedded viewer above.</p>
+   <p>Select a collection to open the official EGW research resources.</p>
   </div>
 
   <div class="grid">
@@ -491,37 +462,37 @@ footer a{display:block;margin:7px 0}
     <div class="card-icon">📚</div>
     <h3>Published Books</h3>
     <p>Search published books, locate a title, and investigate specific pages and paragraphs.</p>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BOOK SEARCH →</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN BOOK SEARCH →</a>
    </div>
    <div class="card egw-category">
     <div class="card-icon">📰</div>
     <h3>Periodicals</h3>
     <p>Research articles and periodical publications, including historical writings.</p>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD PERIODICAL SEARCH →</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN PERIODICAL SEARCH →</a>
    </div>
    <div class="card egw-category">
     <div class="card-icon">✉</div>
     <h3>Letters and Manuscripts</h3>
     <p>Locate available research materials and investigate historical context and references.</p>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD COLLECTION SEARCH →</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN COLLECTION SEARCH →</a>
    </div>
    <div class="card egw-category">
     <div class="card-icon">📖</div>
     <h3>Bible References</h3>
     <p>Investigate Bible passages and their relationship to EGW research materials.</p>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BIBLE REFERENCE SEARCH →</button>
+    <a class="small-btn" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN BIBLE REFERENCE SEARCH →</a>
    </div>
    <div class="card egw-category">
     <div class="card-icon">🔎</div>
     <h3>Reference Collections</h3>
     <p>Explore supporting reference resources and research collections available on the official site.</p>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD REFERENCE SEARCH →</button>
+    <a class="small-btn" href="https://egwwritings.org/" target="_blank" rel="noopener">OPEN REFERENCE LIBRARY →</a>
    </div>
    <div class="card egw-category">
     <div class="card-icon">🌐</div>
     <h3>Multiple Languages</h3>
     <p>Access the official EGW writings website and its available language collections.</p>
-    <button class="small-btn" type="button" data-egw-load="https://egwwritings.org/">LOAD LANGUAGE LIBRARY →</button>
+    <a class="small-btn" href="https://egwwritings.org/" target="_blank" rel="noopener">OPEN LANGUAGE LIBRARY →</a>
    </div>
   </div>
 
@@ -815,16 +786,22 @@ function getSelectedText(){
 async function copyText(text){
  if(!text){alert("Please select or enter text first.");return;}
  try{
-  await navigator.clipboard.writeText(text);
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   throw new Error("Clipboard unavailable");
+  }
   alert("Copied successfully.");
  }catch(error){
   const textarea=document.createElement("textarea");
   textarea.value=text;
+  textarea.style.position="fixed";
+  textarea.style.left="-9999px";
   document.body.appendChild(textarea);
   textarea.select();
-  document.execCommand("copy");
+  const copied=document.execCommand("copy");
   textarea.remove();
-  alert("Copied successfully.");
+  alert(copied?"Copied successfully.":"Unable to copy automatically. Please copy the text manually.");
  }
 }
 
@@ -895,6 +872,7 @@ async function searchBible(page=1){
    const resultBox=document.createElement("div");
    resultBox.className="result";
    const reference=document.createElement("button");
+   reference.type="button";
    reference.textContent=(book?book.name:"Book")+" "+result.chapter+":"+result.verse;
    reference.addEventListener("click",async()=>{
     if(!book)return;
@@ -931,76 +909,132 @@ document.getElementById("nextPage").addEventListener("click",()=>{
  if(currentSearchPage<totalSearchPages)searchBible(currentSearchPage+1);
 });
 
-/* EGW EMBEDDED SEARCH */
+/* EGW TOPIC SEARCH — NEW TAB VERSION */
+
 const egwTopic=document.getElementById("egwTopic");
 const egwSearchStatus=document.getElementById("egwSearchStatus");
 const egwTopicDisplay=document.getElementById("egwTopicDisplay");
-const egwFrame=document.getElementById("egwFrame");
-const egwFrameStatus=document.getElementById("egwFrameStatus");
-const egwFramePlaceholder=document.getElementById("egwFramePlaceholder");
-const egwFrameFallback=document.getElementById("egwFrameFallback");
-const egwFallbackLink=document.getElementById("egwFallbackLink");
 
 const EGW_ADVANCED_URL="https://m.egwwritings.org/advsearch?lang=en";
 
-function loadEgwInside(url=EGW_ADVANCED_URL){
- egwFrameFallback.hidden=true;
- egwFramePlaceholder.style.display="none";
- egwFrame.style.display="block";
- egwFrameStatus.textContent="Attempting to load the official EGW page...";
- egwFallbackLink.href=url;
- egwFrame.src=url;
-
- document.getElementById("egwEmbeddedPanel").scrollIntoView({
-  behavior:"smooth",block:"start"
- });
-
- /*
-  Browsers do not allow this website to inspect a cross-origin
-  iframe. Therefore, a blocked-frame error cannot be reliably
-  detected by this page's JavaScript. The fallback link remains
-  available if the frame is blank or displays a refusal message.
- */
- window.setTimeout(()=>{
-  egwFrameFallback.hidden=false;
-  egwFrameStatus.textContent="If the viewer is blank or blocked, use the official-page link below.";
- },4500);
+function displayEgwTopic(query){
+ egwTopicDisplay.textContent=query;
 }
 
-document.getElementById("prepareEgwSearch").addEventListener("click",async()=>{
- const query=egwTopic.value.trim();
- if(!query){
-  setStatus(egwSearchStatus,"Please enter a research topic.");
-  return;
- }
+function copyEgwTopicFallback(query){
+ const temporaryInput=document.createElement("textarea");
+ temporaryInput.value=query;
+ temporaryInput.style.position="fixed";
+ temporaryInput.style.left="-9999px";
 
- egwTopicDisplay.textContent=query;
+ document.body.appendChild(temporaryInput);
+ temporaryInput.focus();
+ temporaryInput.select();
+
+ let copied=false;
 
  try{
-  await navigator.clipboard.writeText(query);
-  setStatus(egwSearchStatus,"Your topic has been copied. Paste it into the search field inside the EGW viewer below.");
+  copied=document.execCommand("copy");
  }catch(error){
-  setStatus(egwSearchStatus,"Your topic is ready. Select Copy Search Topic, then paste it into the EGW search field.");
+  copied=false;
  }
 
- loadEgwInside(EGW_ADVANCED_URL);
-});
+ temporaryInput.remove();
+ return copied;
+}
 
-document.getElementById("copyEgwTopic").addEventListener("click",()=>{
+async function copyEgwTopicSafely(query){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(query);
+   return true;
+  }
+ }catch(error){
+  // Continue with the fallback method.
+ }
+
+ return copyEgwTopicFallback(query);
+}
+
+/* MAIN EGW SEARCH BUTTON */
+document.getElementById("prepareEgwSearch").addEventListener("click",async function(){
+
  const query=egwTopic.value.trim();
+
  if(!query){
-  setStatus(egwSearchStatus,"Enter a topic first.");
+  setStatus(egwSearchStatus,"Please enter a research topic first.",true);
+  egwTopic.focus();
   return;
  }
- egwTopicDisplay.textContent=query;
- copyText(query);
+
+ displayEgwTopic(query);
+
+ /*
+  Open the tab immediately inside the click event.
+  This reduces the chance of the browser blocking the new tab.
+ */
+ const searchTab=window.open(EGW_ADVANCED_URL,"_blank");
+
+ if(!searchTab){
+  setStatus(
+   egwSearchStatus,
+   "Your browser blocked the new tab. Allow pop-ups for this website, then try again.",
+   true
+  );
+  return;
+ }
+
+ setStatus(egwSearchStatus,"Official EGW Advanced Search opened. Preparing your search topic...");
+
+ const copied=await copyEgwTopicSafely(query);
+
+ if(copied){
+  setStatus(
+   egwSearchStatus,
+   "Your topic has been copied. Go to the new EGW tab and paste it into the search field."
+  );
+ }else{
+  setStatus(
+   egwSearchStatus,
+   "The official EGW page has opened. Your topic is displayed below. Copy it and paste it into the EGW search field."
+  );
+ }
 });
 
-document.querySelectorAll("[data-egw-load]").forEach(button=>{
- button.addEventListener("click",()=>{
-  const url=button.getAttribute("data-egw-load");
-  loadEgwInside(url);
- });
+/* ENTER KEY ALSO STARTS SEARCH */
+egwTopic.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  event.preventDefault();
+  document.getElementById("prepareEgwSearch").click();
+ }
+});
+
+/* COPY TOPIC BUTTON */
+document.getElementById("copyEgwTopic").addEventListener("click",async function(){
+
+ const query=egwTopic.value.trim();
+
+ if(!query){
+  setStatus(egwSearchStatus,"Enter a research topic first.",true);
+  egwTopic.focus();
+  return;
+ }
+
+ displayEgwTopic(query);
+
+ const copied=await copyEgwTopicSafely(query);
+
+ if(copied){
+  setStatus(
+   egwSearchStatus,
+   "Topic copied successfully. You can now paste it into the official EGW search page."
+  );
+ }else{
+  setStatus(
+   egwSearchStatus,
+   "Automatic copying was blocked. Select and copy the topic displayed below."
+  );
+ }
 });
 
 /* EGW CITATION HELPER */
