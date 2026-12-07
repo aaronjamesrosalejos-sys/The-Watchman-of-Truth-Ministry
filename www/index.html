@@ -460,6 +460,169 @@ footer a{display:block;margin:6px 0}
  .belief-card{align-items:flex-start}
  .status-pill{display:none}
 }
+
+/* EGW OFFLINE READER */
+.egw-offline-panel{
+ background:linear-gradient(145deg,#172b42,#0e1c2e);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:22px;
+ margin:20px 0;
+}
+.egw-offline-panel h3{
+ color:var(--gold2);
+ font-weight:normal;
+ margin-top:0;
+}
+.egw-offline-description,
+.egw-offline-source p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+.egw-offline-status{
+ background:#0c1727;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:11px 13px;
+ margin:15px 0;
+ color:var(--gold2);
+ font-size:12px;
+}
+.egw-offline-controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.egw-offline-controls select{
+ width:100%;
+}
+.egw-offline-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:14px;
+}
+.egw-offline-search{
+ background:#0c1727;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ margin-top:20px;
+}
+.egw-offline-search-row{
+ display:flex;
+ gap:9px;
+ margin-top:8px;
+}
+.egw-offline-search-row input{
+ flex:1;
+ min-width:0;
+}
+.egw-offline-results{
+ display:grid;
+ gap:9px;
+ margin-top:12px;
+}
+.egw-offline-result{
+ width:100%;
+ text-align:left;
+ background:#14243a;
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:12px;
+ cursor:pointer;
+}
+.egw-offline-result:hover{
+ border-color:var(--gold);
+}
+.egw-offline-result strong{
+ display:block;
+ color:var(--gold2);
+ margin-bottom:5px;
+}
+.egw-offline-result span{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+.egw-offline-reading{
+ background:#f4f0e6;
+ color:#252525;
+ border-radius:10px;
+ padding:clamp(17px,4vw,34px);
+ margin-top:20px;
+}
+.egw-offline-reading h3{
+ color:#74551f;
+ font-family:Georgia,serif;
+ font-size:23px;
+ margin:0 0 8px;
+}
+.egw-offline-reading .egw-chapter-meta{
+ color:#686868;
+ font-size:11px;
+ margin-bottom:22px;
+ border-bottom:1px solid #d8d0c0;
+ padding-bottom:12px;
+}
+.egw-offline-reading .egw-chapter-text{
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:16px;
+ line-height:1.85;
+ overflow-wrap:anywhere;
+}
+.egw-offline-reading .egw-chapter-text p{
+ margin:0 0 17px;
+ white-space:pre-wrap;
+}
+.egw-offline-footnotes{
+ border-top:1px solid #d8d0c0;
+ margin-top:25px;
+ padding-top:17px;
+}
+.egw-offline-footnotes h4{
+ color:#74551f;
+ font-family:Georgia,serif;
+ font-weight:normal;
+ margin:0 0 12px;
+}
+.egw-offline-footnotes ol{
+ padding-left:24px;
+}
+.egw-offline-footnotes li{
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:8px;
+}
+.egw-offline-empty{
+ text-align:center;
+ padding:30px 10px;
+}
+.egw-offline-empty p{
+ color:#666;
+ font-size:13px;
+}
+.egw-offline-source{
+ border-top:1px solid var(--border);
+ margin-top:20px;
+ padding-top:15px;
+}
+.egw-offline-source strong{
+ color:var(--gold2);
+}
+.egw-offline-source a:not(.resource-link){
+ color:var(--gold2);
+}
+@media(max-width:650px){
+ .egw-offline-controls{grid-template-columns:1fr}
+ .egw-offline-search-row{flex-direction:column}
+ .egw-offline-search-row button{width:100%}
+ .egw-offline-reading .egw-chapter-text{font-size:15px}
+}
+
 </style>
 </head>
 
@@ -665,8 +828,8 @@ footer a{display:block;margin:6px 0}
 <section class="page-section" id="egw">
  <div class="page-heading">
   <div class="eyebrow">Spirit of Prophecy Research</div>
-  <h2>EGW Complete Writings Research Library</h2>
-  <p>Locate, study, and document Ellen G. White references using the official Ellen G. White Writings resources.</p>
+  <h2>EGW Writings Research Library</h2>
+  <p>Study three searchable offline Ellen G. White books and access the official EGW Writings resources for further research.</p>
  </div>
 
  <div class="egw-intro">
@@ -676,6 +839,72 @@ footer a{display:block;margin:6px 0}
   <div class="hero-actions">
    <button class="btn gold" type="button" data-egw-load="https://egwwritings.org/">LOAD OFFICIAL EGW LIBRARY HERE</button>
    <button class="btn outline" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD ADVANCED SEARCH HERE</button>
+  </div>
+ </div>
+
+
+ <div class="egw-offline-panel" id="egwOfflineReader">
+  <div class="eyebrow">Offline Research Tool 01</div>
+  <h3>EGW Offline Book Library</h3>
+  <p class="egw-offline-description">
+   Read and search three downloaded Ellen G. White books without an internet connection.
+   Your selected book and chapter are loaded from this device.
+  </p>
+
+  <div class="egw-offline-status" id="egwOfflineStatus">
+   Loading the offline EGW collection...
+  </div>
+
+  <div class="egw-offline-controls">
+   <div>
+    <label for="egwOfflineBook">Select a book</label>
+    <select id="egwOfflineBook" disabled>
+     <option value="">Loading books...</option>
+    </select>
+   </div>
+   <div>
+    <label for="egwOfflineChapter">Select a chapter</label>
+    <select id="egwOfflineChapter" disabled>
+     <option value="">Select a book first</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="egw-offline-actions">
+   <button class="small-btn" id="egwOfflinePrevious" type="button" disabled>← Previous Chapter</button>
+   <button class="small-btn" id="egwOfflineNext" type="button" disabled>Next Chapter →</button>
+   <button class="small-btn" id="egwOfflineCopyChapter" type="button" disabled>Copy Chapter</button>
+   <button class="small-btn" id="egwOfflineCopyCitation" type="button" disabled>Copy Chapter Reference</button>
+  </div>
+
+  <div class="egw-offline-search">
+   <label for="egwOfflineSearch">Search all three offline books</label>
+   <div class="egw-offline-search-row">
+    <input id="egwOfflineSearch" type="search" placeholder="Search a word, phrase, or Bible topic..." disabled>
+    <button class="action-btn" id="egwOfflineSearchButton" type="button" disabled>Search</button>
+   </div>
+   <div class="status" id="egwOfflineSearchStatus">
+    Search becomes available after the offline collection loads.
+   </div>
+   <div id="egwOfflineResults" class="egw-offline-results"></div>
+  </div>
+
+  <div class="egw-offline-reading" id="egwOfflineReading">
+   <div class="egw-offline-empty">
+    <h3>Offline EGW Reader</h3>
+    <p>Select a book and chapter to begin reading.</p>
+   </div>
+  </div>
+
+  <div class="egw-offline-source">
+   <strong>Offline collection sources</strong>
+   <p>Author: Ellen G. White. Text editions are supplied through Project Gutenberg. This offline collection currently contains three books, not the complete EGW writings.</p>
+   <p>
+    <a href="https://www.gutenberg.org/ebooks/25833" target="_blank" rel="noopener">The Great Controversy</a> ·
+    <a href="https://www.gutenberg.org/ebooks/62102" target="_blank" rel="noopener">Education</a> ·
+    <a href="https://www.gutenberg.org/ebooks/79498" target="_blank" rel="noopener">Patriarchs and Prophets</a>
+   </p>
+   <a class="resource-link" href="https://egwwritings.org/" target="_blank" rel="noopener">VERIFY WITH THE OFFICIAL EGW WRITINGS LIBRARY →</a>
   </div>
  </div>
 
@@ -1062,7 +1291,7 @@ const standaloneSections={
  },
  egw:{
   title:"EGW Library",
-  subtitle:"ELLEN G. WHITE · COMPLETE WRITINGS"
+  subtitle:"ELLEN G. WHITE · 3 OFFLINE BOOKS"
  },
  beliefs:{
   title:"28 Fundamental Beliefs",
@@ -1562,6 +1791,440 @@ document.getElementById("previousPage").addEventListener("click",()=>{
 document.getElementById("nextPage").addEventListener("click",()=>{
  if(currentSearchPage<totalSearchPages)searchBible(currentSearchPage+1);
 });
+
+
+/* EGW OFFLINE BOOK READER */
+(()=>{
+ const definitions=[
+  {
+   id:"great-controversy",
+   title:"The Great Controversy",
+   file:"./data/egw/great-controversy.json"
+  },
+  {
+   id:"education",
+   title:"Education",
+   file:"./data/egw/education.json"
+  },
+  {
+   id:"patriarchs-and-prophets",
+   title:"Patriarchs and Prophets",
+   file:"./data/egw/patriarchs-and-prophets.json"
+  }
+ ];
+
+ const bookSelect=document.getElementById("egwOfflineBook");
+ const chapterSelect=document.getElementById("egwOfflineChapter");
+ const status=document.getElementById("egwOfflineStatus");
+ const searchInput=document.getElementById("egwOfflineSearch");
+ const searchButton=document.getElementById("egwOfflineSearchButton");
+ const searchStatus=document.getElementById("egwOfflineSearchStatus");
+ const results=document.getElementById("egwOfflineResults");
+ const reading=document.getElementById("egwOfflineReading");
+ const previousButton=document.getElementById("egwOfflinePrevious");
+ const nextButton=document.getElementById("egwOfflineNext");
+ const copyChapterButton=document.getElementById("egwOfflineCopyChapter");
+ const copyCitationButton=document.getElementById("egwOfflineCopyCitation");
+
+ if(!bookSelect||!chapterSelect||!reading)return;
+
+ const books=new Map();
+ let currentBook=null;
+ let currentChapter=null;
+ let pendingSearchTerm="";
+
+ function setOfflineStatus(message,isError=false){
+  status.textContent=message;
+  status.style.color=isError?"#ffb4a9":"var(--gold2)";
+ }
+
+ function makeTextElement(tag,className,text){
+  const element=document.createElement(tag);
+  if(className)element.className=className;
+  element.textContent=text;
+  return element;
+ }
+
+ function getCurrentChapter(){
+  if(!currentBook||!currentChapter)return null;
+  return currentBook.chapters.find(
+   chapter=>Number(chapter.number)===Number(currentChapter)
+  )||null;
+ }
+
+ function updateNavigation(){
+  const chapter=getCurrentChapter();
+  const index=currentBook
+   ?currentBook.chapters.findIndex(
+     item=>Number(item.number)===Number(currentChapter)
+    )
+   :-1;
+
+  previousButton.disabled=index<=0;
+  nextButton.disabled=index<0||index>=currentBook.chapters.length-1;
+  copyChapterButton.disabled=!chapter;
+  copyCitationButton.disabled=!chapter;
+ }
+
+ function renderChapter(){
+  const chapter=getCurrentChapter();
+  if(!chapter)return;
+
+  currentChapter=Number(chapter.number);
+  chapterSelect.value=String(currentChapter);
+
+  reading.replaceChildren();
+
+  const title=makeTextElement("h3","",chapter.title);
+  const meta=makeTextElement(
+   "div",
+   "egw-chapter-meta",
+   currentBook.title+" · Chapter "+chapter.number
+  );
+
+  reading.append(title,meta);
+
+  const textContainer=makeTextElement("div","egw-chapter-text","");
+  const paragraphs=String(chapter.text||"")
+   .split(/\n\s*\n/)
+   .map(value=>value.trim())
+   .filter(Boolean);
+
+  let firstMatch=null;
+
+  paragraphs.forEach(paragraph=>{
+   const paragraphElement=document.createElement("p");
+   const term=pendingSearchTerm;
+   const index=term
+    ?paragraph.toLocaleLowerCase().indexOf(term.toLocaleLowerCase())
+    :-1;
+
+   if(index>=0){
+    paragraphElement.appendChild(
+     document.createTextNode(paragraph.slice(0,index))
+    );
+
+    const mark=document.createElement("mark");
+    mark.textContent=paragraph.slice(index,index+term.length);
+    mark.style.background="#f2d27a";
+    mark.style.color="#252525";
+    mark.style.padding="2px 3px";
+    mark.style.borderRadius="3px";
+
+    paragraphElement.appendChild(mark);
+    paragraphElement.appendChild(
+     document.createTextNode(paragraph.slice(index+term.length))
+    );
+
+    if(!firstMatch)firstMatch=mark;
+   }else{
+    paragraphElement.textContent=paragraph;
+   }
+
+   textContainer.appendChild(paragraphElement);
+  });
+
+  pendingSearchTerm="";
+
+
+  reading.appendChild(textContainer);
+
+  const footnotes=Array.isArray(chapter.footnotes)
+   ?chapter.footnotes:[];
+  if(footnotes.length){
+   const footnoteSection=makeTextElement("div","egw-offline-footnotes","");
+   footnoteSection.appendChild(makeTextElement("h4","","Chapter Footnotes"));
+
+   const list=document.createElement("ol");
+   footnotes.forEach(note=>{
+    const item=document.createElement("li");
+    item.value=Number(note.number)||1;
+    item.textContent=String(note.text||"");
+    list.appendChild(item);
+   });
+
+   footnoteSection.appendChild(list);
+   reading.appendChild(footnoteSection);
+  }
+
+  updateNavigation();
+
+  if(firstMatch){
+   firstMatch.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+   });
+  }
+ }
+
+ function selectBook(bookId){
+  currentBook=books.get(bookId);
+  if(!currentBook)return;
+
+  chapterSelect.replaceChildren();
+
+  currentBook.chapters.forEach(chapter=>{
+   const option=document.createElement("option");
+   option.value=String(chapter.number);
+   option.textContent="Chapter "+chapter.number+" — "+chapter.title;
+   chapterSelect.appendChild(option);
+  });
+
+  currentChapter=Number(currentBook.chapters[0].number);
+  chapterSelect.value=String(currentChapter);
+  renderChapter();
+ }
+
+ function moveChapter(direction){
+  if(!currentBook)return;
+
+  const index=currentBook.chapters.findIndex(
+   chapter=>Number(chapter.number)===Number(currentChapter)
+  );
+  const next=currentBook.chapters[index+direction];
+
+  if(next){
+   currentChapter=Number(next.number);
+   renderChapter();
+  }
+ }
+
+ function buildChapterCitation(){
+  const chapter=getCurrentChapter();
+  if(!chapter)return "";
+
+  return currentBook.title+", chapter "+chapter.number+
+   " — "+chapter.title;
+ }
+
+ function buildChapterText(){
+  const chapter=getCurrentChapter();
+  if(!chapter)return "";
+
+  let output=currentBook.title+"\n"+
+   "Chapter "+chapter.number+" — "+chapter.title+"\n\n"+
+   chapter.text;
+
+  if(chapter.footnotes&&chapter.footnotes.length){
+   output+="\n\nFOOTNOTES\n";
+   chapter.footnotes.forEach(note=>{
+    output+="["+note.number+"] "+note.text+"\n";
+   });
+  }
+
+  return output;
+ }
+
+ async function copyOfflineText(text,message){
+  try{
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(text);
+   }else{
+    const area=document.createElement("textarea");
+    area.value=text;
+    area.style.position="fixed";
+    area.style.opacity="0";
+    document.body.appendChild(area);
+    area.select();
+    const copied=document.execCommand("copy");
+    area.remove();
+    if(!copied)throw new Error("Copy unavailable");
+   }
+   setOfflineStatus(message);
+  }catch(error){
+   setOfflineStatus("Copy was not available. Please select and copy the text manually.",true);
+  }
+ }
+
+ function openSearchResult(bookId,chapterNumber){
+  pendingSearchTerm=searchInput.value.trim();
+
+  results.replaceChildren();
+  searchStatus.textContent="Opened the matching passage in the offline reader.";
+
+  selectBook(bookId);
+  currentChapter=Number(chapterNumber);
+  renderChapter();
+
+  reading.scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+ }
+
+ function performSearch(){
+  const query=searchInput.value.trim().toLocaleLowerCase();
+
+  results.replaceChildren();
+
+  if(!query){
+   searchStatus.textContent="Enter a word or phrase to search the offline books.";
+   return;
+  }
+
+  const matches=[];
+  let total=0;
+
+  books.forEach(book=>{
+   book.chapters.forEach(chapter=>{
+    const text=String(chapter.text||"");
+    const lower=text.toLocaleLowerCase();
+    let position=lower.indexOf(query);
+
+    if(position!==-1){
+     total++;
+     if(matches.length<50){
+      const start=Math.max(0,position-110);
+      const end=Math.min(text.length,position+query.length+180);
+      let excerpt=text.slice(start,end).replace(/\s+/g," ").trim();
+
+      if(start>0)excerpt="…"+excerpt;
+      if(end<text.length)excerpt+="…";
+
+      matches.push({
+       bookId:book.id,
+       bookTitle:book.title,
+       chapterNumber:chapter.number,
+       chapterTitle:chapter.title,
+       excerpt
+      });
+     }
+    }
+   });
+  });
+
+  if(!total){
+   searchStatus.textContent="No matches found in the three offline books.";
+   return;
+  }
+
+  searchStatus.textContent=
+   "Found "+total+" matching chapters. Showing "+
+   matches.length+" results"+(total>50?" (first 50 shown).":".");
+
+  matches.forEach(match=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="egw-offline-result";
+
+   const heading=makeTextElement(
+    "strong",
+    "",
+    match.bookTitle+" · Chapter "+match.chapterNumber+
+    " — "+match.chapterTitle
+   );
+   const excerpt=makeTextElement("span","",match.excerpt);
+
+   button.append(heading,excerpt);
+   button.addEventListener("click",()=>{
+    openSearchResult(match.bookId,match.chapterNumber);
+   });
+
+   results.appendChild(button);
+  });
+ }
+
+ async function loadBooks(){
+  try{
+   const loaded=await Promise.all(definitions.map(async definition=>{
+    const response=await fetch(definition.file);
+    if(!response.ok){
+     throw new Error("Unable to load "+definition.title);
+    }
+
+    const data=await response.json();
+
+    if(!Array.isArray(data.chapters)||!data.chapters.length){
+     throw new Error("Invalid chapter data for "+definition.title);
+    }
+
+    return {
+     ...data,
+     id:definition.id,
+     title:data.title||definition.title
+    };
+   }));
+
+   loaded.forEach(book=>books.set(book.id,book));
+
+   bookSelect.replaceChildren();
+   definitions.forEach(definition=>{
+    const book=books.get(definition.id);
+    const option=document.createElement("option");
+    option.value=definition.id;
+    option.textContent=book.title+" ("+book.chapters.length+" chapters)";
+    bookSelect.appendChild(option);
+   });
+
+   bookSelect.disabled=false;
+   chapterSelect.disabled=false;
+   searchInput.disabled=false;
+   searchButton.disabled=false;
+
+   selectBook(definitions[0].id);
+
+   const totalChapters=loaded.reduce(
+    (sum,book)=>sum+book.chapters.length,0
+   );
+
+   const totalFootnotes=loaded.reduce(
+    (sum,book)=>sum+book.chapters.reduce(
+     (chapterSum,chapter)=>chapterSum+
+      (Array.isArray(chapter.footnotes)?chapter.footnotes.length:0),0
+    ),0
+   );
+
+   setOfflineStatus(
+    "Offline collection ready · "+loaded.length+
+    " books · "+totalChapters+" chapters · "+
+    totalFootnotes+" footnotes."
+   );
+
+   searchStatus.textContent=
+    "Search across all three books. Results open the matching chapter.";
+
+  }catch(error){
+   console.error("EGW offline library:",error);
+   setOfflineStatus(
+    "The offline collection could not load. Check that the three JSON files exist in www/data/egw/ and rebuild the app.",
+    true
+   );
+   searchStatus.textContent="Offline search is unavailable.";
+  }
+ }
+
+ bookSelect.addEventListener("change",()=>{
+  selectBook(bookSelect.value);
+ });
+
+ chapterSelect.addEventListener("change",()=>{
+  currentChapter=Number(chapterSelect.value);
+  renderChapter();
+ });
+
+ previousButton.addEventListener("click",()=>moveChapter(-1));
+ nextButton.addEventListener("click",()=>moveChapter(1));
+
+ copyChapterButton.addEventListener("click",()=>{
+  copyOfflineText(buildChapterText(),"Chapter copied.");
+ });
+
+ copyCitationButton.addEventListener("click",()=>{
+  copyOfflineText(
+   buildChapterCitation(),
+   "Chapter reference copied. This is a chapter locator, not a page citation."
+  );
+ });
+
+ searchButton.addEventListener("click",performSearch);
+
+ searchInput.addEventListener("keydown",event=>{
+  if(event.key==="Enter")performSearch();
+ });
+
+ loadBooks();
+
+})();
 
 /* EGW EMBEDDED SEARCH */
 const egwTopic=document.getElementById("egwTopic");
