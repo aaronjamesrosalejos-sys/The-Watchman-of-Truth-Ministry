@@ -109,51 +109,57 @@ button{cursor:pointer}
 }
 .bible-back-btn[hidden]{display:none}
 
-body.bible-mode .sidebar,
-body.bible-mode .overlay,
-body.bible-mode footer{
+body.standalone-mode .sidebar,
+body.standalone-mode .overlay,
+body.standalone-mode footer{
  display:none!important;
 }
 
-body.bible-mode .main{
+body.standalone-mode .main{
  margin-left:0!important;
  width:100%;
 }
 
-body.bible-mode .menu-btn{
+body.standalone-mode .menu-btn{
  display:none!important;
 }
 
-body.bible-mode #bibleBackBtn{
+body.standalone-mode #bibleBackBtn{
  display:inline-flex;
 }
 
-body.bible-mode .topbar{
+body.standalone-mode .topbar{
  padding-left:clamp(14px,4vw,40px);
  padding-right:clamp(14px,4vw,40px);
 }
 
-body.bible-mode .page-content{
+body.standalone-mode .page-content{
  width:min(1100px,94%);
  padding-top:25px;
 }
 
-body.bible-mode .page-section:not(#bible){
+body.standalone-mode .page-section:not(.standalone-active){
  display:none!important;
 }
 
-body.bible-mode #bible{
+body.standalone-mode #bible.standalone-active{
  display:block!important;
  border-top:0;
  padding-top:0;
  padding-bottom:35px;
 }
 
-body.bible-mode #bible .page-heading{
+body.standalone-mode .page-section.standalone-active{
+ display:block!important;
+ border-top:0;
+ padding-top:0;
+}
+
+body.standalone-mode #bible .page-heading{
  margin-bottom:25px;
 }
 
-body.bible-mode #bible .card{
+body.standalone-mode #bible .card{
  margin-bottom:20px;
 }
 .page-content{padding:30px 0 65px}
@@ -1040,7 +1046,8 @@ menuBtn.addEventListener("click",()=>{
 });
 overlay.addEventListener("click",closeSidebar);
 
-/* DEDICATED BIBLE VIEW NAVIGATION */
+/* DEDICATED MINISTRY SECTION NAVIGATION */
+
 const bibleBackBtn=document.getElementById("bibleBackBtn");
 const topbarTitle=document.querySelector(".topbar-title");
 const topbarSubtitle=document.querySelector(".topbar-sub");
@@ -1048,56 +1055,126 @@ const topbarSubtitle=document.querySelector(".topbar-sub");
 const dashboardTitle="Ministry Dashboard";
 const dashboardSubtitle="THE WATCHMAN OF TRUTH MINISTRY";
 
-function setBibleView(active){
- document.body.classList.toggle("bible-mode",active);
+const standaloneSections={
+ bible:{
+  title:"Holy Bible",
+  subtitle:"KING JAMES VERSION · OFFLINE"
+ },
+ egw:{
+  title:"EGW Library",
+  subtitle:"ELLEN G. WHITE · COMPLETE WRITINGS"
+ },
+ beliefs:{
+  title:"28 Fundamental Beliefs",
+  subtitle:"SEVENTH-DAY ADVENTIST BIBLICAL DOCTRINES"
+ },
+ studio:{
+  title:"Research Studio",
+  subtitle:"MINISTRY RESEARCH WORKSPACE"
+ },
+ library:{
+  title:"Research Library",
+  subtitle:"BIBLICAL AND THEOLOGICAL RESOURCES"
+ },
+ about:{
+  title:"About the Ministry",
+  subtitle:"THE WATCHMAN OF TRUTH MINISTRY"
+ }
+};
+
+function setStandaloneView(sectionId){
+ const active=Boolean(standaloneSections[sectionId]);
+
+ document.body.classList.toggle("standalone-mode",active);
+
+ document.querySelectorAll(".page-section").forEach(section=>{
+  section.classList.toggle(
+   "standalone-active",
+   active && section.id===sectionId
+  );
+ });
 
  if(active){
-  topbarTitle.textContent="Holy Bible";
-  topbarSubtitle.textContent="KING JAMES VERSION · OFFLINE";
+  topbarTitle.textContent=standaloneSections[sectionId].title;
+  topbarSubtitle.textContent=standaloneSections[sectionId].subtitle;
   bibleBackBtn.hidden=false;
   closeSidebar();
  }else{
   topbarTitle.textContent=dashboardTitle;
   topbarSubtitle.textContent=dashboardSubtitle;
   bibleBackBtn.hidden=true;
-
-  document.querySelectorAll(".sidebar-nav a").forEach(link=>{
-   link.classList.toggle("active",link.getAttribute("href")==="#home");
-  });
  }
+
+ document.querySelectorAll(".sidebar-nav a").forEach(link=>{
+  link.classList.toggle(
+   "active",
+   active
+    ? link.getAttribute("href")==="#"+sectionId
+    : link.getAttribute("href")==="#home"
+  );
+ });
 }
 
-function openBibleView(){
- if(window.location.hash!=="#bible"){
-  history.pushState({bibleView:true},"","#bible");
+function openStandaloneView(sectionId){
+ if(!standaloneSections[sectionId])return;
+
+ if(window.location.hash!=="#"+sectionId){
+  history.pushState(
+   {standaloneSection:sectionId},
+   "",
+   "#"+sectionId
+  );
  }
- setBibleView(true);
- window.scrollTo({top:0,behavior:"instant"});
+
+ setStandaloneView(sectionId);
+ window.scrollTo({top:0,behavior:"auto"});
 }
 
-function closeBibleView(){
- if(window.location.hash==="#bible"){
-  history.replaceState({},"",window.location.pathname+window.location.search);
+function closeStandaloneView(){
+ if(window.location.hash){
+  history.replaceState(
+   {},
+   "",
+   window.location.pathname+window.location.search
+  );
  }
- setBibleView(false);
- window.scrollTo({top:0,behavior:"instant"});
+
+ setStandaloneView(null);
+ window.scrollTo({top:0,behavior:"auto"});
 }
 
-document.querySelectorAll('a[href="#bible"]').forEach(link=>{
+/* Handle sidebar links and dashboard cards */
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
  link.addEventListener("click",event=>{
-  event.preventDefault();
-  openBibleView();
+  const sectionId=link.getAttribute("href").slice(1);
+
+  if(sectionId==="home"){
+   event.preventDefault();
+   closeStandaloneView();
+   return;
+  }
+
+  if(standaloneSections[sectionId]){
+   event.preventDefault();
+   openStandaloneView(sectionId);
+  }
  });
 });
 
-bibleBackBtn.addEventListener("click",closeBibleView);
+/* Back to Dashboard button */
+bibleBackBtn.addEventListener("click",closeStandaloneView);
 
+/* Browser and Android back navigation */
 window.addEventListener("popstate",()=>{
- setBibleView(window.location.hash==="#bible");
+ const sectionId=window.location.hash.slice(1);
+ setStandaloneView(sectionId);
 });
 
-if(window.location.hash==="#bible"){
- setBibleView(true);
+/* Support direct links to individual sections */
+const initialSection=window.location.hash.slice(1);
+
+if(standaloneSections[initialSection]){
+ setStandaloneView(initialSection);
 }
 
 /* EXISTING DASHBOARD NAVIGATION */
