@@ -1,620 +1,929 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b2b">
+<meta name="theme-color" content="#0b1422">
 <meta name="description" content="The Watchman of Truth Ministry - KJV Bible, Ellen G. White research library, SDA beliefs and theological education.">
-<title>The Watchman of Truth Ministry</title>
+<title>The Watchman of Truth Ministry | Research Dashboard</title>
 
 <style>
 :root{
- --bg:#101b2b;--bg2:#17263a;--panel:#1c2d43;
- --gold:#d6b56d;--gold2:#f0d99d;--white:#f7f5ef;
- --muted:#b5c0cf;--border:rgba(214,181,109,.22);
- --radius:14px
+ --bg:#0b1422;
+ --sidebar:#101d30;
+ --panel:#17263a;
+ --panel2:#1d3048;
+ --gold:#d6b56d;
+ --gold2:#f0d99d;
+ --white:#f7f5ef;
+ --muted:#a8b5c6;
+ --border:rgba(214,181,109,.17);
+ --green:#82c6a0;
+ --blue:#83b8e8;
+ --red:#e79a91;
+ --radius:13px;
+ --sidebar-width:255px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Georgia,"Times New Roman",serif;line-height:1.65
+}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
-.container{width:min(1180px,92%);margin:auto}
-.topbar{background:#0b1421;text-align:center;padding:9px;color:var(--gold2);font:11px Arial;letter-spacing:2px}
-header{position:sticky;top:0;z-index:100;background:rgba(16,27,43,.97);border-bottom:1px solid var(--border)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font-size:27px;flex-shrink:0}
-.brand-name{font-size:16px;color:var(--gold2);font-weight:bold}
-.brand-sub{font:9px Arial;color:var(--muted);letter-spacing:2px}
-.nav-links{display:flex;gap:15px;font:12px Arial;color:var(--muted)}
-.nav-links a:hover{color:var(--gold2)}
-.menu-btn{display:none;background:transparent;color:var(--gold);border:1px solid var(--border);padding:9px;border-radius:7px}
-.hero{padding:85px 0;background:radial-gradient(ellipse at 80% 30%,rgba(214,181,109,.13),transparent 40%),linear-gradient(130deg,#101b2b,#172a40,#101b2b);border-bottom:1px solid var(--border)}
-.hero-content{text-align:center}
-.eyebrow{font:11px Arial;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
-.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.1;font-weight:normal;margin:20px 0}
-.hero h1 span{color:var(--gold2)}
-.hero p{max-width:660px;color:var(--muted);font-size:17px;margin-left:auto;margin-right:auto}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
-.btn{display:inline-block;padding:12px 20px;border-radius:7px;border:1px solid var(--gold);font:bold 12px Arial;cursor:pointer}
-.gold{background:var(--gold);color:#172235}
-.outline{background:transparent;color:var(--gold2)}
-.section{padding:65px 0}
-.alt{background:#142237;border-block:1px solid var(--border)}
-.section-head{margin-bottom:28px}
-.section-head h2{font-size:34px;font-weight:normal;margin:8px 0}
-.section-head p{color:var(--muted);max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:23px;transition:.2s}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card h3{font-weight:normal;font-size:21px;margin:8px 0}
-.card p{color:var(--muted);font-size:13px}
-.card-icon{font-size:30px;color:var(--gold)}
-.card a{color:var(--gold2);font:12px Arial}
-input,select,textarea{background:#142237;color:var(--white);border:1px solid var(--border);border-radius:7px;padding:12px;min-width:0;width:100%}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
-label{display:block;color:var(--gold2);font:12px Arial;margin-bottom:7px}
-.search-row{display:flex;gap:9px;margin:18px 0;max-width:750px}
-.search-row input{flex:1}
-.action-btn{background:var(--gold);color:#172235;border:0;border-radius:7px;padding:11px 18px;cursor:pointer;font-weight:bold}
-.reader{background:#142237;border:1px solid var(--border);border-radius:var(--radius);padding:23px;margin-top:22px}
-.reader-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-.reader-title{text-align:center;color:var(--gold2);font-size:27px;font-weight:normal;margin:22px 0}
-.verse-line{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;border-radius:5px}
-.verse-line:hover{background:rgba(214,181,109,.08)}
-.verse-number{color:var(--gold);font:bold 12px Arial;margin-right:9px}
-.verse-line.selected{background:rgba(214,181,109,.14);border-left:3px solid var(--gold)}
-.verse-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.small-btn{display:inline-block;background:transparent;color:var(--gold2);border:1px solid var(--border);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:12px}
-.small-btn:disabled{opacity:.4;cursor:not-allowed}
-.results{display:grid;gap:10px;margin-top:18px}
-.result{background:#1c2d43;border:1px solid var(--border);padding:15px;border-radius:8px}
-.result button{background:none;color:var(--gold2);border:0;cursor:pointer;text-align:left;font-size:14px}
-.status{color:var(--muted);font:12px Arial;margin-top:12px}
-.error{color:#ffb4a9}
-.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.feature{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:var(--radius)}
-.feature h3{color:var(--gold2);font-weight:normal}
-.feature p{color:var(--muted);font-size:14px}
-.verse-quote{border-left:3px solid var(--gold);background:rgba(214,181,109,.07);padding:20px;margin-top:25px;color:var(--gold2)}
-.verse-quote small{display:block;color:var(--muted);margin-top:8px;font:12px Arial}
+button{cursor:pointer}
+.container{width:min(1400px,94%);margin:auto}
 
-/* EGW LIBRARY */
-.egw-intro,.egw-search-box{background:linear-gradient(135deg,#1c2d43,#142237);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:22px 0}
-.egw-intro h3{color:var(--gold2);font-weight:normal;margin-top:0}
-.egw-intro p,.egw-search-box p{color:var(--muted);font-size:14px}
-.egw-search-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+/* SIDEBAR */
+.sidebar{
+ position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);
+ background:var(--sidebar);border-right:1px solid var(--border);
+ z-index:200;display:flex;flex-direction:column;
+ transition:transform .25s ease;
+}
+.sidebar-brand{
+ padding:25px 20px 22px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;gap:12px;
+}
+.brand-icon{
+ width:43px;height:43px;flex-shrink:0;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold2);font-size:24px;
+}
+.brand-name{font-size:13px;color:var(--gold2);font-weight:bold;line-height:1.4}
+.brand-sub{font:9px Arial,sans-serif;color:var(--muted);letter-spacing:1.6px}
+.sidebar-label{
+ padding:24px 20px 9px;color:#73849b;
+ font:10px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase
+}
+.sidebar-nav{padding:0 11px;overflow-y:auto;flex:1}
+.sidebar-nav a{
+ display:flex;align-items:center;gap:13px;padding:11px 13px;
+ margin:3px 0;border-radius:8px;color:var(--muted);
+ font:13px Arial,sans-serif;transition:.2s;
+}
+.sidebar-nav a:hover,.sidebar-nav a.active{
+ background:rgba(214,181,109,.12);color:var(--gold2)
+}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{
+ border-top:1px solid var(--border);padding:17px 19px;
+ color:var(--muted);font:10px Arial,sans-serif;line-height:1.7
+}
+.sidebar-bottom strong{color:var(--gold2);font-weight:normal}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-width);min-height:100vh}
+.topbar{
+ position:sticky;top:0;z-index:100;height:69px;
+ background:rgba(11,20,34,.94);backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;gap:15px;
+}
+.topbar-left{display:flex;align-items:center;gap:13px}
+.topbar-title{font-size:15px;color:var(--gold2)}
+.topbar-sub{font:10px Arial,sans-serif;color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.status-pill{
+ border:1px solid var(--border);border-radius:30px;padding:7px 12px;
+ color:var(--muted);font:10px Arial,sans-serif
+}
+.status-dot{
+ display:inline-block;width:7px;height:7px;border-radius:50%;
+ background:var(--green);margin-right:6px
+}
+.menu-btn{
+ display:none;background:transparent;color:var(--gold2);
+ border:1px solid var(--border);border-radius:7px;padding:8px 11px
+}
+.page-content{padding:30px 0 65px}
+.page-section{padding:0 0 48px;scroll-margin-top:90px}
+.page-section.alt{
+ border-top:1px solid var(--border);padding-top:45px
+}
+.page-heading{margin-bottom:24px}
+.eyebrow{
+ font:10px Arial,sans-serif;color:var(--gold);
+ letter-spacing:2.3px;text-transform:uppercase
+}
+.page-heading h1,.page-heading h2{
+ font-weight:normal;color:var(--white);margin:8px 0;
+ font-size:clamp(25px,3vw,34px);line-height:1.25
+}
+.page-heading p{color:var(--muted);font-size:14px;max-width:760px;margin:8px 0}
+
+/* DASHBOARD HERO */
+.dashboard-hero{
+ background:linear-gradient(115deg,#1c304a,#15253a 65%,#26364a);
+ border:1px solid var(--border);border-radius:17px;
+ padding:36px;position:relative;overflow:hidden;margin-bottom:24px;
+}
+.dashboard-hero:after{
+ content:"✦";position:absolute;right:45px;top:0;
+ font-size:180px;color:rgba(214,181,109,.055);
+ pointer-events:none;
+}
+.dashboard-hero h1{
+ font-size:clamp(30px,4vw,45px);font-weight:normal;
+ line-height:1.2;margin:12px 0;color:var(--white)
+}
+.dashboard-hero h1 span{color:var(--gold2)}
+.dashboard-hero p{color:var(--muted);max-width:650px;font-size:14px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* BUTTONS */
+.btn,.action-btn,.small-btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ border-radius:7px;padding:10px 15px;font:12px Arial,sans-serif;
+ transition:.2s;cursor:pointer
+}
+.btn.gold,.action-btn{
+ background:var(--gold);color:#142237;border:1px solid var(--gold);
+ font-weight:bold
+}
+.btn.outline,.small-btn{
+ background:transparent;color:var(--gold2);border:1px solid var(--border)
+}
+.btn:hover,.action-btn:hover,.small-btn:hover{filter:brightness(1.12)}
+.small-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* DASHBOARD STATS */
+.stats-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px
+}
+.stat-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:18px;min-width:0
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{font-size:22px;color:var(--gold)}
+.stat-label{color:var(--muted);font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.stat-number{font-size:28px;color:var(--gold2);margin-top:8px}
+.stat-caption{font:10px Arial,sans-serif;color:var(--muted)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card,.feature{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:var(--radius);padding:21px;transition:.2s;min-width:0
+}
+.card:hover{border-color:rgba(214,181,109,.6);transform:translateY(-2px)}
+.card-icon{font-size:27px;color:var(--gold)}
+.card h3,.feature h3{font-size:19px;font-weight:normal;color:var(--gold2);margin:8px 0}
+.card p,.feature p{font-size:13px;color:var(--muted)}
+.card a{color:var(--gold2);font:11px Arial,sans-serif}
+.card .small-btn{align-self:flex-start;margin-top:10px}
+.section-title-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:28px 0 15px
+}
+.section-title-row h3{font-weight:normal;font-size:20px;margin:0}
+.section-title-row a{color:var(--gold2);font:11px Arial,sans-serif}
+
+/* FORMS */
+input,select,textarea{
+ background:#101e31;color:var(--white);border:1px solid var(--border);
+ border-radius:7px;padding:12px;width:100%;min-width:0
+}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+label{
+ display:block;color:var(--gold2);font:11px Arial,sans-serif;
+ margin-bottom:7px
+}
+.search-row{display:flex;gap:9px;margin:15px 0;max-width:800px}
+.search-row input{flex:1}
+.status{color:var(--muted);font:11px Arial,sans-serif;margin-top:11px}
+.error{color:var(--red)}
+.results{display:grid;gap:10px;margin-top:15px}
+.result{
+ background:var(--panel2);border:1px solid var(--border);
+ padding:14px;border-radius:8px
+}
+.result button{
+ background:none;color:var(--gold2);border:0;
+ cursor:pointer;text-align:left;font-size:14px
+}
+.result button:hover{text-decoration:underline}
+
+/* BIBLE */
+.reader{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:22px;margin-top:20px
+}
+.reader-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.reader-title{
+ text-align:center;color:var(--gold2);font-size:26px;
+ font-weight:normal;margin:22px 0
+}
+.verse-line{
+ padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);
+ cursor:pointer;border-radius:5px
+}
+.verse-line:hover{background:rgba(214,181,109,.08)}
+.verse-number{color:var(--gold);font:bold 11px Arial;margin-right:9px}
+.verse-line.selected{background:rgba(214,181,109,.14);border-left:3px solid var(--gold)}
+.verse-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+
+/* EGW */
+.egw-intro,.egw-search-box,.belief-intro,.studio-intro{
+ background:linear-gradient(135deg,#1c3048,#142237);
+ border:1px solid var(--border);border-radius:13px;padding:22px;margin:18px 0
+}
+.egw-intro h3,.belief-intro h3,.studio-intro h3{
+ color:var(--gold2);font-weight:normal;margin-top:0
+}
+.egw-intro p,.egw-search-box p,.belief-intro p,.studio-intro p{
+ color:var(--muted);font-size:13px
+}
+.egw-search-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .egw-search-grid .wide{grid-column:1/-1}
-.egw-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.egw-reference{background:#101b2b;border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:20px}
+.egw-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.egw-reference{
+ background:#0c1727;border:1px solid var(--border);
+ border-radius:9px;padding:17px;margin-top:17px
+}
 .egw-reference h3{color:var(--gold2);font-weight:normal}
-.reference-output{color:var(--gold2);font-size:17px;overflow-wrap:anywhere;min-height:28px}
-.egw-category{display:flex;flex-direction:column;gap:9px;min-height:100%}
+.reference-output{color:var(--gold2);font-size:16px;overflow-wrap:anywhere;min-height:25px}
+.egw-category{display:flex;flex-direction:column}
 .egw-category .small-btn{align-self:flex-start;margin-top:auto}
-.source-note{border:1px solid var(--border);border-radius:10px;padding:18px;margin-top:25px;color:var(--muted);font-size:12px}
+.source-note{
+ border:1px solid var(--border);border-radius:10px;
+ padding:17px;margin-top:22px;color:var(--muted);font-size:12px
+}
 .source-note strong{color:var(--gold2)}
-.resource-link{display:inline-block;color:var(--gold2);border-bottom:1px solid var(--gold);font:12px Arial;padding-bottom:3px}
-.egw-embed-wrap{background:#0b1421;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:24px}
-.egw-embed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.resource-link{
+ display:inline-block;color:var(--gold2);
+ border-bottom:1px solid var(--gold);font:11px Arial;padding-bottom:3px
+}
+.egw-embed-wrap{
+ background:#0c1727;border:1px solid var(--border);
+ border-radius:12px;padding:14px;margin-top:22px
+}
+.egw-embed-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:12px
+}
 .egw-embed-head h3{color:var(--gold2);font-weight:normal;margin:0}
-.egw-frame{display:block;width:100%;height:780px;border:1px solid var(--border);border-radius:8px;background:#fff}
-.egw-frame-placeholder{min-height:300px;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
-.egw-embed-help{color:var(--muted);font:12px Arial;margin:12px 0 0}
-.egw-topic-display{color:var(--gold2);font-size:14px;overflow-wrap:anywhere}
-.egw-embed-fallback{background:#1c2d43;border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:12px}
+.egw-frame{display:block;width:100%;height:700px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.egw-frame-placeholder{
+ min-height:250px;display:grid;place-items:center;text-align:center;
+ padding:25px;color:var(--muted)
+}
+.egw-embed-help{color:var(--muted);font:11px Arial;margin:12px 0 0}
+.egw-topic-display{color:var(--gold2);font-size:13px;overflow-wrap:anywhere}
+.egw-embed-fallback{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:8px;padding:14px;margin-top:12px
+}
 
 /* BELIEFS */
-.belief-intro{background:linear-gradient(135deg,#1c2d43,#142237);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:25px}
-.belief-intro h3{color:var(--gold2);font-weight:normal;margin-top:0}
-.belief-intro p{color:var(--muted);font-size:14px}
-.belief-tools{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:24px}
-.belief-tools p{color:var(--muted);font-size:13px}
-.belief-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.belief-card{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:17px;display:flex;align-items:center;gap:14px}
-.belief-number{width:37px;height:37px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font:13px Arial}
-.belief-name{color:var(--gold2);font-size:16px}
-.belief-card a{display:inline-block;color:var(--gold2);font:11px Arial;border-bottom:1px solid var(--gold);margin-top:5px;padding-bottom:2px}
-.belief-count{color:var(--muted);font:12px Arial;margin-top:10px}
-.belief-source-panel{background:#0b1421;border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:25px}
+.belief-tools{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:20px;margin-bottom:20px
+}
+.belief-count{color:var(--muted);font:11px Arial;margin-top:10px}
+.belief-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.belief-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;padding:15px;display:flex;align-items:center;gap:13px
+}
+.belief-number{
+ width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;
+ border:1px solid var(--gold);border-radius:50%;
+ color:var(--gold2);font:12px Arial
+}
+.belief-name{color:var(--gold2);font-size:15px}
+.belief-card a{
+ display:inline-block;color:var(--muted);font:10px Arial;
+ border-bottom:1px solid var(--border);margin-top:5px;padding-bottom:2px
+}
+.belief-source-panel{
+ background:#0c1727;border:1px solid var(--border);
+ border-radius:12px;padding:21px;margin-top:23px
+}
 .belief-source-panel h3{color:var(--gold2);font-weight:normal;margin-top:0}
-.belief-source-panel p{color:var(--muted);font-size:14px}
-.belief-source-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.belief-empty{color:var(--muted);padding:20px;grid-column:1/-1}
+.belief-source-panel p{color:var(--muted);font-size:13px}
 
-/* STAGE 5 RESEARCH STUDIO */
-.studio-intro{background:linear-gradient(135deg,#1c2d43,#142237);border:1px solid var(--border);border-radius:var(--radius);padding:25px;margin-bottom:22px}
-.studio-intro h3{color:var(--gold2);font-weight:normal;margin-top:0}
-.studio-intro p{color:var(--muted);font-size:14px}
-.studio-panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:25px;margin-top:20px}
-.studio-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* RESEARCH STUDIO */
+.studio-panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:22px;margin-top:18px
+}
+.studio-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .studio-form-grid .wide{grid-column:1/-1}
-.studio-panel textarea{min-height:110px;resize:vertical}
-.studio-output{background:#0b1421;border:1px solid var(--border);border-radius:12px;padding:25px;margin-top:25px}
+.studio-panel textarea{min-height:105px;resize:vertical}
+.studio-output{
+ background:#0c1727;border:1px solid var(--border);
+ border-radius:12px;padding:22px;margin-top:22px
+}
 .studio-output h3{color:var(--gold2);font-weight:normal}
-#researchOutput{white-space:pre-wrap;color:var(--white);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
-.studio-notice{border-left:3px solid var(--gold);padding:14px 17px;background:rgba(214,181,109,.07);color:var(--muted);font-size:13px;margin-top:20px}
-.studio-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
-.studio-step{background:#142237;border:1px solid var(--border);border-radius:10px;padding:18px}
+#researchOutput{
+ white-space:pre-wrap;color:var(--white);font-size:13px;
+ line-height:1.8;overflow-wrap:anywhere
+}
+.studio-notice,.verse-quote{
+ border-left:3px solid var(--gold);padding:14px 17px;
+ background:rgba(214,181,109,.07);color:var(--muted);
+ font-size:12px;margin-top:20px
+}
+.studio-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.studio-step{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;padding:17px
+}
 .studio-step strong{color:var(--gold2);font-weight:normal}
 .studio-step p{color:var(--muted);font-size:12px}
+.verse-quote{color:var(--gold2);font-size:16px}
+.verse-quote small{display:block;color:var(--muted);margin-top:8px;font:10px Arial}
 
-footer{background:#0b1421;padding:40px 0;border-top:1px solid var(--border)}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-footer h3{color:var(--gold2);font-weight:normal}
-footer p,footer a{color:var(--muted);font-size:12px}
-footer a{display:block;margin:7px 0}
-.sda-identity{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;padding:18px 0 5px;border-top:1px solid var(--border);opacity:.78}
-.sda-identity img{width:34px;height:34px;object-fit:contain}
-.sda-identity span{color:var(--muted);font:10px Arial;letter-spacing:1.2px;text-transform:uppercase}
-.ministry-disclaimer{text-align:center;color:#8290a2;font:10px Arial;margin-top:10px}
-.copyright{border-top:1px solid var(--border);padding-top:18px;margin-top:25px;text-align:center;color:var(--muted);font:11px Arial}
-
-@media(max-width:900px){
- .nav-links{gap:10px;font-size:11px}
+/* FOOTER */
+footer{
+ border-top:1px solid var(--border);background:#08111e;
+ padding:28px 0 22px
 }
-@media(max-width:800px){
- .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#101b2b;padding:20px 5%;flex-direction:column}
- .nav-links.open{display:flex}
- .menu-btn{display:block}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+footer h3{color:var(--gold2);font-weight:normal}
+footer p,footer a{color:var(--muted);font-size:11px}
+footer a{display:block;margin:6px 0}
+.sda-identity{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ margin-top:23px;padding:16px 0 5px;border-top:1px solid var(--border);opacity:.75
+}
+.sda-identity img{width:32px;height:32px;object-fit:contain}
+.sda-identity span{color:var(--muted);font:9px Arial;letter-spacing:1.2px;text-transform:uppercase}
+.ministry-disclaimer{text-align:center;color:#8290a2;font:9px Arial;margin-top:10px}
+.copyright{
+ border-top:1px solid var(--border);padding-top:15px;margin-top:20px;
+ text-align:center;color:var(--muted);font:10px Arial
+}
+.overlay{display:none}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+ :root{--sidebar-width:225px}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
  .grid{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-btn{display:block}
+ .topbar{padding:0 17px}
+ .page-content{padding-top:20px}
+ .overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  z-index:150
+ }
+ .overlay.show{display:block}
+}
 @media(max-width:560px){
- .hero{padding:60px 0}
- .grid,.feature-grid,.footer-grid,.belief-grid,.studio-steps{grid-template-columns:1fr}
+ .dashboard-hero{padding:23px}
+ .dashboard-hero:after{right:8px;font-size:100px}
+ .stats-grid,.grid,.feature-grid,.footer-grid,.belief-grid,.studio-steps{
+  grid-template-columns:1fr
+ }
  .reader-controls,.egw-search-grid,.studio-form-grid{grid-template-columns:1fr}
  .egw-search-grid .wide,.studio-form-grid .wide{grid-column:auto}
  .search-row{flex-wrap:wrap}
  .search-row input{flex-basis:100%}
- .section{padding:48px 0}
- .brand-name{font-size:13px}
- .egw-frame{height:650px}
+ .page-content{padding-top:14px}
+ .page-heading h1,.page-heading h2{font-size:27px}
+ .egw-frame{height:580px}
  .belief-card{align-items:flex-start}
+ .status-pill{display:none}
 }
 </style>
 </head>
 
 <body>
-<div class="topbar">SCRIPTURE · PRESENT TRUTH · CHRISTIAN EDUCATION</div>
 
-<header>
- <div class="container nav">
-  <a href="#home" class="brand">
-   <div class="brand-icon">✦</div>
-   <div>
-    <div class="brand-name">THE WATCHMAN OF TRUTH</div>
-    <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
-   </div>
-  </a>
-  <nav class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#bible">KJV Bible</a>
-   <a href="#egw">EGW Library</a>
-   <a href="#beliefs">28 Beliefs</a>
-   <a href="#library">Research</a>
-   <a href="#studio">AI Studio</a>
-   <a href="#about">About</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Menu</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <div class="sidebar-brand">
+  <div class="brand-icon">✦</div>
+  <div>
+   <div class="brand-name">THE WATCHMAN<br>OF TRUTH</div>
+   <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
+  </div>
+ </div>
+
+ <div class="sidebar-nav">
+  <div class="sidebar-label">Main Dashboard</div>
+  <a href="#home" class="active"><span class="nav-icon">⌂</span> Dashboard</a>
+
+  <div class="sidebar-label">Scripture & Doctrine</div>
+  <a href="#bible"><span class="nav-icon">📖</span> KJV Bible</a>
+  <a href="#egw"><span class="nav-icon">📚</span> EGW Library</a>
+  <a href="#beliefs"><span class="nav-icon">✧</span> 28 Fundamental Beliefs</a>
+
+  <div class="sidebar-label">Research Center</div>
+  <a href="#library"><span class="nav-icon">▤</span> Research Library</a>
+  <a href="#studio"><span class="nav-icon">⌘</span> Research Studio</a>
+
+  <div class="sidebar-label">Ministry</div>
+  <a href="#about"><span class="nav-icon">✦</span> About the Ministry</a>
+ </div>
+
+ <div class="sidebar-bottom">
+  <strong>THE WATCHMAN OF TRUTH</strong><br>
+  Scripture · Present Truth · Christian Education<br>
+  <span style="opacity:.65">Independent ministry research platform</span>
+ </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+ <div class="topbar-left">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">☰</button>
+  <div>
+   <div class="topbar-title">Ministry Dashboard</div>
+   <div class="topbar-sub">THE WATCHMAN OF TRUTH MINISTRY</div>
+  </div>
+ </div>
+ <div class="topbar-right">
+  <div class="status-pill"><span class="status-dot"></span> Research Portal</div>
+  <div class="status-pill" id="currentDate">SCRIPTURE & STUDY</div>
  </div>
 </header>
 
-<main>
+<main class="container page-content">
 
-<section class="hero" id="home">
- <div class="container hero-content">
+<!-- DASHBOARD HOME -->
+<section class="page-section" id="home">
+ <div class="dashboard-hero">
   <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
   <h1>Search the Scriptures.<br>Discover the Truth.<br><span>Teach with Purpose.</span></h1>
-  <p>A public theological research and educational platform dedicated to the Holy Scriptures, Ellen G. White's writings, and the 28 Fundamental Beliefs of the Seventh-day Adventist Church.</p>
-  <div class="actions">
-   <a href="#bible" class="btn gold">READ THE KJV BIBLE</a>
+  <p>
+   Welcome to The Watchman of Truth Ministry research dashboard.
+   Explore the King James Version Bible, investigate the writings of Ellen G. White,
+   study the 28 Fundamental Beliefs, and prepare theological research materials.
+  </p>
+  <div class="hero-actions">
+   <a href="#bible" class="btn gold">OPEN KJV BIBLE</a>
    <a href="#egw" class="btn outline">EXPLORE EGW LIBRARY</a>
-   <a href="#beliefs" class="btn outline">STUDY 28 BELIEFS</a>
+   <a href="#studio" class="btn outline">RESEARCH STUDIO</a>
   </div>
  </div>
-</section>
 
-<!-- STAGE 2: KJV BIBLE -->
-<section class="section" id="bible">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">The Holy Scriptures</div>
-   <h2>King James Version Bible</h2>
-   <p>Read and search the complete 66-book King James Version. Select a book and chapter, or search for a word or phrase.</p>
+ <div class="stats-grid">
+  <div class="stat-card">
+   <div class="stat-top"><span class="stat-label">Bible Collection</span><span class="stat-icon">📖</span></div>
+   <div class="stat-number">66</div>
+   <div class="stat-caption">Books of the Holy Scriptures</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top"><span class="stat-label">SDA Doctrine</span><span class="stat-icon">✧</span></div>
+   <div class="stat-number">28</div>
+   <div class="stat-caption">Fundamental Beliefs</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top"><span class="stat-label">EGW Resources</span><span class="stat-icon">📚</span></div>
+   <div class="stat-number">Library</div>
+   <div class="stat-caption">Official writings research access</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-top"><span class="stat-label">Research Tools</span><span class="stat-icon">⌘</span></div>
+   <div class="stat-number">Studio</div>
+   <div class="stat-caption">Theological study preparation</div>
+  </div>
+ </div>
+
+ <div class="section-title-row">
+  <h3>Research & Study Modules</h3>
+  <span class="eyebrow">Quick Access</span>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="card-icon">📖</div>
+   <h3>KJV Bible Reader</h3>
+   <p>Read all 66 books, navigate chapters, select verses, and search biblical words and phrases.</p>
+   <a href="#bible">OPEN BIBLE →</a>
   </div>
   <div class="card">
-   <h3>Search the Bible</h3>
-   <div class="search-row">
-    <input id="bibleSearch" type="search" placeholder="Search a word or phrase, e.g. Sabbath, grace, faith...">
-    <button class="action-btn" id="searchBibleBtn">Search</button>
-   </div>
-   <div class="status" id="searchStatus">Enter a word or phrase to search the KJV Bible.</div>
-   <div class="results" id="searchResults"></div>
-   <div class="verse-tools" id="searchPagination" hidden>
-    <button class="small-btn" id="previousPage">← Previous</button>
-    <span class="status" id="pageStatus"></span>
-    <button class="small-btn" id="nextPage">Next →</button>
-   </div>
+   <div class="card-icon">📚</div>
+   <h3>EGW Research Library</h3>
+   <p>Access the official Ellen G. White Writings website and prepare source references.</p>
+   <a href="#egw">OPEN EGW LIBRARY →</a>
   </div>
+  <div class="card">
+   <div class="card-icon">✧</div>
+   <h3>28 Fundamental Beliefs</h3>
+   <p>Find and explore the 28 Fundamental Beliefs through an external Adventist resource.</p>
+   <a href="#beliefs">EXPLORE BELIEFS →</a>
+  </div>
+  <div class="card">
+   <div class="card-icon">⌘</div>
+   <h3>Theological Research Studio</h3>
+   <p>Prepare structured research briefs for sermons, lectures, papers, and Bible studies.</p>
+   <a href="#studio">OPEN RESEARCH STUDIO →</a>
+  </div>
+  <div class="card">
+   <div class="card-icon">▤</div>
+   <h3>Research Library</h3>
+   <p>Navigate the ministry's principal Bible, doctrine, and theological research collections.</p>
+   <a href="#library">OPEN LIBRARY →</a>
+  </div>
+  <div class="card">
+   <div class="card-icon">✦</div>
+   <h3>Ministry Purpose</h3>
+   <p>Learn about the ministry's commitment to Scripture, present truth, and Christian education.</p>
+   <a href="#about">ABOUT THE MINISTRY →</a>
+  </div>
+ </div>
 
-  <div class="reader">
-   <h3 style="color:var(--gold2);font-weight:normal">Bible Reader</h3>
-   <div class="reader-controls">
-    <div>
-     <label for="bookSelect">Select Bible Book</label>
-     <select id="bookSelect" disabled><option>Loading Bible books...</option></select>
-    </div>
-    <div>
-     <label for="chapterSelect">Select Chapter</label>
-     <select id="chapterSelect" disabled><option>Choose chapter</option></select>
-    </div>
-   </div>
-   <div class="status" id="readerStatus">Connecting to the KJV Bible database...</div>
-   <h2 class="reader-title" id="chapterTitle">King James Version</h2>
-   <div id="verseContainer"><p style="color:var(--muted)">Bible verses will appear here when you select a book and chapter.</p></div>
-   <div class="verse-tools">
-    <button class="small-btn" id="previousChapter">← Previous Chapter</button>
-    <button class="small-btn" id="nextChapter">Next Chapter →</button>
-    <button class="small-btn" id="copyChapter">Copy Chapter</button>
-    <button class="small-btn" id="copySelected">Copy Selected Verse</button>
-   </div>
-  </div>
-  <p class="status">Bible text service: Bolls.life · Translation: KJV.
-   <a href="https://github.com/Bolls-Bible/bain/blob/master/docs/API.md" target="_blank" rel="noopener" class="resource-link">API documentation</a>
-  </p>
+ <div class="verse-quote">
+  "Study to shew thyself approved unto God, a workman that needeth not to be ashamed,
+  rightly dividing the word of truth."
+  <small>2 Timothy 2:15 — KJV</small>
  </div>
 </section>
 
-<!-- STAGE 3: EGW LIBRARY -->
-<section class="section alt" id="egw">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Stage 3 · Spirit of Prophecy Research</div>
-   <h2>EGW Complete Writings Research Library</h2>
-   <p>Locate, study, and document Ellen G. White references using the official Ellen G. White Writings resources.</p>
-  </div>
+<!-- KJV BIBLE -->
+<section class="page-section alt" id="bible">
+ <div class="page-heading">
+  <div class="eyebrow">Scripture Collection</div>
+  <h2>King James Version Bible</h2>
+  <p>Read and search the complete 66-book King James Version. Select a book and chapter, or search for a word or phrase.</p>
+ </div>
 
-  <div class="egw-intro">
-   <h3>A Source-Based Research Center</h3>
-   <p>This research portal helps students and Bible workers locate published writings, investigate topics, identify exact references, and prepare properly documented study materials.</p>
-   <p>The official EGW Writings website remains the source of the original materials. This page attempts to display its search interface within this ministry website.</p>
-   <div class="actions" style="justify-content:flex-start">
-    <button class="btn gold" type="button" data-egw-load="https://egwwritings.org/">LOAD OFFICIAL EGW LIBRARY HERE</button>
-    <button class="btn outline" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD ADVANCED SEARCH HERE</button>
-   </div>
+ <div class="card">
+  <h3>Search the Bible</h3>
+  <div class="search-row">
+   <input id="bibleSearch" type="search" placeholder="Search a word or phrase, e.g. Sabbath, grace, faith...">
+   <button class="action-btn" id="searchBibleBtn">Search</button>
   </div>
+  <div class="status" id="searchStatus">Enter a word or phrase to search the KJV Bible.</div>
+  <div class="results" id="searchResults"></div>
+  <div class="verse-tools" id="searchPagination" hidden>
+   <button class="small-btn" id="previousPage">← Previous</button>
+   <span class="status" id="pageStatus"></span>
+   <button class="small-btn" id="nextPage">Next →</button>
+  </div>
+ </div>
 
-  <div class="egw-search-box">
-   <div class="eyebrow">Research Tool 01</div>
-   <h3 style="font-weight:normal;color:var(--gold2)">Search EGW Writings Inside This Website</h3>
-   <p>Enter your topic below. The official EGW advanced-search page will load in the embedded panel. Copy your topic and paste it into the search field within the EGW page.</p>
-   <label for="egwTopic">Research topic or phrase</label>
-   <input id="egwTopic" type="search" placeholder='Example: "perfection of character" or sanctuary'>
-   <div class="egw-actions">
-    <button class="action-btn" id="prepareEgwSearch" type="button">Load Search Inside Website</button>
-    <button class="small-btn" id="copyEgwTopic" type="button">Copy Search Topic</button>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Reload Advanced Search</button>
+ <div class="reader">
+  <h3 style="color:var(--gold2);font-weight:normal">Bible Reader</h3>
+  <div class="reader-controls">
+   <div>
+    <label for="bookSelect">Select Bible Book</label>
+    <select id="bookSelect" disabled><option>Loading Bible books...</option></select>
    </div>
-   <div class="status" id="egwSearchStatus">Enter a topic, then load the embedded EGW search page.</div>
-   <div class="egw-reference">
-    <h3>Your Search Topic</h3>
-    <div class="egw-topic-display" id="egwTopicDisplay">No topic entered yet.</div>
-    <div class="status">After the official search page loads, paste this topic into its search field and submit the search there.</div>
+   <div>
+    <label for="chapterSelect">Select Chapter</label>
+    <select id="chapterSelect" disabled><option>Choose chapter</option></select>
    </div>
   </div>
+  <div class="status" id="readerStatus">Connecting to the KJV Bible database...</div>
+  <h2 class="reader-title" id="chapterTitle">King James Version</h2>
+  <div id="verseContainer"><p style="color:var(--muted)">Bible verses will appear here when you select a book and chapter.</p></div>
+  <div class="verse-tools">
+   <button class="small-btn" id="previousChapter">← Previous Chapter</button>
+   <button class="small-btn" id="nextChapter">Next Chapter →</button>
+   <button class="small-btn" id="copyChapter">Copy Chapter</button>
+   <button class="small-btn" id="copySelected">Copy Selected Verse</button>
+  </div>
+ </div>
+ <p class="status">Bible text service: Bolls.life · Translation: KJV.
+  <a href="https://github.com/Bolls-Bible/bain/blob/master/docs/API.md" target="_blank" rel="noopener" class="resource-link">API documentation</a>
+ </p>
+</section>
 
-  <div class="egw-embed-wrap" id="egwEmbeddedPanel">
-   <div class="egw-embed-head">
-    <h3>Official EGW Search — Embedded Viewer</h3>
-    <span class="status" id="egwFrameStatus">The search page has not been loaded yet.</span>
-   </div>
-   <div id="egwFramePlaceholder" class="egw-frame-placeholder">
-    <div>
-     <div style="font-size:38px;color:var(--gold)">⌕</div>
-     <h3 style="color:var(--gold2);font-weight:normal">EGW Search Viewer</h3>
-     <p>Enter a topic above and select <strong>Load Search Inside Website</strong>.</p>
-    </div>
-   </div>
-   <iframe id="egwFrame" class="egw-frame" title="Official Ellen G. White Writings search" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write" style="display:none"></iframe>
-   <div class="egw-embed-fallback" id="egwFrameFallback" hidden>
-    <strong style="color:var(--gold2)">If the official page does not appear:</strong>
-    <p class="status">The EGW website may prevent other websites from displaying it inside an embedded frame. This restriction cannot be bypassed by changing this page's code.</p>
-    <a class="resource-link" id="egwFallbackLink" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN OFFICIAL EGW SEARCH IN A NEW TAB →</a>
-   </div>
-   <p class="egw-embed-help">The embedded page is provided by the official EGW website. Your ministry website does not control its search engine or results.</p>
-  </div>
+<!-- EGW LIBRARY -->
+<section class="page-section" id="egw">
+ <div class="page-heading">
+  <div class="eyebrow">Spirit of Prophecy Research</div>
+  <h2>EGW Complete Writings Research Library</h2>
+  <p>Locate, study, and document Ellen G. White references using the official Ellen G. White Writings resources.</p>
+ </div>
 
-  <div class="egw-search-box">
-   <div class="eyebrow">Research Tool 02</div>
-   <h3 style="font-weight:normal;color:var(--gold2)">EGW Book and Page Reference Helper</h3>
-   <p>Prepare a standard book, page, and paragraph citation. Verify the exact wording and reference in the official source.</p>
-   <div class="egw-search-grid">
-    <div><label for="egwBook">Book title or abbreviation</label><input id="egwBook" placeholder="Example: The Great Controversy or GC"></div>
-    <div><label for="egwPage">Page number</label><input id="egwPage" type="number" min="1" placeholder="Example: 593"></div>
-    <div><label for="egwParagraph">Paragraph number (optional)</label><input id="egwParagraph" type="number" min="1" placeholder="Example: 2"></div>
-    <div><label for="egwExtra">Additional note (optional)</label><input id="egwExtra" placeholder="Example: Second paragraph"></div>
-   </div>
-   <div class="egw-actions">
-    <button class="action-btn" id="generateEgwReference">Generate Citation</button>
-    <button class="small-btn" id="copyEgwReference">Copy Citation</button>
-    <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Verify in EGW Library</button>
-   </div>
-   <div class="egw-reference">
-    <h3>Prepared Reference</h3>
-    <div class="reference-output" id="egwReferenceOutput">Your citation will appear here.</div>
-    <div class="status" id="egwReferenceStatus">This tool formats a citation; it does not independently verify it.</div>
-   </div>
+ <div class="egw-intro">
+  <h3>A Source-Based Research Center</h3>
+  <p>This research portal helps students and Bible workers locate published writings, investigate topics, identify exact references, and prepare properly documented study materials.</p>
+  <p>The official EGW Writings website remains the source of the original materials. This page attempts to display its search interface within this ministry website.</p>
+  <div class="hero-actions">
+   <button class="btn gold" type="button" data-egw-load="https://egwwritings.org/">LOAD OFFICIAL EGW LIBRARY HERE</button>
+   <button class="btn outline" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD ADVANCED SEARCH HERE</button>
   </div>
+ </div>
 
-  <div class="section-head" style="margin-top:50px">
-   <div class="eyebrow">Research Tool 03</div>
-   <h2>Explore the EGW Collections</h2>
-   <p>Select a collection to load the official EGW research page in the embedded viewer above.</p>
+ <div class="egw-search-box">
+  <div class="eyebrow">Research Tool 01</div>
+  <h3 style="font-weight:normal;color:var(--gold2)">Search EGW Writings Inside This Website</h3>
+  <p>Enter your topic below. The official EGW advanced-search page will load in the embedded panel. Copy your topic and paste it into the search field within the EGW page.</p>
+  <label for="egwTopic">Research topic or phrase</label>
+  <input id="egwTopic" type="search" placeholder='Example: "perfection of character" or sanctuary'>
+  <div class="egw-actions">
+   <button class="action-btn" id="prepareEgwSearch" type="button">Load Search Inside Website</button>
+   <button class="small-btn" id="copyEgwTopic" type="button">Copy Search Topic</button>
+   <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Reload Advanced Search</button>
   </div>
-  <div class="grid">
-   <div class="card egw-category"><div class="card-icon">📚</div><h3>Published Books</h3><p>Search published books, locate a title, and investigate specific pages and paragraphs.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BOOK SEARCH →</button></div>
-   <div class="card egw-category"><div class="card-icon">📰</div><h3>Periodicals</h3><p>Research articles and periodical publications, including historical writings.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD PERIODICAL SEARCH →</button></div>
-   <div class="card egw-category"><div class="card-icon">✉</div><h3>Letters and Manuscripts</h3><p>Locate available research materials and investigate historical context and references.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD COLLECTION SEARCH →</button></div>
-   <div class="card egw-category"><div class="card-icon">📖</div><h3>Bible References</h3><p>Investigate Bible passages and their relationship to EGW research materials.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BIBLE REFERENCE SEARCH →</button></div>
-   <div class="card egw-category"><div class="card-icon">🔎</div><h3>Reference Collections</h3><p>Explore supporting reference resources and research collections available on the official site.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD REFERENCE SEARCH →</button></div>
-   <div class="card egw-category"><div class="card-icon">🌐</div><h3>Multiple Languages</h3><p>Access the official EGW writings website and its available language collections.</p><button class="small-btn" type="button" data-egw-load="https://egwwritings.org/">LOAD LANGUAGE LIBRARY →</button></div>
+  <div class="status" id="egwSearchStatus">Enter a topic, then load the embedded EGW search page.</div>
+  <div class="egw-reference">
+   <h3>Your Search Topic</h3>
+   <div class="egw-topic-display" id="egwTopicDisplay">No topic entered yet.</div>
+   <div class="status">After the official search page loads, paste this topic into its search field and submit the search there.</div>
   </div>
+ </div>
 
-  <div class="section-head" style="margin-top:55px">
-   <div class="eyebrow">Research Tool 04</div>
-   <h2>Quotation Verification Workflow</h2>
-   <p>Use this process before including any EGW quotation in a sermon, lecture, booklet, or theological paper.</p>
+ <div class="egw-embed-wrap" id="egwEmbeddedPanel">
+  <div class="egw-embed-head">
+   <h3>Official EGW Search — Embedded Viewer</h3>
+   <span class="status" id="egwFrameStatus">The search page has not been loaded yet.</span>
   </div>
-  <div class="feature-grid">
-   <div class="feature"><h3>01 · Locate the Original Source</h3><p>Find the book, periodical, letter, or manuscript in the official EGW collection.</p></div>
-   <div class="feature"><h3>02 · Verify the Exact Wording</h3><p>Compare the quotation with the original text. Preserve its wording and punctuation.</p></div>
-   <div class="feature"><h3>03 · Record the Reference</h3><p>Record the title, page, paragraph, and other source details necessary to locate it again.</p></div>
-   <div class="feature"><h3>04 · Read the Context</h3><p>Read the surrounding paragraphs and understand the original subject before applying the statement.</p></div>
+  <div id="egwFramePlaceholder" class="egw-frame-placeholder">
+   <div>
+    <div style="font-size:38px;color:var(--gold)">⌕</div>
+    <h3 style="color:var(--gold2);font-weight:normal">EGW Search Viewer</h3>
+    <p>Enter a topic above and select <strong>Load Search Inside Website</strong>.</p>
+   </div>
   </div>
-  <div class="source-note">
-   <strong>Source and copyright notice</strong>
-   <p>This website provides research navigation and citation preparation. It does not reproduce the complete EGW database or claim ownership of Ellen G. White's writings. Quotations must be properly attributed and used in accordance with applicable copyright rules and the Ellen G. White Estate's permissions.</p>
-   <a class="resource-link" href="https://whiteestate.org/legal-notice/" target="_blank" rel="noopener">READ OFFICIAL COPYRIGHT NOTICE →</a>
+  <iframe id="egwFrame" class="egw-frame" title="Official Ellen G. White Writings search" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write" style="display:none"></iframe>
+  <div class="egw-embed-fallback" id="egwFrameFallback" hidden>
+   <strong style="color:var(--gold2)">If the official page does not appear:</strong>
+   <p class="status">The EGW website may prevent other websites from displaying it inside an embedded frame. This restriction cannot be bypassed by changing this page's code.</p>
+   <a class="resource-link" id="egwFallbackLink" href="https://m.egwwritings.org/advsearch?lang=en" target="_blank" rel="noopener">OPEN OFFICIAL EGW SEARCH IN A NEW TAB →</a>
   </div>
+  <p class="egw-embed-help">The embedded page is provided by the official EGW website. Your ministry website does not control its search engine or results.</p>
+ </div>
+
+ <div class="egw-search-box">
+  <div class="eyebrow">Research Tool 02</div>
+  <h3 style="font-weight:normal;color:var(--gold2)">EGW Book and Page Reference Helper</h3>
+  <p>Prepare a standard book, page, and paragraph citation. Verify the exact wording and reference in the official source.</p>
+  <div class="egw-search-grid">
+   <div><label for="egwBook">Book title or abbreviation</label><input id="egwBook" placeholder="Example: The Great Controversy or GC"></div>
+   <div><label for="egwPage">Page number</label><input id="egwPage" type="number" min="1" placeholder="Example: 593"></div>
+   <div><label for="egwParagraph">Paragraph number (optional)</label><input id="egwParagraph" type="number" min="1" placeholder="Example: 2"></div>
+   <div><label for="egwExtra">Additional note (optional)</label><input id="egwExtra" placeholder="Example: Second paragraph"></div>
+  </div>
+  <div class="egw-actions">
+   <button class="action-btn" id="generateEgwReference">Generate Citation</button>
+   <button class="small-btn" id="copyEgwReference">Copy Citation</button>
+   <button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">Verify in EGW Library</button>
+  </div>
+  <div class="egw-reference">
+   <h3>Prepared Reference</h3>
+   <div class="reference-output" id="egwReferenceOutput">Your citation will appear here.</div>
+   <div class="status" id="egwReferenceStatus">This tool formats a citation; it does not independently verify it.</div>
+  </div>
+ </div>
+
+ <div class="section-title-row">
+  <h3>Explore the EGW Collections</h3>
+  <span class="eyebrow">Research Resources</span>
+ </div>
+ <div class="grid">
+  <div class="card egw-category"><div class="card-icon">📚</div><h3>Published Books</h3><p>Search published books, locate a title, and investigate specific pages and paragraphs.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BOOK SEARCH →</button></div>
+  <div class="card egw-category"><div class="card-icon">📰</div><h3>Periodicals</h3><p>Research articles and periodical publications, including historical writings.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD PERIODICAL SEARCH →</button></div>
+  <div class="card egw-category"><div class="card-icon">✉</div><h3>Letters and Manuscripts</h3><p>Locate available research materials and investigate historical context and references.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD COLLECTION SEARCH →</button></div>
+  <div class="card egw-category"><div class="card-icon">📖</div><h3>Bible References</h3><p>Investigate Bible passages and their relationship to EGW research materials.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD BIBLE REFERENCE SEARCH →</button></div>
+  <div class="card egw-category"><div class="card-icon">🔎</div><h3>Reference Collections</h3><p>Explore supporting reference resources and research collections available on the official site.</p><button class="small-btn" type="button" data-egw-load="https://m.egwwritings.org/advsearch?lang=en">LOAD REFERENCE SEARCH →</button></div>
+  <div class="card egw-category"><div class="card-icon">🌐</div><h3>Multiple Languages</h3><p>Access the official EGW writings website and its available language collections.</p><button class="small-btn" type="button" data-egw-load="https://egwwritings.org/">LOAD LANGUAGE LIBRARY →</button></div>
+ </div>
+
+ <div class="section-title-row"><h3>Quotation Verification Workflow</h3></div>
+ <div class="feature-grid">
+  <div class="feature"><h3>01 · Locate the Original Source</h3><p>Find the book, periodical, letter, or manuscript in the official EGW collection.</p></div>
+  <div class="feature"><h3>02 · Verify the Exact Wording</h3><p>Compare the quotation with the original text. Preserve its wording and punctuation.</p></div>
+  <div class="feature"><h3>03 · Record the Reference</h3><p>Record the title, page, paragraph, and other source details necessary to locate it again.</p></div>
+  <div class="feature"><h3>04 · Read the Context</h3><p>Read the surrounding paragraphs and understand the original subject before applying the statement.</p></div>
+ </div>
+
+ <div class="source-note">
+  <strong>Source and copyright notice</strong>
+  <p>This website provides research navigation and citation preparation. It does not reproduce the complete EGW database or claim ownership of Ellen G. White's writings. Quotations must be properly attributed and used in accordance with applicable copyright rules and the Ellen G. White Estate's permissions.</p>
+  <a class="resource-link" href="https://whiteestate.org/legal-notice/" target="_blank" rel="noopener">READ OFFICIAL COPYRIGHT NOTICE →</a>
  </div>
 </section>
 
-<!-- STAGE 4: 28 FUNDAMENTAL BELIEFS -->
-<section class="section" id="beliefs">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Stage 4 · Seventh-day Adventist Doctrine</div>
-   <h2>The 28 Fundamental Beliefs</h2>
-   <p>Explore the 28 Fundamental Beliefs through Ask An Adventist Friend, an external Adventist educational resource.</p>
-  </div>
+<!-- 28 FUNDAMENTAL BELIEFS -->
+<section class="page-section alt" id="beliefs">
+ <div class="page-heading">
+  <div class="eyebrow">Seventh-day Adventist Doctrine</div>
+  <h2>The 28 Fundamental Beliefs</h2>
+  <p>Explore the 28 Fundamental Beliefs through Ask An Adventist Friend, an external Adventist educational resource.</p>
+ </div>
 
-  <div class="belief-intro">
-   <h3>Study the Fundamental Beliefs</h3>
-   <p>This section connects directly to the Ask An Adventist Friend website. Select a belief below to open the source website, where you can explore its explanations, biblical references, and related study articles.</p>
-   <p>The belief titles are displayed here for convenient navigation. The explanations and full study material are provided by the external source.</p>
-   <div class="belief-source-actions">
-    <a class="btn gold" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">EXPLORE ALL 28 BELIEFS</a>
-    <a class="btn outline" href="https://www.askanadventistfriend.com/pdfs/28-Fundamental-Beliefs.pdf" target="_blank" rel="noopener">OPEN 28 BELIEFS PDF</a>
-   </div>
+ <div class="belief-intro">
+  <h3>Study the Fundamental Beliefs</h3>
+  <p>This section connects directly to the Ask An Adventist Friend website. Select a belief below to open the source website, where you can explore its explanations, biblical references, and related study articles.</p>
+  <p>The belief titles are displayed here for convenient navigation. The explanations and full study material are provided by the external source.</p>
+  <div class="hero-actions">
+   <a class="btn gold" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">EXPLORE ALL 28 BELIEFS</a>
+   <a class="btn outline" href="https://www.askanadventistfriend.com/pdfs/28-Fundamental-Beliefs.pdf" target="_blank" rel="noopener">OPEN 28 BELIEFS PDF</a>
   </div>
+ </div>
 
-  <div class="belief-tools">
-   <label for="beliefSearch">Find a Fundamental Belief</label>
-   <input id="beliefSearch" type="search" placeholder="Search by number, title, or topic...">
-   <div class="belief-count" id="beliefCount">Showing all 28 beliefs.</div>
-   <div class="verse-tools">
-    <button class="small-btn" id="clearBeliefSearch" type="button">Clear Search</button>
-    <a class="small-btn" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Open Source Website ↗</a>
-   </div>
+ <div class="belief-tools">
+  <label for="beliefSearch">Find a Fundamental Belief</label>
+  <input id="beliefSearch" type="search" placeholder="Search by number, title, or topic...">
+  <div class="belief-count" id="beliefCount">Showing all 28 beliefs.</div>
+  <div class="verse-tools">
+   <button class="small-btn" id="clearBeliefSearch" type="button">Clear Search</button>
+   <a class="small-btn" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Open Source Website ↗</a>
   </div>
+ </div>
 
-  <div class="belief-grid" id="beliefGrid">
-   <div class="belief-card" data-search="1 holy scriptures bible old testament new testament inspiration authority"><span class="belief-number">01</span><div><div class="belief-name">The Holy Scriptures</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="2 trinity godhead father son holy spirit three persons"><span class="belief-number">02</span><div><div class="belief-name">The Trinity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="3 father god creator sovereign love"><span class="belief-number">03</span><div><div class="belief-name">God the Father</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="4 son jesus christ incarnation life death resurrection"><span class="belief-number">04</span><div><div class="belief-name">God the Son</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="5 holy spirit comforter conviction inspiration regeneration"><span class="belief-number">05</span><div><div class="belief-name">God the Holy Spirit</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="6 creation genesis creator six days seventh day"><span class="belief-number">06</span><div><div class="belief-name">Creation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="7 nature humanity man woman image god free will sin"><span class="belief-number">07</span><div><div class="belief-name">The Nature of Humanity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="8 great controversy satan angels sin rebellion conflict"><span class="belief-number">08</span><div><div class="belief-name">The Great Controversy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="9 life death resurrection christ salvation cross atonement"><span class="belief-number">09</span><div><div class="belief-name">The Life, Death, and Resurrection of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="10 experience salvation grace faith repentance forgiveness justification sanctification"><span class="belief-number">10</span><div><div class="belief-name">The Experience of Salvation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="11 growing christ victory sin prayer bible holy spirit"><span class="belief-number">11</span><div><div class="belief-name">Growing in Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="12 church body christ community believers mission"><span class="belief-number">12</span><div><div class="belief-name">The Church</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="13 remnant mission three angels messages revelation 14"><span class="belief-number">13</span><div><div class="belief-name">The Remnant and Its Mission</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="14 unity body christ diversity spiritual gifts believers"><span class="belief-number">14</span><div><div class="belief-name">Unity in the Body of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="15 baptism immersion repentance death burial resurrection"><span class="belief-number">15</span><div><div class="belief-name">Baptism</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="16 lord supper communion bread wine foot washing humility"><span class="belief-number">16</span><div><div class="belief-name">The Lord's Supper</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="17 spiritual gifts ministries prophecy church service"><span class="belief-number">17</span><div><div class="belief-name">Spiritual Gifts and Ministries</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="18 gift prophecy ellen white testimony jesus scripture"><span class="belief-number">18</span><div><div class="belief-name">The Gift of Prophecy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="19 law god ten commandments moral law obedience"><span class="belief-number">19</span><div><div class="belief-name">The Law of God</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="20 sabbath seventh day saturday creation redemption rest worship"><span class="belief-number">20</span><div><div class="belief-name">The Sabbath</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="21 stewardship tithes offerings money time talents"><span class="belief-number">21</span><div><div class="belief-name">Stewardship</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="22 christian behavior lifestyle health modesty purity recreation"><span class="belief-number">22</span><div><div class="belief-name">Christian Behavior</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="23 marriage family husband wife children home"><span class="belief-number">23</span><div><div class="belief-name">Marriage and the Family</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="24 christ ministry heavenly sanctuary 1844 investigative judgment"><span class="belief-number">24</span><div><div class="belief-name">Christ's Ministry in the Heavenly Sanctuary</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="25 second coming return jesus advent visible literal glorious"><span class="belief-number">25</span><div><div class="belief-name">The Second Coming of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="26 death resurrection unconscious sleep dead state"><span class="belief-number">26</span><div><div class="belief-name">Death and Resurrection</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="27 millennium thousand years saints heaven wicked judgment satan"><span class="belief-number">27</span><div><div class="belief-name">The Millennium and the End of Sin</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-   <div class="belief-card" data-search="28 new earth new creation eternal life holy city new jerusalem"><span class="belief-number">28</span><div><div class="belief-name">The New Earth</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
-  </div>
+ <div class="belief-grid" id="beliefGrid">
+  <div class="belief-card" data-search="1 holy scriptures bible old testament new testament inspiration authority"><span class="belief-number">01</span><div><div class="belief-name">The Holy Scriptures</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="2 trinity godhead father son holy spirit three persons"><span class="belief-number">02</span><div><div class="belief-name">The Trinity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="3 father god creator sovereign love"><span class="belief-number">03</span><div><div class="belief-name">God the Father</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="4 son jesus christ incarnation life death resurrection"><span class="belief-number">04</span><div><div class="belief-name">God the Son</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="5 holy spirit comforter conviction inspiration regeneration"><span class="belief-number">05</span><div><div class="belief-name">God the Holy Spirit</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="6 creation genesis creator six days seventh day"><span class="belief-number">06</span><div><div class="belief-name">Creation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="7 nature humanity man woman image god free will sin"><span class="belief-number">07</span><div><div class="belief-name">The Nature of Humanity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="8 great controversy satan angels sin rebellion conflict"><span class="belief-number">08</span><div><div class="belief-name">The Great Controversy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="9 life death resurrection christ salvation cross atonement"><span class="belief-number">09</span><div><div class="belief-name">The Life, Death, and Resurrection of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="10 experience salvation grace faith repentance forgiveness justification sanctification"><span class="belief-number">10</span><div><div class="belief-name">The Experience of Salvation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="11 growing christ victory sin prayer bible holy spirit"><span class="belief-number">11</span><div><div class="belief-name">Growing in Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="12 church body christ community believers mission"><span class="belief-number">12</span><div><div class="belief-name">The Church</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="13 remnant mission three angels messages revelation 14"><span class="belief-number">13</span><div><div class="belief-name">The Remnant and Its Mission</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="14 unity body christ diversity spiritual gifts believers"><span class="belief-number">14</span><div><div class="belief-name">Unity in the Body of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="15 baptism immersion repentance death burial resurrection"><span class="belief-number">15</span><div><div class="belief-name">Baptism</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="16 lord supper communion bread wine foot washing humility"><span class="belief-number">16</span><div><div class="belief-name">The Lord's Supper</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="17 spiritual gifts ministries prophecy church service"><span class="belief-number">17</span><div><div class="belief-name">Spiritual Gifts and Ministries</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="18 gift prophecy ellen white testimony jesus scripture"><span class="belief-number">18</span><div><div class="belief-name">The Gift of Prophecy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="19 law god ten commandments moral law obedience"><span class="belief-number">19</span><div><div class="belief-name">The Law of God</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="20 sabbath seventh day saturday creation redemption rest worship"><span class="belief-number">20</span><div><div class="belief-name">The Sabbath</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="21 stewardship tithes offerings money time talents"><span class="belief-number">21</span><div><div class="belief-name">Stewardship</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="22 christian behavior lifestyle health modesty purity recreation"><span class="belief-number">22</span><div><div class="belief-name">Christian Behavior</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="23 marriage family husband wife children home"><span class="belief-number">23</span><div><div class="belief-name">Marriage and the Family</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="24 christ ministry heavenly sanctuary 1844 investigative judgment"><span class="belief-number">24</span><div><div class="belief-name">Christ's Ministry in the Heavenly Sanctuary</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="25 second coming return jesus advent visible literal glorious"><span class="belief-number">25</span><div><div class="belief-name">The Second Coming of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="26 death resurrection unconscious sleep dead state"><span class="belief-number">26</span><div><div class="belief-name">Death and Resurrection</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="27 millennium thousand years saints heaven wicked judgment satan"><span class="belief-number">27</span><div><div class="belief-name">The Millennium and the End of Sin</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+  <div class="belief-card" data-search="28 new earth new creation eternal life holy city new jerusalem"><span class="belief-number">28</span><div><div class="belief-name">The New Earth</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read source ↗</a></div></div>
+ </div>
 
-  <div class="belief-source-panel">
-   <h3>Ask An Adventist Friend — Original Study Resource</h3>
-   <p>For the complete explanations, biblical discussions, and related articles, visit the original Ask An Adventist Friend website.</p>
-   <div class="belief-source-actions">
-    <a class="btn gold" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">VISIT ASK AN ADVENTIST FRIEND</a>
-    <a class="btn outline" href="https://www.askanadventistfriend.com/pdfs/28-Fundamental-Beliefs.pdf" target="_blank" rel="noopener">READ THE 28 BELIEFS PDF</a>
-   </div>
-   <p class="status">External content is hosted and maintained by Ask An Adventist Friend.</p>
+ <div class="belief-source-panel">
+  <h3>Ask An Adventist Friend — Original Study Resource</h3>
+  <p>For the complete explanations, biblical discussions, and related articles, visit the original Ask An Adventist Friend website.</p>
+  <div class="hero-actions">
+   <a class="btn gold" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">VISIT ASK AN ADVENTIST FRIEND</a>
+   <a class="btn outline" href="https://www.askanadventistfriend.com/pdfs/28-Fundamental-Beliefs.pdf" target="_blank" rel="noopener">READ THE 28 BELIEFS PDF</a>
   </div>
+  <p class="status">External content is hosted and maintained by Ask An Adventist Friend.</p>
  </div>
 </section>
 
-<!-- STAGE 5: THEOLOGICAL RESEARCH STUDIO -->
-<section class="section alt" id="studio">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Stage 5 · Theological Research Development</div>
-   <h2>AI Ministry Research Studio</h2>
-   <p>Prepare structured research briefs for Bible studies, sermons, lectures, doctrinal investigations, and theological papers.</p>
-  </div>
+<!-- RESEARCH STUDIO -->
+<section class="page-section" id="studio">
+ <div class="page-heading">
+  <div class="eyebrow">Theological Research Development</div>
+  <h2>Ministry Research Studio</h2>
+  <p>Prepare structured research briefs for Bible studies, sermons, lectures, doctrinal investigations, and theological papers.</p>
+ </div>
 
-  <div class="studio-intro">
-   <h3>A Scripture-First Research Approach</h3>
-   <p>The Research Studio organizes a topic into a research question, scope, source priorities, and a study outline. It is designed to support careful investigation rather than replace personal Bible study or verification of original sources.</p>
-   <p>Its research framework gives priority to the King James Version, the writings of Ellen G. White, and the official Seventh-day Adventist Fundamental Beliefs.</p>
-  </div>
+ <div class="studio-intro">
+  <h3>A Scripture-First Research Approach</h3>
+  <p>The Research Studio organizes a topic into a research question, scope, source priorities, and a study outline. It is designed to support careful investigation rather than replace personal Bible study or verification of original sources.</p>
+  <p>Its research framework gives priority to the King James Version, the writings of Ellen G. White, and the official Seventh-day Adventist Fundamental Beliefs.</p>
+ </div>
 
-  <div class="studio-panel">
-   <div class="eyebrow">Research Brief Builder</div>
-   <h3 style="color:var(--gold2);font-weight:normal">Create a Theological Research Brief</h3>
-   <p style="color:var(--muted);font-size:13px">Complete the fields below and generate a structured research plan.</p>
+ <div class="studio-panel">
+  <div class="eyebrow">Research Brief Builder</div>
+  <h3 style="color:var(--gold2);font-weight:normal">Create a Theological Research Brief</h3>
+  <p style="color:var(--muted);font-size:12px">Complete the fields below and generate a structured research plan.</p>
 
-   <div class="studio-form-grid">
-    <div class="wide">
-     <label for="researchTopic">Research Topic</label>
-     <input id="researchTopic" type="text" placeholder="Example: The perfection of Christian character">
-    </div>
-
-    <div class="wide">
-     <label for="researchQuestion">Main Question or Issue to Investigate</label>
-     <textarea id="researchQuestion" placeholder="What exactly do you want this research to answer?"></textarea>
-    </div>
-
-    <div>
-     <label for="researchAudience">Intended Audience</label>
-     <select id="researchAudience">
-      <option value="General Bible students">General Bible students</option>
-      <option value="New Adventist members">New Adventist members</option>
-      <option value="Non-Adventist Christians">Non-Adventist Christians</option>
-      <option value="Muslim Bible students">Muslim Bible students</option>
-      <option value="Youth and young adults">Youth and young adults</option>
-      <option value="Pastors and Bible workers">Pastors and Bible workers</option>
-      <option value="Advanced theological researchers">Advanced theological researchers</option>
-     </select>
-    </div>
-
-    <div>
-     <label for="researchOutputType">Research Output</label>
-     <select id="researchOutputType">
-      <option value="Academic theological research paper">Academic theological research paper</option>
-      <option value="Detailed Bible study">Detailed Bible study</option>
-      <option value="Sermon or lecture outline">Sermon or lecture outline</option>
-      <option value="Guided question-and-answer study">Guided question-and-answer study</option>
-      <option value="Doctrinal comparison">Doctrinal comparison</option>
-      <option value="Youth Bible study">Youth Bible study</option>
-      <option value="Ministry teaching material">Ministry teaching material</option>
-     </select>
-    </div>
-
-    <div>
-     <label for="researchBible">Bible Translation</label>
-     <select id="researchBible">
-      <option value="King James Version (KJV)">King James Version (KJV)</option>
-      <option value="KJV as primary, other translations for comparison only">KJV primary, other translations for comparison</option>
-     </select>
-    </div>
-
-    <div>
-     <label for="researchDepth">Research Depth</label>
-     <select id="researchDepth">
-      <option value="Introductory">Introductory</option>
-      <option value="Detailed">Detailed</option>
-      <option value="Advanced">Advanced</option>
-      <option value="Academic and comprehensive">Academic and comprehensive</option>
-     </select>
-    </div>
-
-    <div class="wide">
-     <label for="researchSources">Source Priorities</label>
-     <select id="researchSources">
-      <option value="KJV Bible first, then verified Ellen G. White references, then official SDA Fundamental Beliefs">Bible first, EGW, official SDA beliefs</option>
-      <option value="KJV Bible only">KJV Bible only</option>
-      <option value="KJV Bible and verified Ellen G. White writings">KJV Bible and EGW writings</option>
-      <option value="KJV Bible, official SDA Fundamental Beliefs, and Adventist historical sources">Bible, SDA beliefs, Adventist history</option>
-      <option value="KJV Bible, EGW writings, official SDA statements, and relevant historical sources">All primary and historical sources</option>
-     </select>
-    </div>
-
-    <div class="wide">
-     <label for="researchBoundaries">Specific Boundaries or Instructions (Optional)</label>
-     <textarea id="researchBoundaries" placeholder="Example: Focus on traditional Seventh-day Adventist theology. Include exact Bible quotations. Do not invent EGW quotations. Distinguish original quotations from explanations."></textarea>
-    </div>
+  <div class="studio-form-grid">
+   <div class="wide">
+    <label for="researchTopic">Research Topic</label>
+    <input id="researchTopic" type="text" placeholder="Example: The perfection of Christian character">
    </div>
-
-   <div class="egw-actions">
-    <button class="action-btn" id="generateResearch" type="button">Generate Research Brief</button>
-    <button class="small-btn" id="clearResearch" type="button">Clear Form</button>
+   <div class="wide">
+    <label for="researchQuestion">Main Question or Issue to Investigate</label>
+    <textarea id="researchQuestion" placeholder="What exactly do you want this research to answer?"></textarea>
    </div>
-   <div class="status" id="researchStatus">Enter a topic and generate your research brief.</div>
-  </div>
-
-  <div class="studio-output" id="researchOutputPanel" hidden>
-   <div class="eyebrow">Generated Research Plan</div>
-   <h3>Your Theological Research Brief</h3>
-   <div id="researchOutput"></div>
-   <div class="verse-tools">
-    <button class="action-btn" id="copyResearch" type="button">Copy Research Brief</button>
-    <button class="small-btn" id="downloadResearch" type="button">Download as TXT</button>
+   <div>
+    <label for="researchAudience">Intended Audience</label>
+    <select id="researchAudience">
+     <option value="General Bible students">General Bible students</option>
+     <option value="New Adventist members">New Adventist members</option>
+     <option value="Non-Adventist Christians">Non-Adventist Christians</option>
+     <option value="Muslim Bible students">Muslim Bible students</option>
+     <option value="Youth and young adults">Youth and young adults</option>
+     <option value="Pastors and Bible workers">Pastors and Bible workers</option>
+     <option value="Advanced theological researchers">Advanced theological researchers</option>
+    </select>
+   </div>
+   <div>
+    <label for="researchOutputType">Research Output</label>
+    <select id="researchOutputType">
+     <option value="Academic theological research paper">Academic theological research paper</option>
+     <option value="Detailed Bible study">Detailed Bible study</option>
+     <option value="Sermon or lecture outline">Sermon or lecture outline</option>
+     <option value="Guided question-and-answer study">Guided question-and-answer study</option>
+     <option value="Doctrinal comparison">Doctrinal comparison</option>
+     <option value="Youth Bible study">Youth Bible study</option>
+     <option value="Ministry teaching material">Ministry teaching material</option>
+    </select>
+   </div>
+   <div>
+    <label for="researchBible">Bible Translation</label>
+    <select id="researchBible">
+     <option value="King James Version (KJV)">King James Version (KJV)</option>
+     <option value="KJV as primary, other translations for comparison only">KJV primary, other translations for comparison</option>
+    </select>
+   </div>
+   <div>
+    <label for="researchDepth">Research Depth</label>
+    <select id="researchDepth">
+     <option value="Introductory">Introductory</option>
+     <option value="Detailed">Detailed</option>
+     <option value="Advanced">Advanced</option>
+     <option value="Academic and comprehensive">Academic and comprehensive</option>
+    </select>
+   </div>
+   <div class="wide">
+    <label for="researchSources">Source Priorities</label>
+    <select id="researchSources">
+     <option value="KJV Bible first, then verified Ellen G. White references, then official SDA Fundamental Beliefs">Bible first, EGW, official SDA beliefs</option>
+     <option value="KJV Bible only">KJV Bible only</option>
+     <option value="KJV Bible and verified Ellen G. White writings">KJV Bible and EGW writings</option>
+     <option value="KJV Bible, official SDA Fundamental Beliefs, and Adventist historical sources">Bible, SDA beliefs, Adventist history</option>
+     <option value="KJV Bible, EGW writings, official SDA statements, and relevant historical sources">All primary and historical sources</option>
+    </select>
+   </div>
+   <div class="wide">
+    <label for="researchBoundaries">Specific Boundaries or Instructions (Optional)</label>
+    <textarea id="researchBoundaries" placeholder="Example: Focus on traditional Seventh-day Adventist theology. Include exact Bible quotations. Do not invent EGW quotations. Distinguish original quotations from explanations."></textarea>
    </div>
   </div>
 
-  <div class="studio-notice">
-   <strong style="color:var(--gold2)">Research integrity notice</strong><br>
-   This tool generates a research framework from the information you provide. It does not independently search or verify Bible passages, EGW quotations, historical claims, or denominational documents. Verify every quotation and citation against its original source.
+  <div class="egw-actions">
+   <button class="action-btn" id="generateResearch" type="button">Generate Research Brief</button>
+   <button class="small-btn" id="clearResearch" type="button">Clear Form</button>
   </div>
+  <div class="status" id="researchStatus">Enter a topic and generate your research brief.</div>
+ </div>
 
-  <div class="section-head" style="margin-top:55px">
-   <div class="eyebrow">Research Method</div>
-   <h2>How the Research Process Works</h2>
+ <div class="studio-output" id="researchOutputPanel" hidden>
+  <div class="eyebrow">Generated Research Plan</div>
+  <h3>Your Theological Research Brief</h3>
+  <div id="researchOutput"></div>
+  <div class="verse-tools">
+   <button class="action-btn" id="copyResearch" type="button">Copy Research Brief</button>
+   <button class="small-btn" id="downloadResearch" type="button">Download as TXT</button>
   </div>
+ </div>
 
-  <div class="studio-steps">
-   <div class="studio-step">
-    <strong>01 · Define the Question</strong>
-    <p>Establish the precise theological question, subject boundaries, and intended audience.</p>
-   </div>
-   <div class="studio-step">
-    <strong>02 · Examine the Sources</strong>
-    <p>Investigate Scripture first, then verify supporting EGW references and official SDA statements.</p>
-   </div>
-   <div class="studio-step">
-    <strong>03 · Prepare the Study</strong>
-    <p>Organize findings into a coherent outline and verify every quotation before publication.</p>
-   </div>
-  </div>
+ <div class="studio-notice">
+  <strong style="color:var(--gold2)">Research integrity notice</strong><br>
+  This tool generates a research framework from the information you provide. It does not independently search or verify Bible passages, EGW quotations, historical claims, or denominational documents. Verify every quotation and citation against its original source.
+ </div>
 
-  <div class="verse-quote">"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."<small>2 Timothy 2:15 — KJV</small></div>
+ <div class="section-title-row"><h3>How the Research Process Works</h3></div>
+ <div class="studio-steps">
+  <div class="studio-step"><strong>01 · Define the Question</strong><p>Establish the precise theological question, subject boundaries, and intended audience.</p></div>
+  <div class="studio-step"><strong>02 · Examine the Sources</strong><p>Investigate Scripture first, then verify supporting EGW references and official SDA statements.</p></div>
+  <div class="studio-step"><strong>03 · Prepare the Study</strong><p>Organize findings into a coherent outline and verify every quotation before publication.</p></div>
+ </div>
+
+ <div class="verse-quote">
+  "Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."
+  <small>2 Timothy 2:15 — KJV</small>
  </div>
 </section>
 
 <!-- RESEARCH LIBRARY -->
-<section class="section" id="library">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Knowledge Center</div>
-   <h2>The Research Library</h2>
-   <p>Our principal theological research collections.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="card-icon">✧</div><h3>King James Version Bible</h3><p>Read all 66 books, navigate chapters and search verses.</p><a href="#bible">OPEN BIBLE →</a></div>
-   <div class="card"><div class="card-icon">✧</div><h3>Ellen G. White Library</h3><p>Research published books, periodicals, and source references.</p><a href="#egw">OPEN EGW RESEARCH →</a></div>
-   <div class="card"><div class="card-icon">✧</div><h3>28 Fundamental Beliefs</h3><p>Access the 28 beliefs and their detailed explanations.</p><a href="#beliefs">OPEN BELIEFS LIBRARY →</a></div>
-   <div class="card"><div class="card-icon">✧</div><h3>Theological Research Studio</h3><p>Prepare structured research briefs for sermons, lectures, and doctrinal studies.</p><a href="#studio">OPEN RESEARCH STUDIO →</a></div>
-  </div>
+<section class="page-section alt" id="library">
+ <div class="page-heading">
+  <div class="eyebrow">Knowledge Center</div>
+  <h2>The Research Library</h2>
+  <p>Navigate the ministry's principal theological research collections.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="card-icon">📖</div><h3>King James Version Bible</h3><p>Read all 66 books, navigate chapters, and search verses.</p><a href="#bible">OPEN BIBLE →</a></div>
+  <div class="card"><div class="card-icon">📚</div><h3>Ellen G. White Library</h3><p>Research published books, periodicals, and source references.</p><a href="#egw">OPEN EGW RESEARCH →</a></div>
+  <div class="card"><div class="card-icon">✧</div><h3>28 Fundamental Beliefs</h3><p>Access the 28 beliefs and their detailed explanations.</p><a href="#beliefs">OPEN BELIEFS LIBRARY →</a></div>
+  <div class="card"><div class="card-icon">⌘</div><h3>Theological Research Studio</h3><p>Prepare structured research briefs for sermons, lectures, and doctrinal studies.</p><a href="#studio">OPEN RESEARCH STUDIO →</a></div>
  </div>
 </section>
 
 <!-- ABOUT -->
-<section class="section alt" id="about">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Our Purpose</div>
-   <h2>Equipping the Church Through Truth</h2>
-   <p>The Watchman of Truth Ministry exists to encourage careful Bible study, the proclamation of present truth, Christian growth and the uplifting of biblical standards.</p>
-  </div>
-  <div class="verse-quote">"Cry aloud, spare not, lift up thy voice like a trumpet, and shew my people their transgression, and the house of Jacob their sins."<small>Isaiah 58:1 — KJV</small></div>
+<section class="page-section" id="about">
+ <div class="page-heading">
+  <div class="eyebrow">Our Purpose</div>
+  <h2>Equipping the Church Through Truth</h2>
+  <p>The Watchman of Truth Ministry exists to encourage careful Bible study, the proclamation of present truth, Christian growth, and the uplifting of biblical standards.</p>
+ </div>
+ <div class="feature-grid">
+  <div class="feature"><h3>Scripture</h3><p>Uphold the Bible as the foundation and final standard for Christian faith and practice.</p></div>
+  <div class="feature"><h3>Present Truth</h3><p>Encourage the study and proclamation of the biblical messages entrusted to the church.</p></div>
+  <div class="feature"><h3>Christian Education</h3><p>Promote thoughtful, source-based study and the careful preparation of teaching materials.</p></div>
+  <div class="feature"><h3>Spiritual Growth</h3><p>Encourage a life of faith, obedience, Christian character, and service through Christ.</p></div>
+ </div>
+ <div class="verse-quote">
+  "Cry aloud, spare not, lift up thy voice like a trumpet, and shew my people their transgression, and the house of Jacob their sins."
+  <small>Isaiah 58:1 — KJV</small>
  </div>
 </section>
 
@@ -623,9 +932,22 @@ footer a{display:block;margin:7px 0}
 <footer>
  <div class="container">
   <div class="footer-grid">
-   <div><h3>The Watchman of Truth Ministry</h3><p>A Scripture-centered research and educational platform dedicated to biblical truth and Christian teaching.</p></div>
-   <div><h3>Research</h3><a href="#bible">KJV Bible</a><a href="#egw">EGW Library</a><a href="#beliefs">28 Fundamental Beliefs</a><a href="#studio">Research Studio</a></div>
-   <div><h3>Ministry</h3><a href="#about">Our Purpose</a><a href="#studio">Theological Research</a></div>
+   <div>
+    <h3>The Watchman of Truth Ministry</h3>
+    <p>A Scripture-centered research and educational platform dedicated to biblical truth and Christian teaching.</p>
+   </div>
+   <div>
+    <h3>Research</h3>
+    <a href="#bible">KJV Bible</a>
+    <a href="#egw">EGW Library</a>
+    <a href="#beliefs">28 Fundamental Beliefs</a>
+    <a href="#studio">Research Studio</a>
+   </div>
+   <div>
+    <h3>Ministry</h3>
+    <a href="#about">Our Purpose</a>
+    <a href="#library">Research Library</a>
+   </div>
   </div>
   <div class="sda-identity">
    <img src="sda-symbol.svg" alt="Seventh-day Adventist Church symbol">
@@ -636,25 +958,41 @@ footer a{display:block;margin:7px 0}
  </div>
 </footer>
 
+</div>
+
 <script>
 "use strict";
 
-/* GENERAL NAVIGATION */
+/* GENERAL DASHBOARD */
+const sidebar=document.getElementById("sidebar");
 const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
+const overlay=document.getElementById("overlay");
+
+function closeSidebar(){
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+ menuBtn.setAttribute("aria-expanded","false");
+}
 
 menuBtn.addEventListener("click",()=>{
- const open=navLinks.classList.toggle("open");
+ const open=sidebar.classList.toggle("open");
+ overlay.classList.toggle("show",open);
  menuBtn.setAttribute("aria-expanded",String(open));
 });
+overlay.addEventListener("click",closeSidebar);
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
+document.querySelectorAll(".sidebar-nav a").forEach(link=>{
  link.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded","false");
+  document.querySelectorAll(".sidebar-nav a").forEach(a=>a.classList.remove("active"));
+  link.classList.add("active");
+  closeSidebar();
  });
 });
 
+const currentDate=document.getElementById("currentDate");
+currentDate.textContent=new Date().toLocaleDateString(undefined,{
+ weekday:"short",month:"short",day:"numeric",year:"numeric"
+});
 document.getElementById("year").textContent=new Date().getFullYear();
 
 /* SHARED HELPERS */
@@ -669,9 +1007,13 @@ async function getJSON(url){
  return response.json();
 }
 
+/* Remove Strong's number suffixes while preserving ordinary numbers. */
 function cleanText(value){
  const doc=new DOMParser().parseFromString(String(value??""),"text/html");
- return (doc.body.textContent||"").replace(/\d+/g,"").replace(/\s+/g," ").trim();
+ return (doc.body.textContent||"")
+  .replace(/([A-Za-z])\d{1,5}\b/g,"$1")
+  .replace(/\s+/g," ")
+  .trim();
 }
 
 async function copyText(text){
@@ -850,7 +1192,10 @@ const pagination=document.getElementById("searchPagination");
 
 async function searchBible(page=1){
  const query=bibleSearch.value.trim();
- if(query.length<2){setStatus(searchStatus,"Enter at least two characters.");return;}
+ if(query.length<2){
+  setStatus(searchStatus,"Enter at least two characters.");
+  return;
+ }
  currentSearchPage=page;
  searchResults.innerHTML="";
  pagination.hidden=true;
@@ -862,7 +1207,10 @@ async function searchBible(page=1){
   });
   const data=await getJSON(API+"/v2/find/KJV?"+params.toString());
   const results=data.results||[];
-  if(!results.length){setStatus(searchStatus,"No matching verses found.");return;}
+  if(!results.length){
+   setStatus(searchStatus,"No matching verses found.");
+   return;
+  }
   const total=Number(data.total||results.length);
   totalSearchPages=Math.max(1,Math.ceil(total/25));
   setStatus(searchStatus,total.toLocaleString()+" matching results found. Showing page "+page+".");
@@ -883,7 +1231,7 @@ async function searchBible(page=1){
    });
    const text=document.createElement("div");
    text.style.color="var(--muted)";
-   text.style.fontSize="14px";
+   text.style.fontSize="13px";
    text.textContent=cleanText(result.text);
    resultBox.append(reference,text);
    searchResults.appendChild(resultBox);
@@ -898,7 +1246,9 @@ async function searchBible(page=1){
 }
 
 document.getElementById("searchBibleBtn").addEventListener("click",()=>searchBible(1));
-bibleSearch.addEventListener("keydown",event=>{if(event.key==="Enter")searchBible(1);});
+bibleSearch.addEventListener("keydown",event=>{
+ if(event.key==="Enter")searchBible(1);
+});
 document.getElementById("previousPage").addEventListener("click",()=>{
  if(currentSearchPage>1)searchBible(currentSearchPage-1);
 });
@@ -933,7 +1283,10 @@ function loadEgwInside(url=EGW_ADVANCED_URL){
 
 document.getElementById("prepareEgwSearch").addEventListener("click",async()=>{
  const query=egwTopic.value.trim();
- if(!query){setStatus(egwSearchStatus,"Please enter a research topic.");return;}
+ if(!query){
+  setStatus(egwSearchStatus,"Please enter a research topic.");
+  return;
+ }
  egwTopicDisplay.textContent=query;
  loadEgwInside(EGW_ADVANCED_URL);
  try{
@@ -946,7 +1299,10 @@ document.getElementById("prepareEgwSearch").addEventListener("click",async()=>{
 
 document.getElementById("copyEgwTopic").addEventListener("click",()=>{
  const query=egwTopic.value.trim();
- if(!query){setStatus(egwSearchStatus,"Enter a topic first.");return;}
+ if(!query){
+  setStatus(egwSearchStatus,"Enter a topic first.");
+  return;
+ }
  egwTopicDisplay.textContent=query;
  copyText(query);
 });
@@ -987,11 +1343,14 @@ document.getElementById("generateEgwReference").addEventListener("click",()=>{
 });
 
 document.getElementById("copyEgwReference").addEventListener("click",()=>{
- if(!generatedEgwReference){setStatus(egwReferenceStatus,"Generate a citation first.");return;}
+ if(!generatedEgwReference){
+  setStatus(egwReferenceStatus,"Generate a citation first.");
+  return;
+ }
  copyText(generatedEgwReference);
 });
 
-/* STAGE 4 — SEARCH THE 28 BELIEFS */
+/* SEARCH THE 28 BELIEFS */
 const beliefSearch=document.getElementById("beliefSearch");
 const beliefCards=[...document.querySelectorAll(".belief-card")];
 const beliefCount=document.getElementById("beliefCount");
@@ -1009,7 +1368,6 @@ function filterBeliefs(){
   ?"Showing "+visible+" of 28 beliefs matching \""+beliefSearch.value.trim()+"\"."
   :"Showing all 28 beliefs.";
 }
-
 beliefSearch.addEventListener("input",filterBeliefs);
 
 document.getElementById("clearBeliefSearch").addEventListener("click",()=>{
@@ -1017,7 +1375,7 @@ document.getElementById("clearBeliefSearch").addEventListener("click",()=>{
  filterBeliefs();
 });
 
-/* STAGE 5 — THEOLOGICAL RESEARCH BRIEF BUILDER */
+/* THEOLOGICAL RESEARCH BRIEF BUILDER */
 const researchTopic=document.getElementById("researchTopic");
 const researchQuestion=document.getElementById("researchQuestion");
 const researchAudience=document.getElementById("researchAudience");
@@ -1057,20 +1415,14 @@ function generateResearchBrief(){
 "==================================================\n\n"+
 "RESEARCH TOPIC\n"+topic+"\n\n"+
 "DATE PREPARED\n"+today+"\n\n"+
-"1. MAIN RESEARCH QUESTION\n"+
-mainQuestion+"\n\n"+
+"1. MAIN RESEARCH QUESTION\n"+mainQuestion+"\n\n"+
 "2. RESEARCH PURPOSE\n"+
 "To investigate the subject of "+topic+" through a careful, Scripture-centered study, establish its biblical foundation, examine relevant supporting sources, and present conclusions with accurate references.\n\n"+
-"3. INTENDED AUDIENCE\n"+
-audience+"\n\n"+
-"4. REQUIRED OUTPUT\n"+
-outputType+"\n\n"+
-"5. RESEARCH DEPTH\n"+
-depth+"\n\n"+
-"6. PRIMARY BIBLE TEXT\n"+
-bible+"\n\n"+
-"7. SOURCE PRIORITIES\n"+
-sources+"\n\n"+
+"3. INTENDED AUDIENCE\n"+audience+"\n\n"+
+"4. REQUIRED OUTPUT\n"+outputType+"\n\n"+
+"5. RESEARCH DEPTH\n"+depth+"\n\n"+
+"6. PRIMARY BIBLE TEXT\n"+bible+"\n\n"+
+"7. SOURCE PRIORITIES\n"+sources+"\n\n"+
 "8. RESEARCH SCOPE AND SUBTOPICS\n"+
 "A. Define the central terms and expressions used in the topic.\n"+
 "B. Identify the principal Bible passages that directly address the subject.\n"+
