@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b2b">
-<meta name="description" content="The Watchman of Truth Ministry - KJV Bible, Ellen G. White research library, and Seventh-day Adventist theological education.">
+<meta name="description" content="The Watchman of Truth Ministry - KJV Bible, Ellen G. White research library, SDA beliefs and theological education.">
 <title>The Watchman of Truth Ministry</title>
 
 <style>
@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(16,27,43,.97);border-bo
 .brand-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font-size:27px;flex-shrink:0}
 .brand-name{font-size:16px;color:var(--gold2);font-weight:bold}
 .brand-sub{font:9px Arial;color:var(--muted);letter-spacing:2px}
-.nav-links{display:flex;gap:17px;font:12px Arial;color:var(--muted)}
+.nav-links{display:flex;gap:15px;font:12px Arial;color:var(--muted)}
 .nav-links a:hover{color:var(--gold2)}
 .menu-btn{display:none;background:transparent;color:var(--gold);border:1px solid var(--border);padding:9px;border-radius:7px}
 .hero{padding:85px 0;background:radial-gradient(ellipse at 80% 30%,rgba(214,181,109,.13),transparent 40%),linear-gradient(130deg,#101b2b,#172a40,#101b2b);border-bottom:1px solid var(--border)}
@@ -104,7 +104,7 @@ label{display:block;color:var(--gold2);font:12px Arial;margin-bottom:7px}
 .egw-topic-display{color:var(--gold2);font-size:14px;overflow-wrap:anywhere}
 .egw-embed-fallback{background:#1c2d43;border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:12px}
 
-/* ASK AN ADVENTIST FRIEND BELIEFS */
+/* BELIEFS */
 .belief-intro{background:linear-gradient(135deg,#1c2d43,#142237);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:25px}
 .belief-intro h3{color:var(--gold2);font-weight:normal;margin-top:0}
 .belief-intro p{color:var(--muted);font-size:14px}
@@ -121,6 +121,23 @@ label{display:block;color:var(--gold2);font:12px Arial;margin-bottom:7px}
 .belief-source-panel p{color:var(--muted);font-size:14px}
 .belief-source-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .belief-empty{color:var(--muted);padding:20px;grid-column:1/-1}
+
+/* STAGE 5 RESEARCH STUDIO */
+.studio-intro{background:linear-gradient(135deg,#1c2d43,#142237);border:1px solid var(--border);border-radius:var(--radius);padding:25px;margin-bottom:22px}
+.studio-intro h3{color:var(--gold2);font-weight:normal;margin-top:0}
+.studio-intro p{color:var(--muted);font-size:14px}
+.studio-panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:25px;margin-top:20px}
+.studio-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.studio-form-grid .wide{grid-column:1/-1}
+.studio-panel textarea{min-height:110px;resize:vertical}
+.studio-output{background:#0b1421;border:1px solid var(--border);border-radius:12px;padding:25px;margin-top:25px}
+.studio-output h3{color:var(--gold2);font-weight:normal}
+#researchOutput{white-space:pre-wrap;color:var(--white);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.studio-notice{border-left:3px solid var(--gold);padding:14px 17px;background:rgba(214,181,109,.07);color:var(--muted);font-size:13px;margin-top:20px}
+.studio-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.studio-step{background:#142237;border:1px solid var(--border);border-radius:10px;padding:18px}
+.studio-step strong{color:var(--gold2);font-weight:normal}
+.studio-step p{color:var(--muted);font-size:12px}
 
 footer{background:#0b1421;padding:40px 0;border-top:1px solid var(--border)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
@@ -144,9 +161,9 @@ footer a{display:block;margin:7px 0}
 }
 @media(max-width:560px){
  .hero{padding:60px 0}
- .grid,.feature-grid,.footer-grid,.belief-grid{grid-template-columns:1fr}
- .reader-controls,.egw-search-grid{grid-template-columns:1fr}
- .egw-search-grid .wide{grid-column:auto}
+ .grid,.feature-grid,.footer-grid,.belief-grid,.studio-steps{grid-template-columns:1fr}
+ .reader-controls,.egw-search-grid,.studio-form-grid{grid-template-columns:1fr}
+ .egw-search-grid .wide,.studio-form-grid .wide{grid-column:auto}
  .search-row{flex-wrap:wrap}
  .search-row input{flex-basis:100%}
  .section{padding:48px 0}
@@ -184,7 +201,6 @@ footer a{display:block;margin:7px 0}
 
 <main>
 
-<!-- HOME -->
 <section class="hero" id="home">
  <div class="container hero-content">
   <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
@@ -235,9 +251,7 @@ footer a{display:block;margin:7px 0}
    </div>
    <div class="status" id="readerStatus">Connecting to the KJV Bible database...</div>
    <h2 class="reader-title" id="chapterTitle">King James Version</h2>
-   <div id="verseContainer">
-    <p style="color:var(--muted)">Bible verses will appear here when you select a book and chapter.</p>
-   </div>
+   <div id="verseContainer"><p style="color:var(--muted)">Bible verses will appear here when you select a book and chapter.</p></div>
    <div class="verse-tools">
     <button class="small-btn" id="previousChapter">← Previous Chapter</button>
     <button class="small-btn" id="nextChapter">Next Chapter →</button>
@@ -365,10 +379,9 @@ footer a{display:block;margin:7px 0}
  </div>
 </section>
 
-<!-- STAGE 4: ASK AN ADVENTIST FRIEND -->
+<!-- STAGE 4: 28 FUNDAMENTAL BELIEFS -->
 <section class="section" id="beliefs">
  <div class="container">
-
   <div class="section-head">
    <div class="eyebrow">Stage 4 · Seventh-day Adventist Doctrine</div>
    <h2>The 28 Fundamental Beliefs</h2>
@@ -396,164 +409,188 @@ footer a{display:block;margin:7px 0}
   </div>
 
   <div class="belief-grid" id="beliefGrid">
-
-   <div class="belief-card" data-search="1 holy scriptures bible old testament new testament inspiration authority">
-    <span class="belief-number">01</span>
-    <div><div class="belief-name">The Holy Scriptures</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="2 trinity godhead father son holy spirit three persons">
-    <span class="belief-number">02</span>
-    <div><div class="belief-name">The Trinity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="3 father god creator sovereign love">
-    <span class="belief-number">03</span>
-    <div><div class="belief-name">God the Father</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="4 son jesus christ incarnation life death resurrection">
-    <span class="belief-number">04</span>
-    <div><div class="belief-name">God the Son</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="5 holy spirit comforter conviction inspiration regeneration">
-    <span class="belief-number">05</span>
-    <div><div class="belief-name">God the Holy Spirit</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="6 creation genesis creator six days seventh day">
-    <span class="belief-number">06</span>
-    <div><div class="belief-name">Creation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="7 nature humanity man woman image god free will sin">
-    <span class="belief-number">07</span>
-    <div><div class="belief-name">The Nature of Humanity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="8 great controversy satan angels sin rebellion conflict">
-    <span class="belief-number">08</span>
-    <div><div class="belief-name">The Great Controversy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="9 life death resurrection christ salvation cross atonement">
-    <span class="belief-number">09</span>
-    <div><div class="belief-name">The Life, Death, and Resurrection of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="10 experience salvation grace faith repentance forgiveness justification sanctification">
-    <span class="belief-number">10</span>
-    <div><div class="belief-name">The Experience of Salvation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="11 growing christ victory sin prayer bible holy spirit">
-    <span class="belief-number">11</span>
-    <div><div class="belief-name">Growing in Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="12 church body christ community believers mission">
-    <span class="belief-number">12</span>
-    <div><div class="belief-name">The Church</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="13 remnant mission three angels messages revelation 14">
-    <span class="belief-number">13</span>
-    <div><div class="belief-name">The Remnant and Its Mission</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="14 unity body christ diversity spiritual gifts believers">
-    <span class="belief-number">14</span>
-    <div><div class="belief-name">Unity in the Body of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="15 baptism immersion repentance death burial resurrection">
-    <span class="belief-number">15</span>
-    <div><div class="belief-name">Baptism</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="16 lord supper communion bread wine foot washing humility">
-    <span class="belief-number">16</span>
-    <div><div class="belief-name">The Lord's Supper</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="17 spiritual gifts ministries prophecy church service">
-    <span class="belief-number">17</span>
-    <div><div class="belief-name">Spiritual Gifts and Ministries</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="18 gift prophecy ellen white testimony jesus scripture">
-    <span class="belief-number">18</span>
-    <div><div class="belief-name">The Gift of Prophecy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="19 law god ten commandments moral law obedience">
-    <span class="belief-number">19</span>
-    <div><div class="belief-name">The Law of God</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="20 sabbath seventh day saturday creation redemption rest worship">
-    <span class="belief-number">20</span>
-    <div><div class="belief-name">The Sabbath</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="21 stewardship tithes offerings money time talents">
-    <span class="belief-number">21</span>
-    <div><div class="belief-name">Stewardship</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="22 christian behavior lifestyle health modesty purity recreation">
-    <span class="belief-number">22</span>
-    <div><div class="belief-name">Christian Behavior</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="23 marriage family husband wife children home">
-    <span class="belief-number">23</span>
-    <div><div class="belief-name">Marriage and the Family</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="24 christ ministry heavenly sanctuary 1844 investigative judgment">
-    <span class="belief-number">24</span>
-    <div><div class="belief-name">Christ's Ministry in the Heavenly Sanctuary</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="25 second coming return jesus advent visible literal glorious">
-    <span class="belief-number">25</span>
-    <div><div class="belief-name">The Second Coming of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="26 death resurrection unconscious sleep dead state">
-    <span class="belief-number">26</span>
-    <div><div class="belief-name">Death and Resurrection</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="27 millennium thousand years saints heaven wicked judgment satan">
-    <span class="belief-number">27</span>
-    <div><div class="belief-name">The Millennium and the End of Sin</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
-   <div class="belief-card" data-search="28 new earth new creation eternal life holy city new jerusalem">
-    <span class="belief-number">28</span>
-    <div><div class="belief-name">The New Earth</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div>
-   </div>
-
+   <div class="belief-card" data-search="1 holy scriptures bible old testament new testament inspiration authority"><span class="belief-number">01</span><div><div class="belief-name">The Holy Scriptures</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="2 trinity godhead father son holy spirit three persons"><span class="belief-number">02</span><div><div class="belief-name">The Trinity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="3 father god creator sovereign love"><span class="belief-number">03</span><div><div class="belief-name">God the Father</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="4 son jesus christ incarnation life death resurrection"><span class="belief-number">04</span><div><div class="belief-name">God the Son</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="5 holy spirit comforter conviction inspiration regeneration"><span class="belief-number">05</span><div><div class="belief-name">God the Holy Spirit</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="6 creation genesis creator six days seventh day"><span class="belief-number">06</span><div><div class="belief-name">Creation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="7 nature humanity man woman image god free will sin"><span class="belief-number">07</span><div><div class="belief-name">The Nature of Humanity</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="8 great controversy satan angels sin rebellion conflict"><span class="belief-number">08</span><div><div class="belief-name">The Great Controversy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="9 life death resurrection christ salvation cross atonement"><span class="belief-number">09</span><div><div class="belief-name">The Life, Death, and Resurrection of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="10 experience salvation grace faith repentance forgiveness justification sanctification"><span class="belief-number">10</span><div><div class="belief-name">The Experience of Salvation</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="11 growing christ victory sin prayer bible holy spirit"><span class="belief-number">11</span><div><div class="belief-name">Growing in Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="12 church body christ community believers mission"><span class="belief-number">12</span><div><div class="belief-name">The Church</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="13 remnant mission three angels messages revelation 14"><span class="belief-number">13</span><div><div class="belief-name">The Remnant and Its Mission</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="14 unity body christ diversity spiritual gifts believers"><span class="belief-number">14</span><div><div class="belief-name">Unity in the Body of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="15 baptism immersion repentance death burial resurrection"><span class="belief-number">15</span><div><div class="belief-name">Baptism</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="16 lord supper communion bread wine foot washing humility"><span class="belief-number">16</span><div><div class="belief-name">The Lord's Supper</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="17 spiritual gifts ministries prophecy church service"><span class="belief-number">17</span><div><div class="belief-name">Spiritual Gifts and Ministries</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="18 gift prophecy ellen white testimony jesus scripture"><span class="belief-number">18</span><div><div class="belief-name">The Gift of Prophecy</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="19 law god ten commandments moral law obedience"><span class="belief-number">19</span><div><div class="belief-name">The Law of God</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="20 sabbath seventh day saturday creation redemption rest worship"><span class="belief-number">20</span><div><div class="belief-name">The Sabbath</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="21 stewardship tithes offerings money time talents"><span class="belief-number">21</span><div><div class="belief-name">Stewardship</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="22 christian behavior lifestyle health modesty purity recreation"><span class="belief-number">22</span><div><div class="belief-name">Christian Behavior</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="23 marriage family husband wife children home"><span class="belief-number">23</span><div><div class="belief-name">Marriage and the Family</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="24 christ ministry heavenly sanctuary 1844 investigative judgment"><span class="belief-number">24</span><div><div class="belief-name">Christ's Ministry in the Heavenly Sanctuary</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="25 second coming return jesus advent visible literal glorious"><span class="belief-number">25</span><div><div class="belief-name">The Second Coming of Christ</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="26 death resurrection unconscious sleep dead state"><span class="belief-number">26</span><div><div class="belief-name">Death and Resurrection</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="27 millennium thousand years saints heaven wicked judgment satan"><span class="belief-number">27</span><div><div class="belief-name">The Millennium and the End of Sin</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
+   <div class="belief-card" data-search="28 new earth new creation eternal life holy city new jerusalem"><span class="belief-number">28</span><div><div class="belief-name">The New Earth</div><a href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">Read on Ask An Adventist Friend ↗</a></div></div>
   </div>
 
   <div class="belief-source-panel">
    <h3>Ask An Adventist Friend — Original Study Resource</h3>
-   <p>For the complete explanations, biblical discussions, and related articles, visit the original Ask An Adventist Friend website. You can also open its published PDF containing the 28 Fundamental Beliefs.</p>
+   <p>For the complete explanations, biblical discussions, and related articles, visit the original Ask An Adventist Friend website.</p>
    <div class="belief-source-actions">
     <a class="btn gold" href="https://www.askanadventistfriend.com/adventist-beliefs/seventh-day-adventists-beliefs/" target="_blank" rel="noopener">VISIT ASK AN ADVENTIST FRIEND</a>
     <a class="btn outline" href="https://www.askanadventistfriend.com/pdfs/28-Fundamental-Beliefs.pdf" target="_blank" rel="noopener">READ THE 28 BELIEFS PDF</a>
    </div>
-   <p class="status">External content is hosted and maintained by Ask An Adventist Friend. This website provides navigation to that source and does not reproduce its complete articles.</p>
+   <p class="status">External content is hosted and maintained by Ask An Adventist Friend.</p>
+  </div>
+ </div>
+</section>
+
+<!-- STAGE 5: THEOLOGICAL RESEARCH STUDIO -->
+<section class="section alt" id="studio">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Stage 5 · Theological Research Development</div>
+   <h2>AI Ministry Research Studio</h2>
+   <p>Prepare structured research briefs for Bible studies, sermons, lectures, doctrinal investigations, and theological papers.</p>
   </div>
 
+  <div class="studio-intro">
+   <h3>A Scripture-First Research Approach</h3>
+   <p>The Research Studio organizes a topic into a research question, scope, source priorities, and a study outline. It is designed to support careful investigation rather than replace personal Bible study or verification of original sources.</p>
+   <p>Its research framework gives priority to the King James Version, the writings of Ellen G. White, and the official Seventh-day Adventist Fundamental Beliefs.</p>
+  </div>
+
+  <div class="studio-panel">
+   <div class="eyebrow">Research Brief Builder</div>
+   <h3 style="color:var(--gold2);font-weight:normal">Create a Theological Research Brief</h3>
+   <p style="color:var(--muted);font-size:13px">Complete the fields below and generate a structured research plan.</p>
+
+   <div class="studio-form-grid">
+    <div class="wide">
+     <label for="researchTopic">Research Topic</label>
+     <input id="researchTopic" type="text" placeholder="Example: The perfection of Christian character">
+    </div>
+
+    <div class="wide">
+     <label for="researchQuestion">Main Question or Issue to Investigate</label>
+     <textarea id="researchQuestion" placeholder="What exactly do you want this research to answer?"></textarea>
+    </div>
+
+    <div>
+     <label for="researchAudience">Intended Audience</label>
+     <select id="researchAudience">
+      <option value="General Bible students">General Bible students</option>
+      <option value="New Adventist members">New Adventist members</option>
+      <option value="Non-Adventist Christians">Non-Adventist Christians</option>
+      <option value="Muslim Bible students">Muslim Bible students</option>
+      <option value="Youth and young adults">Youth and young adults</option>
+      <option value="Pastors and Bible workers">Pastors and Bible workers</option>
+      <option value="Advanced theological researchers">Advanced theological researchers</option>
+     </select>
+    </div>
+
+    <div>
+     <label for="researchOutputType">Research Output</label>
+     <select id="researchOutputType">
+      <option value="Academic theological research paper">Academic theological research paper</option>
+      <option value="Detailed Bible study">Detailed Bible study</option>
+      <option value="Sermon or lecture outline">Sermon or lecture outline</option>
+      <option value="Guided question-and-answer study">Guided question-and-answer study</option>
+      <option value="Doctrinal comparison">Doctrinal comparison</option>
+      <option value="Youth Bible study">Youth Bible study</option>
+      <option value="Ministry teaching material">Ministry teaching material</option>
+     </select>
+    </div>
+
+    <div>
+     <label for="researchBible">Bible Translation</label>
+     <select id="researchBible">
+      <option value="King James Version (KJV)">King James Version (KJV)</option>
+      <option value="KJV as primary, other translations for comparison only">KJV primary, other translations for comparison</option>
+     </select>
+    </div>
+
+    <div>
+     <label for="researchDepth">Research Depth</label>
+     <select id="researchDepth">
+      <option value="Introductory">Introductory</option>
+      <option value="Detailed">Detailed</option>
+      <option value="Advanced">Advanced</option>
+      <option value="Academic and comprehensive">Academic and comprehensive</option>
+     </select>
+    </div>
+
+    <div class="wide">
+     <label for="researchSources">Source Priorities</label>
+     <select id="researchSources">
+      <option value="KJV Bible first, then verified Ellen G. White references, then official SDA Fundamental Beliefs">Bible first, EGW, official SDA beliefs</option>
+      <option value="KJV Bible only">KJV Bible only</option>
+      <option value="KJV Bible and verified Ellen G. White writings">KJV Bible and EGW writings</option>
+      <option value="KJV Bible, official SDA Fundamental Beliefs, and Adventist historical sources">Bible, SDA beliefs, Adventist history</option>
+      <option value="KJV Bible, EGW writings, official SDA statements, and relevant historical sources">All primary and historical sources</option>
+     </select>
+    </div>
+
+    <div class="wide">
+     <label for="researchBoundaries">Specific Boundaries or Instructions (Optional)</label>
+     <textarea id="researchBoundaries" placeholder="Example: Focus on traditional Seventh-day Adventist theology. Include exact Bible quotations. Do not invent EGW quotations. Distinguish original quotations from explanations."></textarea>
+    </div>
+   </div>
+
+   <div class="egw-actions">
+    <button class="action-btn" id="generateResearch" type="button">Generate Research Brief</button>
+    <button class="small-btn" id="clearResearch" type="button">Clear Form</button>
+   </div>
+   <div class="status" id="researchStatus">Enter a topic and generate your research brief.</div>
+  </div>
+
+  <div class="studio-output" id="researchOutputPanel" hidden>
+   <div class="eyebrow">Generated Research Plan</div>
+   <h3>Your Theological Research Brief</h3>
+   <div id="researchOutput"></div>
+   <div class="verse-tools">
+    <button class="action-btn" id="copyResearch" type="button">Copy Research Brief</button>
+    <button class="small-btn" id="downloadResearch" type="button">Download as TXT</button>
+   </div>
+  </div>
+
+  <div class="studio-notice">
+   <strong style="color:var(--gold2)">Research integrity notice</strong><br>
+   This tool generates a research framework from the information you provide. It does not independently search or verify Bible passages, EGW quotations, historical claims, or denominational documents. Verify every quotation and citation against its original source.
+  </div>
+
+  <div class="section-head" style="margin-top:55px">
+   <div class="eyebrow">Research Method</div>
+   <h2>How the Research Process Works</h2>
+  </div>
+
+  <div class="studio-steps">
+   <div class="studio-step">
+    <strong>01 · Define the Question</strong>
+    <p>Establish the precise theological question, subject boundaries, and intended audience.</p>
+   </div>
+   <div class="studio-step">
+    <strong>02 · Examine the Sources</strong>
+    <p>Investigate Scripture first, then verify supporting EGW references and official SDA statements.</p>
+   </div>
+   <div class="studio-step">
+    <strong>03 · Prepare the Study</strong>
+    <p>Organize findings into a coherent outline and verify every quotation before publication.</p>
+   </div>
+  </div>
+
+  <div class="verse-quote">"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."<small>2 Timothy 2:15 — KJV</small></div>
  </div>
 </section>
 
 <!-- RESEARCH LIBRARY -->
-<section class="section alt" id="library">
+<section class="section" id="library">
  <div class="container">
   <div class="section-head">
    <div class="eyebrow">Knowledge Center</div>
@@ -563,26 +600,9 @@ footer a{display:block;margin:7px 0}
   <div class="grid">
    <div class="card"><div class="card-icon">✧</div><h3>King James Version Bible</h3><p>Read all 66 books, navigate chapters and search verses.</p><a href="#bible">OPEN BIBLE →</a></div>
    <div class="card"><div class="card-icon">✧</div><h3>Ellen G. White Library</h3><p>Research published books, periodicals, and source references.</p><a href="#egw">OPEN EGW RESEARCH →</a></div>
-   <div class="card"><div class="card-icon">✧</div><h3>28 Fundamental Beliefs</h3><p>Access the 28 beliefs and their detailed explanations through Ask An Adventist Friend.</p><a href="#beliefs">OPEN BELIEFS LIBRARY →</a></div>
+   <div class="card"><div class="card-icon">✧</div><h3>28 Fundamental Beliefs</h3><p>Access the 28 beliefs and their detailed explanations.</p><a href="#beliefs">OPEN BELIEFS LIBRARY →</a></div>
+   <div class="card"><div class="card-icon">✧</div><h3>Theological Research Studio</h3><p>Prepare structured research briefs for sermons, lectures, and doctrinal studies.</p><a href="#studio">OPEN RESEARCH STUDIO →</a></div>
   </div>
- </div>
-</section>
-
-<!-- AI STUDIO -->
-<section class="section" id="studio">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Future Development</div>
-   <h2>The AI Ministry Studio</h2>
-   <p>The next development stages will connect our source collections to an intelligent theological research system.</p>
-  </div>
-  <div class="feature-grid">
-   <div class="feature"><h3>01. AI Theological Researcher</h3><p>Research topics using Scripture, EGW writings and SDA doctrines.</p></div>
-   <div class="feature"><h3>02. Lecture and Sermon Studio</h3><p>Create detailed lectures, sermons and Bible study guides.</p></div>
-   <div class="feature"><h3>03. Citation Verification</h3><p>Connect quotations and theological claims to their original sources.</p></div>
-   <div class="feature"><h3>04. Document Generator</h3><p>Generate editable Word manuscripts and PowerPoint presentations.</p></div>
-  </div>
-  <div class="verse-quote">"Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth."<small>2 Timothy 2:15 — KJV</small></div>
  </div>
 </section>
 
@@ -604,8 +624,8 @@ footer a{display:block;margin:7px 0}
  <div class="container">
   <div class="footer-grid">
    <div><h3>The Watchman of Truth Ministry</h3><p>A Scripture-centered research and educational platform dedicated to biblical truth and Christian teaching.</p></div>
-   <div><h3>Research</h3><a href="#bible">KJV Bible</a><a href="#egw">EGW Library</a><a href="#beliefs">28 Fundamental Beliefs</a></div>
-   <div><h3>Ministry</h3><a href="#about">Our Purpose</a><a href="#studio">AI Ministry Studio</a></div>
+   <div><h3>Research</h3><a href="#bible">KJV Bible</a><a href="#egw">EGW Library</a><a href="#beliefs">28 Fundamental Beliefs</a><a href="#studio">Research Studio</a></div>
+   <div><h3>Ministry</h3><a href="#about">Our Purpose</a><a href="#studio">Theological Research</a></div>
   </div>
   <div class="sda-identity">
    <img src="sda-symbol.svg" alt="Seventh-day Adventist Church symbol">
@@ -979,14 +999,12 @@ const beliefCount=document.getElementById("beliefCount");
 function filterBeliefs(){
  const query=beliefSearch.value.trim().toLowerCase();
  let visible=0;
-
  beliefCards.forEach(card=>{
   const searchable=(card.innerText+" "+card.dataset.search).toLowerCase();
   const match=searchable.includes(query);
   card.style.display=match?"":"none";
   if(match)visible++;
  });
-
  beliefCount.textContent=query
   ?"Showing "+visible+" of 28 beliefs matching \""+beliefSearch.value.trim()+"\"."
   :"Showing all 28 beliefs.";
@@ -997,6 +1015,153 @@ beliefSearch.addEventListener("input",filterBeliefs);
 document.getElementById("clearBeliefSearch").addEventListener("click",()=>{
  beliefSearch.value="";
  filterBeliefs();
+});
+
+/* STAGE 5 — THEOLOGICAL RESEARCH BRIEF BUILDER */
+const researchTopic=document.getElementById("researchTopic");
+const researchQuestion=document.getElementById("researchQuestion");
+const researchAudience=document.getElementById("researchAudience");
+const researchOutputType=document.getElementById("researchOutputType");
+const researchBible=document.getElementById("researchBible");
+const researchDepth=document.getElementById("researchDepth");
+const researchSources=document.getElementById("researchSources");
+const researchBoundaries=document.getElementById("researchBoundaries");
+const researchStatus=document.getElementById("researchStatus");
+const researchOutputPanel=document.getElementById("researchOutputPanel");
+const researchOutput=document.getElementById("researchOutput");
+
+let latestResearchBrief="";
+
+function generateResearchBrief(){
+ const topic=researchTopic.value.trim();
+ const question=researchQuestion.value.trim();
+ const audience=researchAudience.value;
+ const outputType=researchOutputType.value;
+ const bible=researchBible.value;
+ const depth=researchDepth.value;
+ const sources=researchSources.value;
+ const boundaries=researchBoundaries.value.trim();
+
+ if(!topic){
+  setStatus(researchStatus,"Please enter a research topic.",true);
+  researchTopic.focus();
+  return;
+ }
+
+ const mainQuestion=question||"What does the Bible teach about "+topic+"?";
+ const today=new Date().toLocaleDateString();
+
+ const brief=
+"THE WATCHMAN OF TRUTH MINISTRY\n"+
+"THEOLOGICAL RESEARCH BRIEF\n"+
+"==================================================\n\n"+
+"RESEARCH TOPIC\n"+topic+"\n\n"+
+"DATE PREPARED\n"+today+"\n\n"+
+"1. MAIN RESEARCH QUESTION\n"+
+mainQuestion+"\n\n"+
+"2. RESEARCH PURPOSE\n"+
+"To investigate the subject of "+topic+" through a careful, Scripture-centered study, establish its biblical foundation, examine relevant supporting sources, and present conclusions with accurate references.\n\n"+
+"3. INTENDED AUDIENCE\n"+
+audience+"\n\n"+
+"4. REQUIRED OUTPUT\n"+
+outputType+"\n\n"+
+"5. RESEARCH DEPTH\n"+
+depth+"\n\n"+
+"6. PRIMARY BIBLE TEXT\n"+
+bible+"\n\n"+
+"7. SOURCE PRIORITIES\n"+
+sources+"\n\n"+
+"8. RESEARCH SCOPE AND SUBTOPICS\n"+
+"A. Define the central terms and expressions used in the topic.\n"+
+"B. Identify the principal Bible passages that directly address the subject.\n"+
+"C. Examine the immediate literary and historical context of each passage.\n"+
+"D. Compare related passages with Scripture as a whole.\n"+
+"E. Identify relevant official Seventh-day Adventist Fundamental Beliefs.\n"+
+"F. Locate relevant Ellen G. White references, where applicable, and verify each quotation in the original source.\n"+
+"G. Consider historical background where it materially clarifies the subject.\n"+
+"H. Identify common misunderstandings, objections, and alternative interpretations.\n"+
+"I. Formulate conclusions that are supported by the examined evidence.\n\n"+
+"9. KEY RESEARCH QUESTIONS\n"+
+"1. What does the Bible explicitly state about this subject?\n"+
+"2. Which passages provide the clearest foundation for understanding it?\n"+
+"3. What is the historical and literary context of the principal passages?\n"+
+"4. How do related Bible passages clarify the subject?\n"+
+"5. Which official SDA Fundamental Beliefs are relevant?\n"+
+"6. What verified EGW statements provide additional counsel or explanation?\n"+
+"7. What common interpretations require careful examination?\n"+
+"8. What practical spiritual implications follow from the biblical evidence?\n\n"+
+"10. PROPOSED RESEARCH STRUCTURE\n"+
+"I. Introduction and statement of the problem\n"+
+"II. Definition of terms and theological background\n"+
+"III. Old Testament biblical foundation\n"+
+"IV. New Testament biblical foundation\n"+
+"V. Theological synthesis of the relevant passages\n"+
+"VI. Relevant EGW references and contextual examination\n"+
+"VII. Relationship to official SDA Fundamental Beliefs\n"+
+"VIII. Common questions, objections, and answers\n"+
+"IX. Practical and spiritual applications\n"+
+"X. Summary and conclusion\n"+
+"XI. Bibliography and source references\n\n"+
+"11. SOURCE VERIFICATION REQUIREMENTS\n"+
+"- Quote Bible passages accurately and identify the translation.\n"+
+"- Do not invent Bible references or quotations.\n"+
+"- Do not attribute an EGW quotation without locating its original source.\n"+
+"- Preserve the exact wording of verified EGW quotations.\n"+
+"- Record book title, page, paragraph, and other available source details.\n"+
+"- Distinguish direct quotations from summaries and commentary.\n"+
+"- Use official SDA sources when describing the denomination's published beliefs.\n"+
+"- Identify uncertainty or disagreement instead of presenting assumptions as facts.\n\n"+
+"12. SPECIFIC INSTRUCTIONS\n"+
+(boundaries||"Maintain a clear, Bible-centered approach. Explain the evidence carefully and distinguish biblical quotations, EGW quotations, historical information, and the researcher's explanation.")+"\n\n"+
+"13. FINAL RESEARCH STANDARD\n"+
+"The completed study must be coherent, properly sourced, faithful to the context of Scripture, and transparent about the evidence supporting each conclusion. No quotation or citation should be presented as verified unless it has been checked against its original source.\n\n"+
+"==================================================\n"+
+"Prepared with the Theological Research Brief Builder\n"+
+"The Watchman of Truth Ministry";
+
+ latestResearchBrief=brief;
+ researchOutput.textContent=brief;
+ researchOutputPanel.hidden=false;
+ setStatus(researchStatus,"Research brief generated. You may copy it or download it as a text file.");
+ researchOutputPanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("generateResearch").addEventListener("click",generateResearchBrief);
+
+document.getElementById("copyResearch").addEventListener("click",()=>{
+ if(!latestResearchBrief)return;
+ copyText(latestResearchBrief);
+});
+
+document.getElementById("downloadResearch").addEventListener("click",()=>{
+ if(!latestResearchBrief){
+  setStatus(researchStatus,"Generate a research brief first.");
+  return;
+ }
+ const blob=new Blob([latestResearchBrief],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="Theological-Research-Brief.txt";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ URL.revokeObjectURL(url);
+});
+
+document.getElementById("clearResearch").addEventListener("click",()=>{
+ researchTopic.value="";
+ researchQuestion.value="";
+ researchAudience.selectedIndex=0;
+ researchOutputType.selectedIndex=0;
+ researchBible.selectedIndex=0;
+ researchDepth.selectedIndex=0;
+ researchSources.selectedIndex=0;
+ researchBoundaries.value="";
+ latestResearchBrief="";
+ researchOutput.textContent="";
+ researchOutputPanel.hidden=true;
+ setStatus(researchStatus,"Form cleared. Enter a new research topic.");
 });
 
 /* START APPLICATION */
