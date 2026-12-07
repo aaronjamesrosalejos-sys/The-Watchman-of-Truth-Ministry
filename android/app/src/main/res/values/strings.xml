@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">The Watchman of Truth Ministry</string>
+    <string name="title_activity_main">The Watchman of Truth Ministry</string>
+    <string name="package_name">org.watchmanoftruth.ministry</string>
+    <string name="custom_url_scheme">org.watchmanoftruth.ministry</string>
+</resources>

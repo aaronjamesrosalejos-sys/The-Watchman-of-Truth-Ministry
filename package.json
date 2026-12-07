@@ -1,0 +1,28 @@
+{
+  "name": "the-watchman-of-truth-ministry",
+  "version": "1.0.0",
+  "description": "Official public theological research and Bible study platform of The Watchman of Truth Ministry.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaronjamesrosalejos-sys/The-Watchman-of-Truth-Ministry.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aaronjamesrosalejos-sys/The-Watchman-of-Truth-Ministry/issues"
+  },
+  "homepage": "https://github.com/aaronjamesrosalejos-sys/The-Watchman-of-Truth-Ministry#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0"
+  }
+}
