@@ -5,810 +5,435 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b2b">
-<meta name="description" content="The Watchman of Truth Ministry — A Scripture-centered library for Bible study, Ellen G. White research, Seventh-day Adventist doctrines, and theological education.">
+<meta name="description" content="The Watchman of Truth Ministry - KJV Bible, EGW research and Seventh-day Adventist theological education.">
 <title>The Watchman of Truth Ministry</title>
 
 <style>
 :root {
-  --bg: #101b2b;
-  --bg2: #17263a;
-  --panel: #1c2d43;
-  --panel2: #233750;
-  --gold: #d6b56d;
-  --gold2: #f0d99d;
-  --white: #f7f5ef;
-  --muted: #b5c0cf;
-  --border: rgba(214,181,109,.22);
-  --green: #a9c9ad;
-  --radius: 16px;
-  --max: 1180px;
+  --bg:#101b2b;
+  --bg2:#17263a;
+  --panel:#1c2d43;
+  --gold:#d6b56d;
+  --gold2:#f0d99d;
+  --white:#f7f5ef;
+  --muted:#b5c0cf;
+  --border:rgba(214,181,109,.22);
+  --radius:14px;
 }
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.7
 }
-
-body {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.7;
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{
+  background:#0b1421;text-align:center;padding:9px;
+  color:var(--gold2);font:11px Arial;letter-spacing:2px
 }
-
-button, input { font: inherit; }
-
-a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(var(--max), 92%);
-  margin: auto;
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(16,27,43,.97);
+  border-bottom:1px solid var(--border)
 }
-
-.topbar {
-  background: #0b1421;
-  border-bottom: 1px solid var(--border);
-  padding: 9px 0;
-  text-align: center;
-  color: var(--gold2);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px
 }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(16,27,43,.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:43px;height:43px;border:1px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold);font-size:22px;flex-shrink:0
 }
-
-.nav {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.brand-name{font-size:16px;color:var(--gold2);font-weight:bold}
+.brand-sub{font:9px Arial;color:var(--muted);letter-spacing:2px}
+.nav-links{display:flex;gap:20px;font:12px Arial;color:var(--muted)}
+.nav-links a:hover{color:var(--gold2)}
+.menu-btn{
+  display:none;background:transparent;color:var(--gold);
+  border:1px solid var(--border);padding:9px;border-radius:7px
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+.hero{
+  padding:95px 0;
+  background:radial-gradient(ellipse at 80% 30%,rgba(214,181,109,.13),transparent 40%),linear-gradient(130deg,#101b2b,#172a40,#101b2b);
+  border-bottom:1px solid var(--border)
 }
-
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-size: 22px;
-  flex-shrink: 0;
+.eyebrow{font:11px Arial;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.1;font-weight:normal;margin:20px 0}
+.hero h1 span{color:var(--gold2)}
+.hero p{max-width:660px;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:12px 20px;border-radius:7px;
+  border:1px solid var(--gold);font: bold 12px Arial;cursor:pointer
 }
-
-.brand-name {
-  font-size: 17px;
-  color: var(--gold2);
-  font-weight: bold;
-  line-height: 1.2;
+.gold{background:var(--gold);color:#172235}
+.outline{background:transparent;color:var(--gold2)}
+.section{padding:65px 0}
+.alt{background:#142237;border-block:1px solid var(--border)}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:34px;font-weight:normal;margin:8px 0}
+.section-head p{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:23px;transition:.2s
 }
-
-.brand-sub {
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 2px;
-  margin-top: 4px;
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card h3{font-weight:normal;font-size:21px;margin:8px 0}
+.card p{color:var(--muted);font-size:13px}
+.card-icon{font-size:30px;color:var(--gold)}
+.card a{color:var(--gold2);font:12px Arial}
+.search-row{display:flex;gap:9px;margin:18px 0;max-width:750px}
+input,select{
+  background:#142237;color:var(--white);
+  border:1px solid var(--border);border-radius:7px;
+  padding:12px;min-width:0
 }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 21px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: var(--muted);
+input:focus,select:focus{outline:1px solid var(--gold)}
+.search-row input{flex:1}
+.action-btn{
+  background:var(--gold);color:#172235;border:0;
+  border-radius:7px;padding:11px 18px;cursor:pointer;font-weight:bold
 }
-
-.nav-links a:hover { color: var(--gold2); }
-
-.menu-btn {
-  display: none;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--gold);
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
+.reader{
+  background:#142237;border:1px solid var(--border);
+  border-radius:var(--radius);padding:23px;margin-top:22px
 }
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 105px 0 95px;
-  background:
-    radial-gradient(ellipse at 80% 35%, rgba(214,181,109,.13), transparent 40%),
-    linear-gradient(130deg, #101b2b, #172a40 60%, #101b2b);
-  border-bottom: 1px solid var(--border);
+.reader-controls{
+  display:grid;grid-template-columns:2fr 1fr;gap:12px
 }
-
-.hero:before {
-  content: "✦";
-  position: absolute;
-  right: 9%;
-  top: 30px;
-  font-size: 260px;
-  color: rgba(214,181,109,.055);
+.reader-controls select{width:100%}
+.reader-title{
+  text-align:center;color:var(--gold2);
+  font-size:27px;font-weight:normal;margin:22px 0
 }
-
-.eyebrow {
-  font-family: Arial, sans-serif;
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-  text-transform: uppercase;
+.verse-line{
+  padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.07);
+  cursor:pointer;border-radius:5px
 }
-
-.hero h1 {
-  font-size: clamp(38px, 6vw, 70px);
-  line-height: 1.08;
-  max-width: 800px;
-  margin: 20px 0;
-  font-weight: normal;
+.verse-line:hover{background:rgba(214,181,109,.08)}
+.verse-number{color:var(--gold);font:bold 12px Arial;margin-right:9px}
+.verse-line.selected{background:rgba(214,181,109,.14);border-left:3px solid var(--gold)}
+.verse-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.small-btn{
+  background:transparent;color:var(--gold2);
+  border:1px solid var(--border);padding:8px 12px;
+  border-radius:6px;cursor:pointer;font-size:12px
 }
-
-.hero h1 span { color: var(--gold2); }
-
-.hero p {
-  max-width: 660px;
-  color: var(--muted);
-  font-size: 17px;
+.results{display:grid;gap:10px;margin-top:18px}
+.result{
+  background:#1c2d43;border:1px solid var(--border);
+  padding:15px;border-radius:8px
 }
-
-.hero-actions {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-  margin-top: 32px;
+.result button{
+  background:none;color:var(--gold2);border:0;
+  cursor:pointer;text-align:left;font-size:14px
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 22px;
-  border-radius: 7px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: .5px;
-  transition: .2s;
-  cursor: pointer;
-  border: 1px solid var(--gold);
+.status{color:var(--muted);font:12px Arial;margin-top:12px}
+.error{color:#ffb4a9}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.feature{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:var(--radius)}
+.feature h3{color:var(--gold2);font-weight:normal}
+.feature p{color:var(--muted);font-size:14px}
+.verse-quote{
+  border-left:3px solid var(--gold);background:rgba(214,181,109,.07);
+  padding:20px;margin-top:25px;color:var(--gold2)
 }
+.verse-quote small{display:block;color:var(--muted);margin-top:8px;font:12px Arial}
+footer{background:#0b1421;padding:40px 0;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer h3{color:var(--gold2);font-weight:normal}
+footer p,footer a{color:var(--muted);font-size:12px}
+footer a{display:block;margin:7px 0}
+.copyright{border-top:1px solid var(--border);padding-top:18px;margin-top:25px;text-align:center;color:var(--muted);font:11px Arial}
 
-.btn-gold {
-  background: var(--gold);
-  color: #172235;
+@media(max-width:800px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:#101b2b;padding:20px 5%;flex-direction:column
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .grid{grid-template-columns:repeat(2,1fr)}
 }
-
-.btn-gold:hover { background: var(--gold2); }
-
-.btn-outline {
-  color: var(--gold2);
-  background: transparent;
-}
-
-.btn-outline:hover { background: var(--panel); }
-
-.section {
-  padding: 78px 0;
-}
-
-.section-alt {
-  background: #142237;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.section-head {
-  margin-bottom: 30px;
-}
-
-.section-head h2 {
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: normal;
-  margin: 9px 0;
-}
-
-.section-head p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: 0;
-}
-
-.search-box {
-  margin-top: 25px;
-  max-width: 680px;
-  display: flex;
-  gap: 10px;
-}
-
-.search-box input {
-  width: 100%;
-  min-width: 0;
-  background: var(--panel);
-  color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px;
-  outline: none;
-  font-family: Arial, sans-serif;
-}
-
-.search-box input:focus {
-  border-color: var(--gold);
-}
-
-.search-box button {
-  background: var(--gold);
-  color: #172235;
-  border: 0;
-  border-radius: 8px;
-  padding: 0 19px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 19px;
-}
-
-.resource-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 25px;
-  min-height: 260px;
-  transition: .25s;
-}
-
-.resource-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-}
-
-.resource-icon {
-  font-size: 34px;
-  color: var(--gold);
-  margin-bottom: 14px;
-}
-
-.resource-card h3 {
-  font-size: 21px;
-  font-weight: normal;
-  margin: 0 0 9px;
-}
-
-.resource-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0 0 20px;
-}
-
-.resource-card a {
-  margin-top: auto;
-  color: var(--gold2);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-}
-
-.resource-card.hidden { display: none; }
-
-.no-results {
-  display: none;
-  color: var(--muted);
-  padding: 20px 0;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.feature {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 27px;
-  border-radius: var(--radius);
-}
-
-.feature h3 {
-  color: var(--gold2);
-  font-weight: normal;
-  font-size: 22px;
-  margin: 0 0 10px;
-}
-
-.feature p { color: var(--muted); font-size: 14px; }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-
-.step {
-  border-top: 2px solid var(--gold);
-  padding: 17px;
-  background: rgba(255,255,255,.025);
-}
-
-.step strong {
-  color: var(--gold);
-  font-size: 25px;
-}
-
-.step h3 {
-  font-size: 16px;
-  font-weight: normal;
-}
-
-.step p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.ministry {
-  text-align: center;
-  max-width: 790px;
-  margin: auto;
-}
-
-.ministry h2 {
-  font-size: 34px;
-  color: var(--gold2);
-  font-weight: normal;
-}
-
-.ministry p { color: var(--muted); }
-
-.verse {
-  border-left: 3px solid var(--gold);
-  background: rgba(214,181,109,.07);
-  margin: 30px auto;
-  padding: 20px 25px;
-  text-align: left;
-  color: var(--gold2);
-  font-size: 17px;
-}
-
-.verse small {
-  display: block;
-  color: var(--muted);
-  margin-top: 10px;
-  font-family: Arial, sans-serif;
-}
-
-footer {
-  background: #0b1421;
-  padding: 45px 0 22px;
-  border-top: 1px solid var(--border);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 35px;
-}
-
-footer h3 {
-  color: var(--gold2);
-  font-weight: normal;
-}
-
-footer p, footer a {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-footer a { display: block; margin: 8px 0; }
-
-.copyright {
-  border-top: 1px solid var(--border);
-  margin-top: 30px;
-  padding-top: 17px;
-  text-align: center;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-}
-
-@media(max-width:850px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    background: #101b2b;
-    border-bottom: 1px solid var(--border);
-    padding: 20px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .nav-links.open { display: flex; }
-  .menu-btn { display: block; }
-  .resource-grid { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media(max-width:560px) {
-  .hero { padding: 75px 0; }
-  .hero p { font-size: 15px; }
-  .section { padding: 58px 0; }
-  .resource-grid, .feature-grid, .footer-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .brand-name { font-size: 14px; }
-  .brand-sub { font-size: 8px; }
-  .search-box { flex-direction: column; }
-  .search-box button { padding: 13px; }
+@media(max-width:560px){
+ .hero{padding:65px 0}
+ .grid,.feature-grid,.footer-grid{grid-template-columns:1fr}
+ .reader-controls{grid-template-columns:1fr}
+ .search-row{flex-wrap:wrap}
+ .search-row input{flex-basis:100%}
+ .section{padding:48px 0}
+ .brand-name{font-size:13px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-  Scripture · Present Truth · Christian Education
-</div>
+<div class="topbar">SCRIPTURE · PRESENT TRUTH · CHRISTIAN EDUCATION</div>
 
 <header>
-  <div class="container nav">
-
-    <a href="#home" class="brand">
-      <div class="brand-icon">✦</div>
-      <div>
-        <div class="brand-name">THE WATCHMAN OF TRUTH</div>
-        <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
-      </div>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#library">Research Library</a>
-      <a href="#studio">AI Studio</a>
-      <a href="#about">About</a>
-    </nav>
-
-    <button class="menu-btn" id="menuBtn"
-      aria-label="Toggle navigation" aria-expanded="false">
-      ☰ Menu
-    </button>
-
-  </div>
+ <div class="container nav">
+  <a href="#home" class="brand">
+   <div class="brand-icon">✦</div>
+   <div>
+    <div class="brand-name">THE WATCHMAN OF TRUTH</div>
+    <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
+   </div>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#bible">KJV Bible</a>
+   <a href="#library">Research Library</a>
+   <a href="#studio">AI Studio</a>
+   <a href="#about">About</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Menu</button>
+ </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-  <div class="container">
+ <div class="container">
+  <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
+  <h1>Search the Scriptures.<br>Discover the Truth.<br><span>Teach with Purpose.</span></h1>
+  <p>
+   A public theological research and educational platform
+   dedicated to the Holy Scriptures, Ellen G. White's writings,
+   and the 28 Fundamental Beliefs of the Seventh-day Adventist Church.
+  </p>
+  <div class="actions">
+   <a href="#bible" class="btn gold">READ THE KJV BIBLE</a>
+   <a href="#library" class="btn outline">EXPLORE THE LIBRARY</a>
+  </div>
+ </div>
+</section>
 
-    <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
+<!-- STAGE 2: KJV BIBLE READER -->
 
-    <h1>
-      Search the Scriptures.<br>
-      Discover the Truth.<br>
-      <span>Teach with Purpose.</span>
-    </h1>
+<section class="section" id="bible">
+ <div class="container">
 
-    <p>
-      A public theological research and educational platform
-      dedicated to the study of the Holy Scriptures, the writings
-      of Ellen G. White, and the 28 Fundamental Beliefs of the
-      Seventh-day Adventist Church.
+  <div class="section-head">
+   <div class="eyebrow">The Holy Scriptures</div>
+   <h2>King James Version Bible</h2>
+   <p>
+    Read and search the complete 66-book King James Version.
+    Select a book and chapter, or search for a word or phrase.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>Search the Bible</h3>
+   <div class="search-row">
+    <input id="bibleSearch" type="search"
+      placeholder="Search a word or phrase, e.g. Sabbath, grace, faith...">
+    <button class="action-btn" id="searchBibleBtn">Search</button>
+   </div>
+   <div class="status" id="searchStatus">
+    Enter a word or phrase to search the KJV Bible.
+   </div>
+   <div class="results" id="searchResults"></div>
+   <div class="verse-tools" id="searchPagination" hidden>
+    <button class="small-btn" id="previousPage">← Previous</button>
+    <span class="status" id="pageStatus"></span>
+    <button class="small-btn" id="nextPage">Next →</button>
+   </div>
+  </div>
+
+  <div class="reader">
+   <h3 style="color:var(--gold2);font-weight:normal">Bible Reader</h3>
+
+   <div class="reader-controls">
+    <div>
+     <label for="bookSelect">Select Bible Book</label>
+     <select id="bookSelect" disabled>
+      <option>Loading Bible books...</option>
+     </select>
+    </div>
+    <div>
+     <label for="chapterSelect">Select Chapter</label>
+     <select id="chapterSelect" disabled>
+      <option>Choose chapter</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="status" id="readerStatus">
+    Connecting to the KJV Bible database...
+   </div>
+
+   <h2 class="reader-title" id="chapterTitle">King James Version</h2>
+
+   <div id="verseContainer">
+    <p style="color:var(--muted)">
+     Bible verses will appear here when you select a book and chapter.
     </p>
+   </div>
 
-    <div class="hero-actions">
-      <a href="#library" class="btn btn-gold">EXPLORE THE LIBRARY</a>
-      <a href="#studio" class="btn btn-outline">DISCOVER AI STUDIO</a>
-    </div>
+   <div class="verse-tools">
+    <button class="small-btn" id="previousChapter">← Previous Chapter</button>
+    <button class="small-btn" id="nextChapter">Next Chapter →</button>
+    <button class="small-btn" id="copyChapter">Copy Chapter</button>
+   </div>
 
+   <p class="status">
+    Select any verse to highlight it. Use Copy Selected Verse
+    to copy its text.
+   </p>
+
+   <div class="verse-tools">
+    <button class="small-btn" id="copySelected">Copy Selected Verse</button>
+   </div>
   </div>
+
+  <p class="status">
+   Bible text service: Bolls.life · Translation: KJV.
+   <a href="https://github.com/Bolls-Bible/bain/blob/master/docs/API.md"
+      target="_blank" rel="noopener" style="color:var(--gold2)">
+      API documentation
+   </a>
+  </p>
+
+ </div>
 </section>
 
-<section class="section" id="library">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Knowledge Center</div>
-      <h2>The Research Library</h2>
-      <p>
-        Explore the principal collections that will form the
-        foundation of our theological research system.
-      </p>
-
-      <div class="search-box">
-        <input type="search" id="librarySearch"
-          placeholder="Search library sections..."
-          aria-label="Search library sections">
-        <button id="searchBtn">Search</button>
-      </div>
-    </div>
-
-    <div class="resource-grid" id="resourceGrid">
-
-      <article class="resource-card" data-search="bible kjv scripture verses">
-        <div class="resource-icon">✧</div>
-        <h3>King James Version Bible</h3>
-        <p>
-          Study all 66 books of the Holy Scriptures,
-          explore verses, cross-references, and biblical topics.
-        </p>
-        <a href="#bible">EXPLORE BIBLE →</a>
-      </article>
-
-      <article class="resource-card" data-search="ellen white egw writings books testimonies">
-        <div class="resource-icon">✧</div>
-        <h3>Ellen G. White Library</h3>
-        <p>
-          Search published books, testimonies, articles,
-          letters, manuscripts, and other available writings.
-        </p>
-        <a href="#egw">EXPLORE EGW WRITINGS →</a>
-      </article>
-
-      <article class="resource-card" data-search="28 fundamental beliefs doctrines sda">
-        <div class="resource-icon">✧</div>
-        <h3>28 Fundamental Beliefs</h3>
-        <p>
-          Explore the official Seventh-day Adventist beliefs
-          and their biblical foundations.
-        </p>
-        <a href="#beliefs">EXPLORE DOCTRINES →</a>
-      </article>
-
-      <article class="resource-card" data-search="ai researcher theology research topic">
-        <div class="resource-icon">✧</div>
-        <h3>AI Theological Researcher</h3>
-        <p>
-          Develop a topic into a structured theological
-          investigation supported by primary sources.
-        </p>
-        <a href="#studio">EXPLORE AI RESEARCH →</a>
-      </article>
-
-      <article class="resource-card" data-search="lecture sermon outline bible study">
-        <div class="resource-icon">✧</div>
-        <h3>Lecture & Sermon Studio</h3>
-        <p>
-          Create organized lectures, sermon outlines,
-          Bible studies, and discussion guides.
-        </p>
-        <a href="#studio">EXPLORE LECTURE STUDIO →</a>
-      </article>
-
-      <article class="resource-card" data-search="word document powerpoint pptx docx export">
-        <div class="resource-icon">✧</div>
-        <h3>Document & Presentation Studio</h3>
-        <p>
-          Prepare editable Word manuscripts and PowerPoint
-          presentations for teaching and ministry.
-        </p>
-        <a href="#studio">EXPLORE DOCUMENT STUDIO →</a>
-      </article>
-
-    </div>
-
-    <div class="no-results" id="noResults">
-      No matching library sections found.
-    </div>
-
+<section class="section alt" id="library">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Knowledge Center</div>
+   <h2>The Research Library</h2>
+   <p>Our three principal theological research collections.</p>
   </div>
+
+  <div class="grid">
+   <div class="card">
+    <div class="card-icon">✧</div>
+    <h3>King James Version Bible</h3>
+    <p>Read all 66 books, navigate chapters and search verses.</p>
+    <a href="#bible">OPEN BIBLE →</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">✧</div>
+    <h3>Ellen G. White Library</h3>
+    <p>Search published books, testimonies, articles, letters and manuscripts.</p>
+    <a href="https://egwwritings.org/" target="_blank" rel="noopener">OFFICIAL EGW LIBRARY →</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">✧</div>
+    <h3>28 Fundamental Beliefs</h3>
+    <p>Explore the official Seventh-day Adventist doctrinal statements.</p>
+    <a href="https://www.adventist.org/beliefs/" target="_blank" rel="noopener">EXPLORE BELIEFS →</a>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="section section-alt" id="studio">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Research and Education</div>
-      <h2>The AI Ministry Studio</h2>
-      <p>
-        A planned intelligent research environment that will
-        connect biblical passages, Ellen G. White references,
-        and Adventist doctrines.
-      </p>
-    </div>
-
-    <div class="feature-grid">
-
-      <div class="feature">
-        <h3>01. Research Any Topic</h3>
-        <p>
-          Enter a theological subject and develop its research
-          scope, central questions, biblical foundation,
-          and supporting references.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>02. Generate Lectures</h3>
-        <p>
-          Create detailed lecture outlines, sermons,
-          Bible study materials, and academic discussions.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>03. Verify Your Sources</h3>
-        <p>
-          Connect statements to exact Bible verses and
-          verifiable Ellen G. White source references.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>04. Export Your Work</h3>
-        <p>
-          Produce editable Word documents and PowerPoint
-          presentations with structured formatting.
-        </p>
-      </div>
-
-    </div>
-
-    <div style="margin-top:30px">
-      <div class="verse">
-        "Study to shew thyself approved unto God,
-        a workman that needeth not to be ashamed,
-        rightly dividing the word of truth."
-
-        <small>2 Timothy 2:15 — King James Version</small>
-      </div>
-    </div>
-
+<section class="section" id="studio">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Research and Education</div>
+   <h2>The AI Ministry Studio</h2>
+   <p>
+    The next development stages will connect our source
+    collections to an intelligent theological research system.
+   </p>
   </div>
+
+  <div class="feature-grid">
+   <div class="feature">
+    <h3>01. AI Theological Researcher</h3>
+    <p>Research topics using Scripture, EGW writings and SDA doctrines.</p>
+   </div>
+   <div class="feature">
+    <h3>02. Lecture & Sermon Studio</h3>
+    <p>Create detailed lectures, sermons and Bible study guides.</p>
+   </div>
+   <div class="feature">
+    <h3>03. Citation Verification</h3>
+    <p>Connect quotations and theological claims to their original sources.</p>
+   </div>
+   <div class="feature">
+    <h3>04. Document Generator</h3>
+    <p>Generate editable Word manuscripts and PowerPoint presentations.</p>
+   </div>
+  </div>
+
+  <div class="verse-quote">
+   "Study to shew thyself approved unto God, a workman
+   that needeth not to be ashamed, rightly dividing the word of truth."
+   <small>2 Timothy 2:15 — KJV</small>
+  </div>
+ </div>
 </section>
 
-<section class="section" id="mission">
-  <div class="container">
-
-    <div class="ministry">
-      <div class="eyebrow">Our Purpose</div>
-      <h2>Equipping the Church Through Truth</h2>
-
-      <p>
-        The Watchman of Truth Ministry exists to encourage
-        careful Bible study, the proclamation of present truth,
-        Christian growth, and the uplifting of biblical standards.
-      </p>
-
-      <p>
-        Our research platform will bring together Scripture,
-        the available writings of Ellen G. White, and the
-        fundamental teachings of the Seventh-day Adventist Church
-        in an organized and accessible learning environment.
-      </p>
-
-      <div class="verse">
-        "Cry aloud, spare not, lift up thy voice like a trumpet,
-        and shew my people their transgression, and the house
-        of Jacob their sins."
-
-        <small>Isaiah 58:1 — King James Version</small>
-      </div>
-    </div>
-
+<section class="section alt" id="about">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Our Purpose</div>
+   <h2>Equipping the Church Through Truth</h2>
+   <p>
+    The Watchman of Truth Ministry exists to encourage careful
+    Bible study, the proclamation of present truth, Christian
+    growth and the uplifting of biblical standards.
+   </p>
   </div>
-</section>
-
-<section class="section section-alt" id="about">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Our Development Vision</div>
-      <h2>One Platform. Three Principal Sources.</h2>
-      <p>
-        The research system will be developed around three
-        primary collections and an AI-powered teaching engine.
-      </p>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <strong>01</strong>
-        <h3>Holy Scriptures</h3>
-        <p>The King James Version Bible as the foundation of faith and doctrine.</p>
-      </div>
-
-      <div class="step">
-        <strong>02</strong>
-        <h3>EGW Writings</h3>
-        <p>Searchable primary-source references and verified quotations.</p>
-      </div>
-
-      <div class="step">
-        <strong>03</strong>
-        <h3>28 Beliefs</h3>
-        <p>Organized Seventh-day Adventist doctrinal resources.</p>
-      </div>
-
-      <div class="step">
-        <strong>04</strong>
-        <h3>AI Teaching</h3>
-        <p>Research, lecture development, Word and PowerPoint generation.</p>
-      </div>
-
-    </div>
-
+  <div class="verse-quote">
+   "Cry aloud, spare not, lift up thy voice like a trumpet,
+   and shew my people their transgression, and the house of
+   Jacob their sins."
+   <small>Isaiah 58:1 — KJV</small>
   </div>
+ </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <div>
-        <h3>The Watchman of Truth Ministry</h3>
-        <p>
-          A Scripture-centered research and educational platform
-          dedicated to biblical truth, theological study,
-          and Christian teaching.
-        </p>
-      </div>
-
-      <div>
-        <h3>Research</h3>
-        <a href="#library">Research Library</a>
-        <a href="#library">Bible Collection</a>
-        <a href="#library">EGW Collection</a>
-        <a href="#library">28 Fundamental Beliefs</a>
-      </div>
-
-      <div>
-        <h3>Ministry</h3>
-        <a href="#mission">Our Purpose</a>
-        <a href="#studio">AI Ministry Studio</a>
-        <a href="#about">Development Vision</a>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      © <span id="year"></span> The Watchman of Truth Ministry.
-      All rights reserved.
-      <br><br>
-      Scripture remains the foundation of our study and teaching.
-    </div>
-
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>The Watchman of Truth Ministry</h3>
+    <p>A Scripture-centered research and educational platform
+    dedicated to biblical truth and Christian teaching.</p>
+   </div>
+   <div>
+    <h3>Research</h3>
+    <a href="#bible">KJV Bible</a>
+    <a href="#library">EGW Library</a>
+    <a href="#library">28 Fundamental Beliefs</a>
+   </div>
+   <div>
+    <h3>Ministry</h3>
+    <a href="#about">Our Purpose</a>
+    <a href="#studio">AI Ministry Studio</a>
+   </div>
   </div>
+  <div class="copyright">
+   © <span id="year"></span> The Watchman of Truth Ministry.
+   All rights reserved.
+  </div>
+ </div>
 </footer>
 
 <script>
+"use strict";
+
+/* =========================================
+   GENERAL WEBSITE NAVIGATION
+========================================= */
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", isOpen);
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
@@ -818,41 +443,495 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-const searchInput = document.getElementById("librarySearch");
-const searchBtn = document.getElementById("searchBtn");
-const cards = document.querySelectorAll(".resource-card");
-const noResults = document.getElementById("noResults");
-
-function searchLibrary() {
-  const query = searchInput.value.toLowerCase().trim();
-  let visible = 0;
-
-  cards.forEach(card => {
-    const text = (
-      card.innerText + " " + card.dataset.search
-    ).toLowerCase();
-
-    const match = text.includes(query);
-
-    card.classList.toggle("hidden", !match);
-
-    if (match) visible++;
-  });
-
-  noResults.style.display = visible ? "none" : "block";
-}
-
-searchBtn.addEventListener("click", searchLibrary);
-
-searchInput.addEventListener("input", searchLibrary);
-
-searchInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") searchLibrary();
-});
-
 document.getElementById("year").textContent =
   new Date().getFullYear();
-</script>
 
+
+/* =========================================
+   KJV BIBLE DATABASE
+   Bolls.life API
+========================================= */
+
+const API = "https://bolls.life";
+
+const bookSelect = document.getElementById("bookSelect");
+const chapterSelect = document.getElementById("chapterSelect");
+const verseContainer = document.getElementById("verseContainer");
+const readerStatus = document.getElementById("readerStatus");
+const chapterTitle = document.getElementById("chapterTitle");
+
+let bibleBooks = [];
+let currentBook = null;
+let currentChapter = 1;
+let currentVerses = [];
+let selectedVerse = null;
+let currentSearchPage = 1;
+let totalSearchPages = 1;
+let searchQuery = "";
+let searchResultsData = [];
+
+
+/* Safe text conversion */
+
+function cleanText(value) {
+  const doc = new DOMParser().parseFromString(
+    String(value ?? ""), "text/html"
+  );
+  return doc.body.textContent || "";
+}
+
+function setStatus(element, message, isError = false) {
+  element.textContent = message;
+  element.classList.toggle("error", isError);
+}
+
+async function getJSON(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Server returned HTTP " + response.status);
+  }
+
+  return response.json();
+}
+
+
+/* =========================================
+   LOAD ALL BIBLE BOOKS
+========================================= */
+
+async function initializeBible() {
+  setStatus(readerStatus, "Loading the 66 Bible books...");
+
+  try {
+    const books = await getJSON(API + "/get-books/KJV/");
+
+    if (!Array.isArray(books) || books.length < 66) {
+      throw new Error("The book list could not be verified.");
+    }
+
+    bibleBooks = books.slice(0, 66);
+
+    bookSelect.innerHTML = "";
+
+    bibleBooks.forEach(book => {
+      const option = document.createElement("option");
+      option.value = book.bookid;
+      option.textContent = book.name;
+      bookSelect.appendChild(option);
+    });
+
+    bookSelect.disabled = false;
+
+    currentBook = bibleBooks[0];
+
+    await updateChapterOptions();
+    await loadChapter();
+
+    setStatus(
+      readerStatus,
+      "Connected successfully. " +
+      bibleBooks.length + " Bible books available."
+    );
+
+  } catch (error) {
+    setStatus(
+      readerStatus,
+      "Unable to connect to the Bible database. " +
+      error.message + " Please refresh the page.",
+      true
+    );
+  }
+}
+
+
+/* =========================================
+   CHAPTER NAVIGATION
+========================================= */
+
+async function updateChapterOptions() {
+  const bookId = Number(bookSelect.value);
+
+  currentBook = bibleBooks.find(
+    book => Number(book.bookid) === bookId
+  );
+
+  if (!currentBook) return;
+
+  chapterSelect.innerHTML = "";
+
+  for (let i = 1; i <= Number(currentBook.chapters); i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = "Chapter " + i;
+    chapterSelect.appendChild(option);
+  }
+
+  chapterSelect.disabled = false;
+  chapterSelect.value = "1";
+  currentChapter = 1;
+}
+
+bookSelect.addEventListener("change", async () => {
+  await updateChapterOptions();
+  await loadChapter();
+});
+
+chapterSelect.addEventListener("change", async () => {
+  currentChapter = Number(chapterSelect.value);
+  await loadChapter();
+});
+
+
+/* =========================================
+   LOAD SELECTED CHAPTER
+========================================= */
+
+async function loadChapter(scrollToVerse = null) {
+  if (!currentBook) return;
+
+  selectedVerse = null;
+  currentChapter = Number(chapterSelect.value) || currentChapter;
+
+  const bookId = Number(currentBook.bookid);
+  const bookName = currentBook.name;
+
+  setStatus(
+    readerStatus,
+    "Loading " + bookName + " chapter " + currentChapter + "..."
+  );
+
+  verseContainer.innerHTML = "";
+  chapterTitle.textContent =
+    bookName + " " + currentChapter;
+
+  try {
+    const url =
+      API + "/get-text/KJV/" + bookId + "/" +
+      currentChapter + "/";
+
+    const verses = await getJSON(url);
+
+    if (!Array.isArray(verses) || !verses.length) {
+      throw new Error("No verses were returned.");
+    }
+
+    currentVerses = verses;
+
+    verses.forEach(verse => {
+      const line = document.createElement("div");
+      line.className = "verse-line";
+      line.dataset.verse = verse.verse;
+
+      const number = document.createElement("span");
+      number.className = "verse-number";
+      number.textContent = verse.verse;
+
+      const text = document.createElement("span");
+      text.textContent = cleanText(verse.text);
+
+      line.append(number, text);
+
+      line.addEventListener("click", () => {
+        selectVerse(verse.verse);
+      });
+
+      verseContainer.appendChild(line);
+    });
+
+    setStatus(
+      readerStatus,
+      verses.length + " verses loaded successfully."
+    );
+
+    if (scrollToVerse) {
+      selectVerse(scrollToVerse);
+      const target = verseContainer.querySelector(
+        '[data-verse="' + scrollToVerse + '"]'
+      );
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      verseContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+  } catch (error) {
+    setStatus(
+      readerStatus,
+      "Could not load this chapter: " + error.message,
+      true
+    );
+
+    verseContainer.textContent =
+      "Please check your internet connection and try again.";
+  }
+}
+
+
+/* =========================================
+   SELECT VERSES
+========================================= */
+
+function selectVerse(number) {
+  selectedVerse = Number(number);
+
+  document.querySelectorAll(".verse-line").forEach(line => {
+    line.classList.toggle(
+      "selected",
+      Number(line.dataset.verse) === selectedVerse
+    );
+  });
+}
+
+function getSelectedText() {
+  const verse = currentVerses.find(
+    item => Number(item.verse) === selectedVerse
+  );
+
+  if (!verse || !currentBook) return "";
+
+  return currentBook.name + " " + currentChapter +
+    ":" + verse.verse + " — " + cleanText(verse.text);
+}
+
+
+/* =========================================
+   COPY FUNCTIONS
+========================================= */
+
+async function copyText(text) {
+  if (!text) {
+    alert("Please select a verse first.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Copied successfully.");
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+    alert("Copied successfully.");
+  }
+}
+
+document.getElementById("copySelected").addEventListener(
+  "click", () => copyText(getSelectedText())
+);
+
+document.getElementById("copyChapter").addEventListener(
+  "click", () => {
+    if (!currentBook || !currentVerses.length) return;
+
+    const text = currentBook.name + " " + currentChapter +
+      "\n\n" +
+      currentVerses.map(v =>
+        v.verse + ". " + cleanText(v.text)
+      ).join("\n");
+
+    copyText(text);
+  }
+);
+
+
+/* =========================================
+   PREVIOUS / NEXT CHAPTER
+========================================= */
+
+async function moveChapter(direction) {
+  if (!currentBook) return;
+
+  let next = currentChapter + direction;
+
+  if (next < 1) {
+    const index = bibleBooks.findIndex(
+      b => Number(b.bookid) === Number(currentBook.bookid)
+    );
+
+    if (index === 0) return;
+
+    currentBook = bibleBooks[index - 1];
+    bookSelect.value = currentBook.bookid;
+    await updateChapterOptions();
+    next = Number(currentBook.chapters);
+  }
+
+  if (next > Number(currentBook.chapters)) {
+    const index = bibleBooks.findIndex(
+      b => Number(b.bookid) === Number(currentBook.bookid)
+    );
+
+    if (index >= bibleBooks.length - 1) return;
+
+    currentBook = bibleBooks[index + 1];
+    bookSelect.value = currentBook.bookid;
+    await updateChapterOptions();
+    next = 1;
+  }
+
+  chapterSelect.value = String(next);
+  currentChapter = next;
+
+  await loadChapter();
+}
+
+document.getElementById("previousChapter").addEventListener(
+  "click", () => moveChapter(-1)
+);
+
+document.getElementById("nextChapter").addEventListener(
+  "click", () => moveChapter(1)
+);
+
+
+/* =========================================
+   SEARCH KJV BIBLE
+========================================= */
+
+const bibleSearch = document.getElementById("bibleSearch");
+const searchStatus = document.getElementById("searchStatus");
+const searchResults = document.getElementById("searchResults");
+const pagination = document.getElementById("searchPagination");
+
+async function searchBible(page = 1) {
+  const query = bibleSearch.value.trim();
+
+  if (query.length < 2) {
+    setStatus(searchStatus, "Enter at least two characters.");
+    return;
+  }
+
+  searchQuery = query;
+  currentSearchPage = page;
+
+  searchResults.innerHTML = "";
+  pagination.hidden = true;
+
+  setStatus(searchStatus, "Searching the KJV Bible...");
+
+  try {
+    const params = new URLSearchParams({
+      search: query,
+      match_case: "false",
+      match_whole: "true",
+      page: String(page),
+      limit: "25"
+    });
+
+    const data = await getJSON(
+      API + "/v2/find/KJV?" + params.toString()
+    );
+
+    const results = data.results || [];
+    searchResultsData = results;
+
+    if (!results.length) {
+      setStatus(searchStatus, "No matching verses found.");
+      return;
+    }
+
+    const total = Number(data.total || results.length);
+    totalSearchPages = Math.max(1, Math.ceil(total / 25));
+
+    setStatus(
+      searchStatus,
+      total.toLocaleString() +
+      " matching results found. Showing page " + page + "."
+    );
+
+    results.forEach(result => {
+      const book = bibleBooks.find(
+        b => Number(b.bookid) === Number(result.book)
+      );
+
+      const resultBox = document.createElement("div");
+      resultBox.className = "result";
+
+      const reference = document.createElement("button");
+      reference.textContent =
+        (book ? book.name : "Book") + " " +
+        result.chapter + ":" + result.verse;
+
+      reference.addEventListener("click", async () => {
+        if (!book) return;
+
+        bookSelect.value = book.bookid;
+        await updateChapterOptions();
+
+        chapterSelect.value = String(result.chapter);
+        currentChapter = Number(result.chapter);
+
+        await loadChapter(Number(result.verse));
+
+        document.getElementById("bible").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+
+      const text = document.createElement("div");
+      text.style.color = "var(--muted)";
+      text.style.fontSize = "14px";
+      text.textContent = cleanText(result.text);
+
+      resultBox.append(reference, text);
+      searchResults.appendChild(resultBox);
+    });
+
+    pagination.hidden = false;
+    document.getElementById("pageStatus").textContent =
+      "Page " + page + " of " + totalSearchPages;
+
+    document.getElementById("previousPage").disabled = page <= 1;
+    document.getElementById("nextPage").disabled =
+      page >= totalSearchPages;
+
+  } catch (error) {
+    setStatus(
+      searchStatus,
+      "Search failed: " + error.message +
+      ". Please try again later.",
+      true
+    );
+  }
+}
+
+document.getElementById("searchBibleBtn").addEventListener(
+  "click", () => searchBible(1)
+);
+
+bibleSearch.addEventListener("keydown", event => {
+  if (event.key === "Enter") searchBible(1);
+});
+
+document.getElementById("previousPage").addEventListener(
+  "click", () => {
+    if (currentSearchPage > 1) {
+      searchBible(currentSearchPage - 1);
+    }
+  }
+);
+
+document.getElementById("nextPage").addEventListener(
+  "click", () => {
+    if (currentSearchPage < totalSearchPages) {
+      searchBible(currentSearchPage + 1);
+    }
+  }
+);
+
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+initializeBible();
+
+</script>
 </body>
 </html>
