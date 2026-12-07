@@ -591,8 +591,9 @@ footer a{display:block;margin:6px 0}
    <button class="small-btn" id="copySelected">Copy Selected Verse</button>
   </div>
  </div>
- <p class="status">Bible text service: Bolls.life · Translation: KJV.
-  <a href="https://github.com/Bolls-Bible/bain/blob/master/docs/API.md" target="_blank" rel="noopener" class="resource-link">API documentation</a>
+ <p class="status">
+  <span>Offline KJV Bible · 66 Books · 31,207 Verses</span>
+  <span>All Bible reading and search functions are stored locally on this device.</span>
  </p>
 </section>
 
@@ -1007,13 +1008,11 @@ async function getJSON(url){
  return response.json();
 }
 
-/* Remove Strong's number suffixes while preserving ordinary numbers. */
+/* Clean KJV text by removing Strong's-number markup */
 function cleanText(value){
- const doc=new DOMParser().parseFromString(String(value??""),"text/html");
- return (doc.body.textContent||"")
-  .replace(/([A-Za-z])\d{1,5}\b/g,"$1")
-  .replace(/\s+/g," ")
-  .trim();
+ const raw=String(value??"").replace(/<S>\s*\d+\s*<\/S>/gi,"");
+ const doc=new DOMParser().parseFromString(raw,"text/html");
+ return (doc.body.textContent||"").replace(/\s+/g," ").trim();
 }
 
 async function copyText(text){
@@ -1032,8 +1031,7 @@ async function copyText(text){
  }
 }
 
-/* KJV BIBLE */
-const API="https://bolls.life";
+/* OFFLINE KJV BIBLE */
 const bookSelect=document.getElementById("bookSelect");
 const chapterSelect=document.getElementById("chapterSelect");
 const verseContainer=document.getElementById("verseContainer");
@@ -1041,19 +1039,59 @@ const readerStatus=document.getElementById("readerStatus");
 const chapterTitle=document.getElementById("chapterTitle");
 
 let bibleBooks=[];
+let canonicalVerses=[];
+let versesByChapter=new Map();
 let currentBook=null;
 let currentChapter=1;
 let currentVerses=[];
 let selectedVerse=null;
 let currentSearchPage=1;
 let totalSearchPages=1;
+let localSearchResults=[];
+
+const SEARCH_PAGE_SIZE=25;
 
 async function initializeBible(){
- setStatus(readerStatus,"Loading the 66 Bible books...");
+ setStatus(readerStatus,"Loading offline KJV Bible...");
+ bookSelect.disabled=true;
+ chapterSelect.disabled=true;
+
  try{
-  const books=await getJSON(API+"/get-books/KJV/");
-  if(!Array.isArray(books)||books.length<66)throw new Error("The book list could not be verified.");
-  bibleBooks=books.slice(0,66);
+  const [books,verses]=await Promise.all([
+   getJSON("./data/books.json"),
+   getJSON("./data/kjv.json")
+  ]);
+
+  if(!Array.isArray(books)||!Array.isArray(verses)){
+   throw new Error("Invalid local Bible database.");
+  }
+
+  bibleBooks=books
+   .filter(book=>Number(book.bookid)>=1&&Number(book.bookid)<=66)
+   .sort((a,b)=>Number(a.bookid)-Number(b.bookid));
+
+  if(bibleBooks.length!==66){
+   throw new Error("The 66 canonical Bible books could not be verified.");
+  }
+
+  canonicalVerses=verses
+   .filter(v=>Number(v.book)>=1&&Number(v.book)<=66)
+   .map(v=>({...v,plainText:cleanText(v.text)}));
+
+  if(!canonicalVerses.length){
+   throw new Error("No canonical Bible verses were found.");
+  }
+
+  versesByChapter.clear();
+
+  canonicalVerses.forEach(verse=>{
+   const key=verse.book+":"+verse.chapter;
+   if(!versesByChapter.has(key)){
+    versesByChapter.set(key,[]);
+   }
+   versesByChapter.get(key).push(verse);
+  });
+
   bookSelect.innerHTML="";
   bibleBooks.forEach(book=>{
    const option=document.createElement("option");
@@ -1061,13 +1099,24 @@ async function initializeBible(){
    option.textContent=book.name;
    bookSelect.appendChild(option);
   });
+
   bookSelect.disabled=false;
   currentBook=bibleBooks[0];
+  bookSelect.value=String(currentBook.bookid);
+
   await updateChapterOptions();
   await loadChapter();
-  setStatus(readerStatus,"Connected successfully. "+bibleBooks.length+" Bible books available.");
+
+  setStatus(
+   readerStatus,
+   "Offline Bible ready. 66 books and "+
+   canonicalVerses.length.toLocaleString()+
+   " verses available without internet."
+  );
+
  }catch(error){
-  setStatus(readerStatus,"Unable to connect to the Bible database. "+error.message,true);
+  setStatus(readerStatus,"Unable to load the offline Bible: "+error.message,true);
+  verseContainer.textContent="Please verify that www/data/kjv.json and www/data/books.json are included in the app.";
  }
 }
 
@@ -1075,13 +1124,16 @@ async function updateChapterOptions(){
  const bookId=Number(bookSelect.value);
  currentBook=bibleBooks.find(book=>Number(book.bookid)===bookId);
  if(!currentBook)return;
+
  chapterSelect.innerHTML="";
+
  for(let i=1;i<=Number(currentBook.chapters);i++){
   const option=document.createElement("option");
   option.value=i;
   option.textContent="Chapter "+i;
   chapterSelect.appendChild(option);
  }
+
  chapterSelect.disabled=false;
  chapterSelect.value="1";
  currentChapter=1;
@@ -1099,44 +1151,57 @@ chapterSelect.addEventListener("change",async()=>{
 
 async function loadChapter(scrollToVerse=null){
  if(!currentBook)return;
+
  selectedVerse=null;
  currentChapter=Number(chapterSelect.value)||currentChapter;
+
  const bookId=Number(currentBook.bookid);
  const bookName=currentBook.name;
- setStatus(readerStatus,"Loading "+bookName+" chapter "+currentChapter+"...");
+
+ setStatus(readerStatus,"Opening "+bookName+" chapter "+currentChapter+" offline...");
  verseContainer.innerHTML="";
  chapterTitle.textContent=bookName+" "+currentChapter;
- try{
-  const verses=await getJSON(API+"/get-text/KJV/"+bookId+"/"+currentChapter+"/");
-  if(!Array.isArray(verses)||!verses.length)throw new Error("No verses were returned.");
-  currentVerses=verses;
-  verses.forEach(verse=>{
-   const line=document.createElement("div");
-   line.className="verse-line";
-   line.dataset.verse=verse.verse;
-   const number=document.createElement("span");
-   number.className="verse-number";
-   number.textContent=verse.verse;
-   const text=document.createElement("span");
-   text.textContent=cleanText(verse.text);
-   line.append(number,text);
-   line.addEventListener("click",()=>selectVerse(verse.verse));
-   verseContainer.appendChild(line);
-  });
-  setStatus(readerStatus,verses.length+" verses loaded successfully.");
-  if(scrollToVerse){
-   selectVerse(scrollToVerse);
-   const target=verseContainer.querySelector('[data-verse="'+scrollToVerse+'"]');
-   target?.scrollIntoView({behavior:"smooth",block:"center"});
-  }
- }catch(error){
-  setStatus(readerStatus,"Could not load this chapter: "+error.message,true);
-  verseContainer.textContent="Please check your internet connection and try again.";
+
+ const verses=versesByChapter.get(bookId+":"+currentChapter)||[];
+
+ if(!verses.length){
+  currentVerses=[];
+  setStatus(readerStatus,"This chapter was not found in the local Bible database.",true);
+  verseContainer.textContent="No verses available.";
+  return;
+ }
+
+ currentVerses=verses;
+
+ verses.forEach(verse=>{
+  const line=document.createElement("div");
+  line.className="verse-line";
+  line.dataset.verse=verse.verse;
+
+  const number=document.createElement("span");
+  number.className="verse-number";
+  number.textContent=verse.verse;
+
+  const text=document.createElement("span");
+  text.textContent=verse.plainText;
+
+  line.append(number,text);
+  line.addEventListener("click",()=>selectVerse(verse.verse));
+  verseContainer.appendChild(line);
+ });
+
+ setStatus(readerStatus,verses.length+" verses loaded from offline storage.");
+
+ if(scrollToVerse){
+  selectVerse(scrollToVerse);
+  const target=verseContainer.querySelector('[data-verse="'+scrollToVerse+'"]');
+  target?.scrollIntoView({behavior:"smooth",block:"center"});
  }
 }
 
 function selectVerse(number){
  selectedVerse=Number(number);
+
  document.querySelectorAll(".verse-line").forEach(line=>{
   line.classList.toggle("selected",Number(line.dataset.verse)===selectedVerse);
  });
@@ -1145,113 +1210,159 @@ function selectVerse(number){
 function getSelectedText(){
  const verse=currentVerses.find(item=>Number(item.verse)===selectedVerse);
  if(!verse||!currentBook)return "";
- return currentBook.name+" "+currentChapter+":"+verse.verse+" — "+cleanText(verse.text);
+
+ return currentBook.name+" "+currentChapter+":"+verse.verse+
+ " — "+verse.plainText;
 }
 
-document.getElementById("copySelected").addEventListener("click",()=>copyText(getSelectedText()));
+document.getElementById("copySelected").addEventListener("click",()=>{
+ copyText(getSelectedText());
+});
 
 document.getElementById("copyChapter").addEventListener("click",()=>{
  if(!currentBook||!currentVerses.length)return;
+
  const text=currentBook.name+" "+currentChapter+"\n\n"+
- currentVerses.map(v=>v.verse+". "+cleanText(v.text)).join("\n");
+ currentVerses.map(v=>v.verse+". "+v.plainText).join("\n");
+
  copyText(text);
 });
 
 async function moveChapter(direction){
  if(!currentBook)return;
+
  let next=currentChapter+direction;
+
  if(next<1){
   const index=bibleBooks.findIndex(b=>Number(b.bookid)===Number(currentBook.bookid));
   if(index===0)return;
+
   currentBook=bibleBooks[index-1];
-  bookSelect.value=currentBook.bookid;
+  bookSelect.value=String(currentBook.bookid);
   await updateChapterOptions();
   next=Number(currentBook.chapters);
  }
+
  if(next>Number(currentBook.chapters)){
   const index=bibleBooks.findIndex(b=>Number(b.bookid)===Number(currentBook.bookid));
   if(index>=bibleBooks.length-1)return;
+
   currentBook=bibleBooks[index+1];
-  bookSelect.value=currentBook.bookid;
+  bookSelect.value=String(currentBook.bookid);
   await updateChapterOptions();
   next=1;
  }
+
  chapterSelect.value=String(next);
  currentChapter=next;
  await loadChapter();
 }
 
-document.getElementById("previousChapter").addEventListener("click",()=>moveChapter(-1));
-document.getElementById("nextChapter").addEventListener("click",()=>moveChapter(1));
+document.getElementById("previousChapter").addEventListener("click",()=>{
+ moveChapter(-1);
+});
 
-/* BIBLE SEARCH */
+document.getElementById("nextChapter").addEventListener("click",()=>{
+ moveChapter(1);
+});
+
+/* OFFLINE BIBLE SEARCH */
 const bibleSearch=document.getElementById("bibleSearch");
 const searchStatus=document.getElementById("searchStatus");
 const searchResults=document.getElementById("searchResults");
 const pagination=document.getElementById("searchPagination");
 
 async function searchBible(page=1){
- const query=bibleSearch.value.trim();
+ const query=bibleSearch.value.trim().toLowerCase();
+
  if(query.length<2){
   setStatus(searchStatus,"Enter at least two characters.");
   return;
  }
+
+ if(!canonicalVerses.length){
+  setStatus(searchStatus,"The offline Bible has not loaded yet.",true);
+  return;
+ }
+
  currentSearchPage=page;
  searchResults.innerHTML="";
  pagination.hidden=true;
- setStatus(searchStatus,"Searching the KJV Bible...");
- try{
-  const params=new URLSearchParams({
-   search:query,match_case:"false",match_whole:"true",
-   page:String(page),limit:"25"
-  });
-  const data=await getJSON(API+"/v2/find/KJV?"+params.toString());
-  const results=data.results||[];
-  if(!results.length){
-   setStatus(searchStatus,"No matching verses found.");
-   return;
-  }
-  const total=Number(data.total||results.length);
-  totalSearchPages=Math.max(1,Math.ceil(total/25));
-  setStatus(searchStatus,total.toLocaleString()+" matching results found. Showing page "+page+".");
-  results.forEach(result=>{
-   const book=bibleBooks.find(b=>Number(b.bookid)===Number(result.book));
-   const resultBox=document.createElement("div");
-   resultBox.className="result";
-   const reference=document.createElement("button");
-   reference.textContent=(book?book.name:"Book")+" "+result.chapter+":"+result.verse;
-   reference.addEventListener("click",async()=>{
-    if(!book)return;
-    bookSelect.value=book.bookid;
-    await updateChapterOptions();
-    chapterSelect.value=String(result.chapter);
-    currentChapter=Number(result.chapter);
-    await loadChapter(Number(result.verse));
-    document.getElementById("bible").scrollIntoView({behavior:"smooth"});
-   });
-   const text=document.createElement("div");
-   text.style.color="var(--muted)";
-   text.style.fontSize="13px";
-   text.textContent=cleanText(result.text);
-   resultBox.append(reference,text);
-   searchResults.appendChild(resultBox);
-  });
-  pagination.hidden=false;
-  document.getElementById("pageStatus").textContent="Page "+page+" of "+totalSearchPages;
-  document.getElementById("previousPage").disabled=page<=1;
-  document.getElementById("nextPage").disabled=page>=totalSearchPages;
- }catch(error){
-  setStatus(searchStatus,"Search failed: "+error.message,true);
+
+ setStatus(searchStatus,"Searching the offline KJV Bible...");
+
+ localSearchResults=canonicalVerses.filter(verse=>
+  verse.plainText.toLowerCase().includes(query)
+ );
+
+ if(!localSearchResults.length){
+  setStatus(searchStatus,"No matching verses found.");
+  return;
  }
+
+ const total=localSearchResults.length;
+ totalSearchPages=Math.ceil(total/SEARCH_PAGE_SIZE);
+
+ const start=(page-1)*SEARCH_PAGE_SIZE;
+ const results=localSearchResults.slice(start,start+SEARCH_PAGE_SIZE);
+
+ setStatus(
+  searchStatus,
+  total.toLocaleString()+" matching verses found. Showing page "+page+"."
+ );
+
+ results.forEach(result=>{
+  const book=bibleBooks.find(b=>Number(b.bookid)===Number(result.book));
+
+  const resultBox=document.createElement("div");
+  resultBox.className="result";
+
+  const reference=document.createElement("button");
+  reference.textContent=(book?book.name:"Book")+" "+result.chapter+":"+result.verse;
+
+  reference.addEventListener("click",async()=>{
+   if(!book)return;
+
+   bookSelect.value=String(book.bookid);
+   await updateChapterOptions();
+
+   chapterSelect.value=String(result.chapter);
+   currentChapter=Number(result.chapter);
+
+   await loadChapter(Number(result.verse));
+   document.getElementById("bible").scrollIntoView({behavior:"smooth"});
+  });
+
+  const text=document.createElement("div");
+  text.style.color="var(--muted)";
+  text.style.fontSize="13px";
+  text.textContent=result.plainText;
+
+  resultBox.append(reference,text);
+  searchResults.appendChild(resultBox);
+ });
+
+ pagination.hidden=false;
+
+ document.getElementById("pageStatus").textContent=
+  "Page "+page+" of "+totalSearchPages;
+
+ document.getElementById("previousPage").disabled=page<=1;
+ document.getElementById("nextPage").disabled=page>=totalSearchPages;
 }
 
-document.getElementById("searchBibleBtn").addEventListener("click",()=>searchBible(1));
+document.getElementById("searchBibleBtn").addEventListener("click",()=>{
+ searchBible(1);
+});
+
 bibleSearch.addEventListener("keydown",event=>{
  if(event.key==="Enter")searchBible(1);
 });
+
 document.getElementById("previousPage").addEventListener("click",()=>{
  if(currentSearchPage>1)searchBible(currentSearchPage-1);
 });
+
 document.getElementById("nextPage").addEventListener("click",()=>{
  if(currentSearchPage<totalSearchPages)searchBible(currentSearchPage+1);
 });
