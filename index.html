@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -471,13 +470,18 @@ let searchQuery = "";
 let searchResultsData = [];
 
 
-/* Safe text conversion */
+/* Safe text conversion and Strong's-number cleanup */
 
 function cleanText(value) {
   const doc = new DOMParser().parseFromString(
     String(value ?? ""), "text/html"
   );
-  return doc.body.textContent || "";
+
+  // Remove Strong's-number codes returned by the Bolls.life KJV API.
+  return (doc.body.textContent || "")
+    .replace(/\d+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function setStatus(element, message, isError = false) {
