@@ -99,6 +99,63 @@ button{cursor:pointer}
  display:none;background:transparent;color:var(--gold2);
  border:1px solid var(--border);border-radius:7px;padding:8px 11px
 }
+
+/* DEDICATED BIBLE READING SCREEN */
+.bible-back-btn{
+ display:none;align-items:center;justify-content:center;gap:8px;
+ background:rgba(214,181,109,.10);color:var(--gold2);
+ border:1px solid var(--border);border-radius:8px;
+ padding:9px 14px;font:12px Arial,sans-serif;
+}
+.bible-back-btn[hidden]{display:none}
+
+body.bible-mode .sidebar,
+body.bible-mode .overlay,
+body.bible-mode footer{
+ display:none!important;
+}
+
+body.bible-mode .main{
+ margin-left:0!important;
+ width:100%;
+}
+
+body.bible-mode .menu-btn{
+ display:none!important;
+}
+
+body.bible-mode #bibleBackBtn{
+ display:inline-flex;
+}
+
+body.bible-mode .topbar{
+ padding-left:clamp(14px,4vw,40px);
+ padding-right:clamp(14px,4vw,40px);
+}
+
+body.bible-mode .page-content{
+ width:min(1100px,94%);
+ padding-top:25px;
+}
+
+body.bible-mode .page-section:not(#bible){
+ display:none!important;
+}
+
+body.bible-mode #bible{
+ display:block!important;
+ border-top:0;
+ padding-top:0;
+ padding-bottom:35px;
+}
+
+body.bible-mode #bible .page-heading{
+ margin-bottom:25px;
+}
+
+body.bible-mode #bible .card{
+ margin-bottom:20px;
+}
 .page-content{padding:30px 0 65px}
 .page-section{padding:0 0 48px;scroll-margin-top:90px}
 .page-section.alt{
@@ -442,6 +499,7 @@ footer a{display:block;margin:6px 0}
 <header class="topbar">
  <div class="topbar-left">
   <button class="menu-btn" id="menuBtn" aria-expanded="false">☰</button>
+  <button class="bible-back-btn" id="bibleBackBtn" type="button" hidden>← Back to Dashboard</button>
   <div>
    <div class="topbar-title">Ministry Dashboard</div>
    <div class="topbar-sub">THE WATCHMAN OF TRUTH MINISTRY</div>
@@ -982,6 +1040,67 @@ menuBtn.addEventListener("click",()=>{
 });
 overlay.addEventListener("click",closeSidebar);
 
+/* DEDICATED BIBLE VIEW NAVIGATION */
+const bibleBackBtn=document.getElementById("bibleBackBtn");
+const topbarTitle=document.querySelector(".topbar-title");
+const topbarSubtitle=document.querySelector(".topbar-sub");
+
+const dashboardTitle="Ministry Dashboard";
+const dashboardSubtitle="THE WATCHMAN OF TRUTH MINISTRY";
+
+function setBibleView(active){
+ document.body.classList.toggle("bible-mode",active);
+
+ if(active){
+  topbarTitle.textContent="Holy Bible";
+  topbarSubtitle.textContent="KING JAMES VERSION · OFFLINE";
+  bibleBackBtn.hidden=false;
+  closeSidebar();
+ }else{
+  topbarTitle.textContent=dashboardTitle;
+  topbarSubtitle.textContent=dashboardSubtitle;
+  bibleBackBtn.hidden=true;
+
+  document.querySelectorAll(".sidebar-nav a").forEach(link=>{
+   link.classList.toggle("active",link.getAttribute("href")==="#home");
+  });
+ }
+}
+
+function openBibleView(){
+ if(window.location.hash!=="#bible"){
+  history.pushState({bibleView:true},"","#bible");
+ }
+ setBibleView(true);
+ window.scrollTo({top:0,behavior:"instant"});
+}
+
+function closeBibleView(){
+ if(window.location.hash==="#bible"){
+  history.replaceState({},"",window.location.pathname+window.location.search);
+ }
+ setBibleView(false);
+ window.scrollTo({top:0,behavior:"instant"});
+}
+
+document.querySelectorAll('a[href="#bible"]').forEach(link=>{
+ link.addEventListener("click",event=>{
+  event.preventDefault();
+  openBibleView();
+ });
+});
+
+bibleBackBtn.addEventListener("click",closeBibleView);
+
+window.addEventListener("popstate",()=>{
+ setBibleView(window.location.hash==="#bible");
+});
+
+if(window.location.hash==="#bible"){
+ setBibleView(true);
+}
+
+/* EXISTING DASHBOARD NAVIGATION */
 document.querySelectorAll(".sidebar-nav a").forEach(link=>{
  link.addEventListener("click",()=>{
   document.querySelectorAll(".sidebar-nav a").forEach(a=>a.classList.remove("active"));
