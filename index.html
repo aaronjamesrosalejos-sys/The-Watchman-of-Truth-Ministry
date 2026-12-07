@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,10 +43,9 @@ header{
   justify-content:space-between;gap:15px
 }
 .brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
-  width:43px;height:43px;border:1px solid var(--gold);
-  border-radius:50%;display:grid;place-items:center;
-  color:var(--gold);font-size:22px;flex-shrink:0
+.brand-logo{
+  width:58px;height:54px;object-fit:contain;
+  flex-shrink:0
 }
 .brand-name{font-size:16px;color:var(--gold2);font-weight:bold}
 .brand-sub{font:9px Arial;color:var(--muted);letter-spacing:2px}
@@ -56,18 +56,25 @@ header{
   border:1px solid var(--border);padding:9px;border-radius:7px
 }
 .hero{
-  padding:95px 0;
+  padding:85px 0;
   background:radial-gradient(ellipse at 80% 30%,rgba(214,181,109,.13),transparent 40%),linear-gradient(130deg,#101b2b,#172a40,#101b2b);
   border-bottom:1px solid var(--border)
+}
+.hero-content{text-align:center}
+.hero-logo{
+  display:block;width:min(360px,78%);
+  max-height:210px;object-fit:contain;
+  margin:0 auto 30px;
+  filter:drop-shadow(0 5px 15px rgba(214,181,109,.15))
 }
 .eyebrow{font:11px Arial;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
 .hero h1{font-size:clamp(38px,6vw,68px);line-height:1.1;font-weight:normal;margin:20px 0}
 .hero h1 span{color:var(--gold2)}
-.hero p{max-width:660px;color:var(--muted);font-size:17px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero p{max-width:660px;color:var(--muted);font-size:17px;margin-left:auto;margin-right:auto}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
 .btn{
   display:inline-block;padding:12px 20px;border-radius:7px;
-  border:1px solid var(--gold);font: bold 12px Arial;cursor:pointer
+  border:1px solid var(--gold);font:bold 12px Arial;cursor:pointer
 }
 .gold{background:var(--gold);color:#172235}
 .outline{background:transparent;color:var(--gold2)}
@@ -123,6 +130,7 @@ input:focus,select:focus{outline:1px solid var(--gold)}
   border:1px solid var(--border);padding:8px 12px;
   border-radius:6px;cursor:pointer;font-size:12px
 }
+.small-btn:disabled{opacity:.4;cursor:not-allowed}
 .results{display:grid;gap:10px;margin-top:18px}
 .result{
   background:#1c2d43;border:1px solid var(--border);
@@ -150,6 +158,25 @@ footer p,footer a{color:var(--muted);font-size:12px}
 footer a{display:block;margin:7px 0}
 .copyright{border-top:1px solid var(--border);padding-top:18px;margin-top:25px;text-align:center;color:var(--muted);font:11px Arial}
 
+/* MINIMAL SDA FOOTER IDENTITY */
+.sda-identity{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin-top:28px;padding:18px 0 5px;
+  border-top:1px solid var(--border);opacity:.78
+}
+.sda-identity img{
+  width:34px;height:34px;object-fit:contain;
+  filter:brightness(0) invert(1)
+}
+.sda-identity span{
+  color:var(--muted);font:10px Arial;
+  letter-spacing:1.2px;text-transform:uppercase
+}
+.ministry-disclaimer{
+  text-align:center;color:#8290a2;
+  font:10px Arial;margin-top:10px
+}
+
 @media(max-width:800px){
  .nav-links{
   display:none;position:absolute;top:76px;left:0;right:0;
@@ -160,13 +187,15 @@ footer a{display:block;margin:7px 0}
  .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
- .hero{padding:65px 0}
+ .hero{padding:60px 0}
  .grid,.feature-grid,.footer-grid{grid-template-columns:1fr}
  .reader-controls{grid-template-columns:1fr}
  .search-row{flex-wrap:wrap}
  .search-row input{flex-basis:100%}
  .section{padding:48px 0}
  .brand-name{font-size:13px}
+ .brand-logo{width:48px;height:46px}
+ .hero-logo{width:88%;max-height:180px}
 }
 </style>
 </head>
@@ -178,7 +207,10 @@ footer a{display:block;margin:7px 0}
 <header>
  <div class="container nav">
   <a href="#home" class="brand">
-   <div class="brand-icon">✦</div>
+   <img
+    src="watchman-logo.webp"
+    alt="The Watchman of Truth Ministry Logo"
+    class="brand-logo">
    <div>
     <div class="brand-name">THE WATCHMAN OF TRUTH</div>
     <div class="brand-sub">MINISTRY & RESEARCH CENTER</div>
@@ -198,7 +230,14 @@ footer a{display:block;margin:7px 0}
 <main>
 
 <section class="hero" id="home">
- <div class="container">
+ <div class="container hero-content">
+
+  <!-- WATCHMAN OF TRUTH MINISTRY LOGO -->
+  <img
+   src="watchman-logo.webp"
+   alt="The Watchman of Truth Ministry"
+   class="hero-logo">
+
   <div class="eyebrow">A Ministry of Scripture and Present Truth</div>
   <h1>Search the Scriptures.<br>Discover the Truth.<br><span>Teach with Purpose.</span></h1>
   <p>
@@ -413,6 +452,18 @@ footer a{display:block;margin:7px 0}
     <a href="#studio">AI Ministry Studio</a>
    </div>
   </div>
+
+  <!-- MINIMAL SDA SYMBOL -->
+  <div class="sda-identity">
+   <img src="sda-symbol.svg" alt="Seventh-day Adventist Church symbol">
+   <span>Seventh-day Adventist Church</span>
+  </div>
+
+  <p class="ministry-disclaimer">
+   The Watchman of Truth Ministry is independently operated
+   and is not an official administrative entity of the denomination.
+  </p>
+
   <div class="copyright">
    © <span id="year"></span> The Watchman of Truth Ministry.
    All rights reserved.
@@ -470,14 +521,13 @@ let searchQuery = "";
 let searchResultsData = [];
 
 
-/* Safe text conversion and Strong's-number cleanup */
+/* Clean API text and remove Strong's numbers */
 
 function cleanText(value) {
   const doc = new DOMParser().parseFromString(
     String(value ?? ""), "text/html"
   );
 
-  // Remove Strong's-number codes returned by the Bolls.life KJV API.
   return (doc.body.textContent || "")
     .replace(/\d+/g, "")
     .replace(/\s+/g, " ")
